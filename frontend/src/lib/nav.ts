@@ -124,6 +124,14 @@ export const NAV_ITEMS: NavItem[] = [
     group: "Tools",
   },
   {
+    href: "/paper",
+    title: "Conference paper",
+    short: "Paper",
+    description: "IEEE manuscript for SpamShield, embedded from the compiled PDF.",
+    icon: FileText,
+    group: "Tools",
+  },
+  {
     href: "/assignments",
     title: "Assignments",
     short: "Assignments",

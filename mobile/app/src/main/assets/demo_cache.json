@@ -1,0 +1,6796 @@
+{
+ "usps: your package could not be delivered due to an incorrect address. reschedule within 24 hours to avoid a returns fee: http://usps-redeliver.top/track": {
+  "predict": {
+   "label": "spam",
+   "is_spam": true,
+   "spam_probability": 0.9509,
+   "ml_probability": 0.6375,
+   "heuristic_boost": 2.4,
+   "mode": "hybrid",
+   "confidence": 0.9509,
+   "threshold": 0.28,
+   "risk_level": "critical",
+   "model": {
+    "key": "random_forest",
+    "name": "Random Forest",
+    "family": "Ensemble (bagging)"
+   },
+   "cleaned_text": "usps package delivered incorrect address reschedule numtoken hours avoid returns fee urltoken",
+   "contributions": [
+    {
+     "feature": "[has URL]",
+     "kind": "engineered",
+     "value": 1.0,
+     "contribution": 4.1337,
+     "direction": "spam"
+    },
+    {
+     "feature": "[message length]",
+     "kind": "engineered",
+     "value": 0.2397,
+     "contribution": 0.5059,
+     "direction": "spam"
+    },
+    {
+     "feature": "<URL>",
+     "kind": "pattern",
+     "value": 0.2262,
+     "contribution": 0.3491,
+     "direction": "spam"
+    },
+    {
+     "feature": "<NUM>",
+     "kind": "pattern",
+     "value": 0.125,
+     "contribution": 0.2086,
+     "direction": "spam"
+    },
+    {
+     "feature": "[special characters]",
+     "kind": "engineered",
+     "value": 0.0677,
+     "contribution": -0.1793,
+     "direction": "ham"
+    },
+    {
+     "feature": "[digit count]",
+     "kind": "engineered",
+     "value": 0.0426,
+     "contribution": -0.0662,
+     "direction": "ham"
+    },
+    {
+     "feature": "[word count]",
+     "kind": "engineered",
+     "value": 0.1694,
+     "contribution": 0.0504,
+     "direction": "spam"
+    },
+    {
+     "feature": "[uppercase ratio]",
+     "kind": "engineered",
+     "value": 0.0496,
+     "contribution": -0.0249,
+     "direction": "ham"
+    },
+    {
+     "feature": "delivered",
+     "kind": "token",
+     "value": 0.4023,
+     "contribution": 0.0011,
+     "direction": "spam"
+    }
+   ],
+   "signals": [
+    {
+     "id": "link",
+     "label": "Embedded link",
+     "detected": true,
+     "detail": "http://usps-redeliver.top/track",
+     "severity": "high",
+     "weight": 1.5
+    },
+    {
+     "id": "credentials",
+     "label": "Account / credential lure",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "delivery",
+     "label": "Courier impersonation",
+     "detected": true,
+     "detail": "package, redeliver, reschedule, usps",
+     "severity": "medium",
+     "weight": 0.9
+    },
+    {
+     "id": "prize",
+     "label": "Prize or reward language",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "urgency",
+     "label": "Urgency pressure",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "money",
+     "label": "Money or currency",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "shortcode",
+     "label": "Premium number / short code",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "giftcard",
+     "label": "Gift card / untraceable payment",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "authority",
+     "label": "Boss or authority impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "pressure",
+     "label": "Secrecy or pressure to reply",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "wrongnumber",
+     "label": "Wrong-number opener",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "cta",
+     "label": "Call to action",
+     "detected": false,
+     "detail": "None",
+     "severity": "low",
+     "weight": 0.0
+    },
+    {
+     "id": "shouting",
+     "label": "Excessive capitals",
+     "detected": false,
+     "detail": "5% of letters uppercase",
+     "severity": "low",
+     "weight": 0.0
+    }
+   ],
+   "explanation": "Classified as spam with 95% confidence. The strongest learned spam indicators were “[has URL]”, “[message length]”, “<URL>”. Threat signals present: embedded link, courier impersonation. Treat any links or numbers in it as untrusted.",
+   "latency_ms": 104.35
+  },
+  "compare": {
+   "votes": [
+    {
+     "key": "logistic_regression",
+     "name": "Logistic Regression",
+     "spam_probability": 0.9837,
+     "ml_probability": 0.8459,
+     "threshold": 0.36,
+     "label": "spam"
+    },
+    {
+     "key": "naive_bayes",
+     "name": "Naive Bayes",
+     "spam_probability": 0.9964,
+     "ml_probability": 0.9616,
+     "threshold": 0.46,
+     "label": "spam"
+    },
+    {
+     "key": "decision_tree",
+     "name": "Decision Tree",
+     "spam_probability": 1.0,
+     "ml_probability": 1.0,
+     "threshold": 0.88,
+     "label": "spam"
+    },
+    {
+     "key": "random_forest",
+     "name": "Random Forest",
+     "spam_probability": 0.9509,
+     "ml_probability": 0.6375,
+     "threshold": 0.28,
+     "label": "spam"
+    },
+    {
+     "key": "knn",
+     "name": "K-Nearest Neighbors",
+     "spam_probability": 0.9395,
+     "ml_probability": 0.5847,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "svm",
+     "name": "Support Vector Machine",
+     "spam_probability": 0.9915,
+     "ml_probability": 0.9138,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "adaboost",
+     "name": "AdaBoost",
+     "spam_probability": 0.9196,
+     "ml_probability": 0.5091,
+     "threshold": 0.5,
+     "label": "spam"
+    },
+    {
+     "key": "gradient_boosting",
+     "name": "Gradient Boosting",
+     "spam_probability": 0.9827,
+     "ml_probability": 0.8372,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "xgboost",
+     "name": "XGBoost",
+     "spam_probability": 0.9972,
+     "ml_probability": 0.9701,
+     "threshold": 0.83,
+     "label": "spam"
+    },
+    {
+     "key": "mlp",
+     "name": "MLP Neural Network",
+     "spam_probability": 0.9612,
+     "ml_probability": 0.6921,
+     "threshold": 0.27,
+     "label": "spam"
+    }
+   ],
+   "spam_votes": 10,
+   "total": 10,
+   "consensus": "spam"
+  }
+ },
+ "urgent: your chase account has been locked after suspicious activity. verify your login immediately at chase-secure-verify.com or your account will be suspended.": {
+  "predict": {
+   "label": "spam",
+   "is_spam": true,
+   "spam_probability": 0.9786,
+   "ml_probability": 0.58,
+   "heuristic_boost": 3.5,
+   "mode": "hybrid",
+   "confidence": 0.9786,
+   "threshold": 0.28,
+   "risk_level": "critical",
+   "model": {
+    "key": "random_forest",
+    "name": "Random Forest",
+    "family": "Ensemble (bagging)"
+   },
+   "cleaned_text": "urgent chase account locked suspicious activity verify login immediately urltoken account suspended",
+   "contributions": [
+    {
+     "feature": "[has URL]",
+     "kind": "engineered",
+     "value": 1.0,
+     "contribution": 4.1337,
+     "direction": "spam"
+    },
+    {
+     "feature": "[message length]",
+     "kind": "engineered",
+     "value": 0.2524,
+     "contribution": 0.5605,
+     "direction": "spam"
+    },
+    {
+     "feature": "account",
+     "kind": "token",
+     "value": 0.5518,
+     "contribution": 0.466,
+     "direction": "spam"
+    },
+    {
+     "feature": "<URL>",
+     "kind": "pattern",
+     "value": 0.253,
+     "contribution": 0.3914,
+     "direction": "spam"
+    },
+    {
+     "feature": "urgent",
+     "kind": "token",
+     "value": 0.2972,
+     "contribution": 0.2108,
+     "direction": "spam"
+    },
+    {
+     "feature": "verify",
+     "kind": "token",
+     "value": 0.45,
+     "contribution": 0.1398,
+     "direction": "spam"
+    },
+    {
+     "feature": "immediately",
+     "kind": "token",
+     "value": 0.3899,
+     "contribution": 0.0893,
+     "direction": "spam"
+    },
+    {
+     "feature": "[special characters]",
+     "kind": "engineered",
+     "value": 0.0451,
+     "contribution": -0.0669,
+     "direction": "ham"
+    },
+    {
+     "feature": "[word count]",
+     "kind": "engineered",
+     "value": 0.1694,
+     "contribution": 0.0504,
+     "direction": "spam"
+    },
+    {
+     "feature": "login",
+     "kind": "token",
+     "value": 0.4343,
+     "contribution": -0.033,
+     "direction": "ham"
+    }
+   ],
+   "signals": [
+    {
+     "id": "link",
+     "label": "Embedded link",
+     "detected": true,
+     "detail": "chase-secure-verify.com",
+     "severity": "high",
+     "weight": 1.5
+    },
+    {
+     "id": "credentials",
+     "label": "Account / credential lure",
+     "detected": true,
+     "detail": "account, locked, login, suspended",
+     "severity": "high",
+     "weight": 1.5
+    },
+    {
+     "id": "delivery",
+     "label": "Courier impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "prize",
+     "label": "Prize or reward language",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "urgency",
+     "label": "Urgency pressure",
+     "detected": true,
+     "detail": "immediately, urgent",
+     "severity": "medium",
+     "weight": 0.9
+    },
+    {
+     "id": "money",
+     "label": "Money or currency",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "shortcode",
+     "label": "Premium number / short code",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "giftcard",
+     "label": "Gift card / untraceable payment",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "authority",
+     "label": "Boss or authority impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "pressure",
+     "label": "Secrecy or pressure to reply",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "wrongnumber",
+     "label": "Wrong-number opener",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "cta",
+     "label": "Call to action",
+     "detected": false,
+     "detail": "None",
+     "severity": "low",
+     "weight": 0.0
+    },
+    {
+     "id": "shouting",
+     "label": "Excessive capitals",
+     "detected": false,
+     "detail": "7% of letters uppercase",
+     "severity": "low",
+     "weight": 0.0
+    }
+   ],
+   "explanation": "Classified as spam with 98% confidence. The strongest learned spam indicators were “[has URL]”, “[message length]”, “account”. Threat signals present: embedded link, account / credential lure, urgency pressure. Treat any links or numbers in it as untrusted.",
+   "latency_ms": 143.22
+  },
+  "compare": {
+   "votes": [
+    {
+     "key": "logistic_regression",
+     "name": "Logistic Regression",
+     "spam_probability": 0.9954,
+     "ml_probability": 0.8677,
+     "threshold": 0.36,
+     "label": "spam"
+    },
+    {
+     "key": "naive_bayes",
+     "name": "Naive Bayes",
+     "spam_probability": 0.9998,
+     "ml_probability": 0.9944,
+     "threshold": 0.46,
+     "label": "spam"
+    },
+    {
+     "key": "decision_tree",
+     "name": "Decision Tree",
+     "spam_probability": 1.0,
+     "ml_probability": 1.0,
+     "threshold": 0.88,
+     "label": "spam"
+    },
+    {
+     "key": "random_forest",
+     "name": "Random Forest",
+     "spam_probability": 0.9786,
+     "ml_probability": 0.58,
+     "threshold": 0.28,
+     "label": "spam"
+    },
+    {
+     "key": "knn",
+     "name": "K-Nearest Neighbors",
+     "spam_probability": 0.9564,
+     "ml_probability": 0.3985,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "svm",
+     "name": "Support Vector Machine",
+     "spam_probability": 0.9971,
+     "ml_probability": 0.9119,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "adaboost",
+     "name": "AdaBoost",
+     "spam_probability": 0.9692,
+     "ml_probability": 0.4876,
+     "threshold": 0.5,
+     "label": "spam"
+    },
+    {
+     "key": "gradient_boosting",
+     "name": "Gradient Boosting",
+     "spam_probability": 0.9673,
+     "ml_probability": 0.4715,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "xgboost",
+     "name": "XGBoost",
+     "spam_probability": 0.9921,
+     "ml_probability": 0.7908,
+     "threshold": 0.83,
+     "label": "spam"
+    },
+    {
+     "key": "mlp",
+     "name": "MLP Neural Network",
+     "spam_probability": 0.9928,
+     "ml_probability": 0.8072,
+     "threshold": 0.27,
+     "label": "spam"
+    }
+   ],
+   "spam_votes": 10,
+   "total": 10,
+   "consensus": "spam"
+  }
+ },
+ "congratulations! you have been selected to win a free iphone 15. claim your prize now: text win to 80082. limited time only!": {
+  "predict": {
+   "label": "spam",
+   "is_spam": true,
+   "spam_probability": 0.9945,
+   "ml_probability": 0.88,
+   "heuristic_boost": 3.2,
+   "mode": "hybrid",
+   "confidence": 0.9945,
+   "threshold": 0.28,
+   "risk_level": "critical",
+   "model": {
+    "key": "random_forest",
+    "name": "Random Forest",
+    "family": "Ensemble (bagging)"
+   },
+   "cleaned_text": "congratulations selected win free iphone numtoken claim prize now text win phonetoken limited time",
+   "contributions": [
+    {
+     "feature": "[digit count]",
+     "kind": "engineered",
+     "value": 0.1489,
+     "contribution": 1.5333,
+     "direction": "spam"
+    },
+    {
+     "feature": "text",
+     "kind": "token",
+     "value": 0.1898,
+     "contribution": 1.0239,
+     "direction": "spam"
+    },
+    {
+     "feature": "win",
+     "kind": "token",
+     "value": 0.3945,
+     "contribution": 0.9774,
+     "direction": "spam"
+    },
+    {
+     "feature": "<PHONE>",
+     "kind": "pattern",
+     "value": 0.1444,
+     "contribution": 0.9617,
+     "direction": "spam"
+    },
+    {
+     "feature": "free",
+     "kind": "token",
+     "value": 0.1808,
+     "contribution": 0.6881,
+     "direction": "spam"
+    },
+    {
+     "feature": "win free",
+     "kind": "bigram",
+     "value": 0.3218,
+     "contribution": 0.5003,
+     "direction": "spam"
+    },
+    {
+     "feature": "[exclamation marks]",
+     "kind": "engineered",
+     "value": 0.2,
+     "contribution": 0.4146,
+     "direction": "spam"
+    },
+    {
+     "feature": "claim",
+     "kind": "token",
+     "value": 0.2163,
+     "contribution": 0.3488,
+     "direction": "spam"
+    },
+    {
+     "feature": "[message length]",
+     "kind": "engineered",
+     "value": 0.1937,
+     "contribution": 0.3081,
+     "direction": "spam"
+    },
+    {
+     "feature": "now",
+     "kind": "token",
+     "value": 0.1477,
+     "contribution": 0.2307,
+     "direction": "spam"
+    }
+   ],
+   "signals": [
+    {
+     "id": "link",
+     "label": "Embedded link",
+     "detected": false,
+     "detail": "No links found",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "credentials",
+     "label": "Account / credential lure",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "delivery",
+     "label": "Courier impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "prize",
+     "label": "Prize or reward language",
+     "detected": true,
+     "detail": "claim, congratulations, free, prize",
+     "severity": "medium",
+     "weight": 0.9
+    },
+    {
+     "id": "urgency",
+     "label": "Urgency pressure",
+     "detected": true,
+     "detail": "limited, now",
+     "severity": "medium",
+     "weight": 0.9
+    },
+    {
+     "id": "money",
+     "label": "Money or currency",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "shortcode",
+     "label": "Premium number / short code",
+     "detected": true,
+     "detail": "80082",
+     "severity": "medium",
+     "weight": 0.9
+    },
+    {
+     "id": "giftcard",
+     "label": "Gift card / untraceable payment",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "authority",
+     "label": "Boss or authority impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "pressure",
+     "label": "Secrecy or pressure to reply",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "wrongnumber",
+     "label": "Wrong-number opener",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "cta",
+     "label": "Call to action",
+     "detected": true,
+     "detail": "text",
+     "severity": "low",
+     "weight": 0.5
+    },
+    {
+     "id": "shouting",
+     "label": "Excessive capitals",
+     "detected": false,
+     "detail": "13% of letters uppercase",
+     "severity": "low",
+     "weight": 0.0
+    }
+   ],
+   "explanation": "Classified as spam with 99% confidence. The strongest learned spam indicators were “[digit count]”, “text”, “win”. Threat signals present: prize or reward language, urgency pressure, premium number / short code, call to action. Treat any links or numbers in it as untrusted.",
+   "latency_ms": 144.4
+  },
+  "compare": {
+   "votes": [
+    {
+     "key": "logistic_regression",
+     "name": "Logistic Regression",
+     "spam_probability": 0.9995,
+     "ml_probability": 0.9883,
+     "threshold": 0.36,
+     "label": "spam"
+    },
+    {
+     "key": "naive_bayes",
+     "name": "Naive Bayes",
+     "spam_probability": 1.0,
+     "ml_probability": 0.9996,
+     "threshold": 0.46,
+     "label": "spam"
+    },
+    {
+     "key": "decision_tree",
+     "name": "Decision Tree",
+     "spam_probability": 1.0,
+     "ml_probability": 1.0,
+     "threshold": 0.88,
+     "label": "spam"
+    },
+    {
+     "key": "random_forest",
+     "name": "Random Forest",
+     "spam_probability": 0.9945,
+     "ml_probability": 0.88,
+     "threshold": 0.28,
+     "label": "spam"
+    },
+    {
+     "key": "knn",
+     "name": "K-Nearest Neighbors",
+     "spam_probability": 0.9739,
+     "ml_probability": 0.6032,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "svm",
+     "name": "Support Vector Machine",
+     "spam_probability": 0.9995,
+     "ml_probability": 0.9881,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "adaboost",
+     "name": "AdaBoost",
+     "spam_probability": 0.9763,
+     "ml_probability": 0.6269,
+     "threshold": 0.5,
+     "label": "spam"
+    },
+    {
+     "key": "gradient_boosting",
+     "name": "Gradient Boosting",
+     "spam_probability": 0.9997,
+     "ml_probability": 0.9923,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "xgboost",
+     "name": "XGBoost",
+     "spam_probability": 1.0,
+     "ml_probability": 0.9999,
+     "threshold": 0.83,
+     "label": "spam"
+    },
+    {
+     "key": "mlp",
+     "name": "MLP Neural Network",
+     "spam_probability": 0.9923,
+     "ml_probability": 0.8404,
+     "threshold": 0.27,
+     "label": "spam"
+    }
+   ],
+   "spam_votes": 10,
+   "total": 10,
+   "consensus": "spam"
+  }
+ },
+ "hey, are we still on for lunch tomorrow? i can do 12:30 at the usual place.": {
+  "predict": {
+   "label": "ham",
+   "is_spam": false,
+   "spam_probability": 0.075,
+   "ml_probability": 0.075,
+   "heuristic_boost": 0.0,
+   "mode": "hybrid",
+   "confidence": 0.925,
+   "threshold": 0.28,
+   "risk_level": "low",
+   "model": {
+    "key": "random_forest",
+    "name": "Random Forest",
+    "family": "Ensemble (bagging)"
+   },
+   "cleaned_text": "hey lunch tomorrow numtoken numtoken usual place",
+   "contributions": [
+    {
+     "feature": "[digit count]",
+     "kind": "engineered",
+     "value": 0.0851,
+     "contribution": 0.5736,
+     "direction": "spam"
+    },
+    {
+     "feature": "hey",
+     "kind": "token",
+     "value": 0.2924,
+     "contribution": -0.5134,
+     "direction": "ham"
+    },
+    {
+     "feature": "<NUM>",
+     "kind": "pattern",
+     "value": 0.2616,
+     "contribution": 0.5123,
+     "direction": "spam"
+    },
+    {
+     "feature": "place",
+     "kind": "token",
+     "value": 0.3393,
+     "contribution": -0.5109,
+     "direction": "ham"
+    },
+    {
+     "feature": "tomorrow",
+     "kind": "token",
+     "value": 0.3087,
+     "contribution": -0.429,
+     "direction": "ham"
+    },
+    {
+     "feature": "lunch",
+     "kind": "token",
+     "value": 0.3602,
+     "contribution": -0.2465,
+     "direction": "ham"
+    },
+    {
+     "feature": "<NUM> <NUM>",
+     "kind": "bigram",
+     "value": 0.2585,
+     "contribution": -0.06,
+     "direction": "ham"
+    },
+    {
+     "feature": "usual",
+     "kind": "token",
+     "value": 0.438,
+     "contribution": -0.0337,
+     "direction": "ham"
+    },
+    {
+     "feature": "[uppercase ratio]",
+     "kind": "engineered",
+     "value": 0.0385,
+     "contribution": -0.0323,
+     "direction": "ham"
+    },
+    {
+     "feature": "[message length]",
+     "kind": "engineered",
+     "value": 0.1159,
+     "contribution": -0.0261,
+     "direction": "ham"
+    }
+   ],
+   "signals": [
+    {
+     "id": "link",
+     "label": "Embedded link",
+     "detected": false,
+     "detail": "No links found",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "credentials",
+     "label": "Account / credential lure",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "delivery",
+     "label": "Courier impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "prize",
+     "label": "Prize or reward language",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "urgency",
+     "label": "Urgency pressure",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "money",
+     "label": "Money or currency",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "shortcode",
+     "label": "Premium number / short code",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "giftcard",
+     "label": "Gift card / untraceable payment",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "authority",
+     "label": "Boss or authority impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "pressure",
+     "label": "Secrecy or pressure to reply",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "wrongnumber",
+     "label": "Wrong-number opener",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "cta",
+     "label": "Call to action",
+     "detected": false,
+     "detail": "None",
+     "severity": "low",
+     "weight": 0.0
+    },
+    {
+     "id": "shouting",
+     "label": "Excessive capitals",
+     "detected": false,
+     "detail": "4% of letters uppercase",
+     "severity": "low",
+     "weight": 0.0
+    }
+   ],
+   "explanation": "Classified as legitimate (ham) with 92% confidence. Conversational terms such as “hey”, “place”, “tomorrow” pushed Random Forest toward ham. No common threat signals were found.",
+   "latency_ms": 145.27
+  },
+  "compare": {
+   "votes": [
+    {
+     "key": "logistic_regression",
+     "name": "Logistic Regression",
+     "spam_probability": 0.0152,
+     "ml_probability": 0.0152,
+     "threshold": 0.36,
+     "label": "ham"
+    },
+    {
+     "key": "naive_bayes",
+     "name": "Naive Bayes",
+     "spam_probability": 0.0131,
+     "ml_probability": 0.0131,
+     "threshold": 0.46,
+     "label": "ham"
+    },
+    {
+     "key": "decision_tree",
+     "name": "Decision Tree",
+     "spam_probability": 0.0,
+     "ml_probability": 0.0,
+     "threshold": 0.88,
+     "label": "ham"
+    },
+    {
+     "key": "random_forest",
+     "name": "Random Forest",
+     "spam_probability": 0.075,
+     "ml_probability": 0.075,
+     "threshold": 0.28,
+     "label": "ham"
+    },
+    {
+     "key": "knn",
+     "name": "K-Nearest Neighbors",
+     "spam_probability": 0.0,
+     "ml_probability": 0.0,
+     "threshold": 0.38,
+     "label": "ham"
+    },
+    {
+     "key": "svm",
+     "name": "Support Vector Machine",
+     "spam_probability": 0.0085,
+     "ml_probability": 0.0085,
+     "threshold": 0.38,
+     "label": "ham"
+    },
+    {
+     "key": "adaboost",
+     "name": "AdaBoost",
+     "spam_probability": 0.4174,
+     "ml_probability": 0.4174,
+     "threshold": 0.5,
+     "label": "ham"
+    },
+    {
+     "key": "gradient_boosting",
+     "name": "Gradient Boosting",
+     "spam_probability": 0.0133,
+     "ml_probability": 0.0133,
+     "threshold": 0.38,
+     "label": "ham"
+    },
+    {
+     "key": "xgboost",
+     "name": "XGBoost",
+     "spam_probability": 0.0008,
+     "ml_probability": 0.0008,
+     "threshold": 0.83,
+     "label": "ham"
+    },
+    {
+     "key": "mlp",
+     "name": "MLP Neural Network",
+     "spam_probability": 0.0635,
+     "ml_probability": 0.0635,
+     "threshold": 0.27,
+     "label": "ham"
+    }
+   ],
+   "spam_votes": 0,
+   "total": 10,
+   "consensus": "ham"
+  }
+ },
+ "usps: your package is on hold because of an unpaid $1.99 shipping fee. pay now at usps-delivery-fee.top to release it.": {
+  "predict": {
+   "label": "spam",
+   "is_spam": true,
+   "spam_probability": 0.9768,
+   "ml_probability": 0.56,
+   "heuristic_boost": 3.5,
+   "mode": "hybrid",
+   "confidence": 0.9768,
+   "threshold": 0.28,
+   "risk_level": "critical",
+   "model": {
+    "key": "random_forest",
+    "name": "Random Forest",
+    "family": "Ensemble (bagging)"
+   },
+   "cleaned_text": "usps package hold unpaid currencytoken numtoken numtoken shipping fee pay now usps delivery fee release",
+   "contributions": [
+    {
+     "feature": "[currency mentions]",
+     "kind": "engineered",
+     "value": 0.3333,
+     "contribution": 0.8857,
+     "direction": "spam"
+    },
+    {
+     "feature": "<CURRENCY>",
+     "kind": "pattern",
+     "value": 0.2129,
+     "contribution": 0.5011,
+     "direction": "spam"
+    },
+    {
+     "feature": "<NUM>",
+     "kind": "pattern",
+     "value": 0.2348,
+     "contribution": 0.4528,
+     "direction": "spam"
+    },
+    {
+     "feature": "pay",
+     "kind": "token",
+     "value": 0.3462,
+     "contribution": -0.4241,
+     "direction": "ham"
+    },
+    {
+     "feature": "now",
+     "kind": "token",
+     "value": 0.1876,
+     "contribution": 0.3,
+     "direction": "spam"
+    },
+    {
+     "feature": "[message length]",
+     "kind": "engineered",
+     "value": 0.1841,
+     "contribution": 0.2672,
+     "direction": "spam"
+    },
+    {
+     "feature": "[digit count]",
+     "kind": "engineered",
+     "value": 0.0638,
+     "contribution": 0.2537,
+     "direction": "spam"
+    },
+    {
+     "feature": "<CURRENCY> <NUM>",
+     "kind": "bigram",
+     "value": 0.2222,
+     "contribution": 0.2192,
+     "direction": "spam"
+    },
+    {
+     "feature": "delivery",
+     "kind": "token",
+     "value": 0.3591,
+     "contribution": 0.178,
+     "direction": "spam"
+    },
+    {
+     "feature": "[special characters]",
+     "kind": "engineered",
+     "value": 0.0602,
+     "contribution": -0.1418,
+     "direction": "ham"
+    }
+   ],
+   "signals": [
+    {
+     "id": "link",
+     "label": "Embedded link",
+     "detected": true,
+     "detail": "usps-delivery-fee.top",
+     "severity": "high",
+     "weight": 1.5
+    },
+    {
+     "id": "credentials",
+     "label": "Account / credential lure",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "delivery",
+     "label": "Courier impersonation",
+     "detected": true,
+     "detail": "delivery, package, usps",
+     "severity": "medium",
+     "weight": 0.9
+    },
+    {
+     "id": "prize",
+     "label": "Prize or reward language",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "urgency",
+     "label": "Urgency pressure",
+     "detected": true,
+     "detail": "now",
+     "severity": "medium",
+     "weight": 0.9
+    },
+    {
+     "id": "money",
+     "label": "Money or currency",
+     "detected": true,
+     "detail": "$",
+     "severity": "medium",
+     "weight": 0.9
+    },
+    {
+     "id": "shortcode",
+     "label": "Premium number / short code",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "giftcard",
+     "label": "Gift card / untraceable payment",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "authority",
+     "label": "Boss or authority impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "pressure",
+     "label": "Secrecy or pressure to reply",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "wrongnumber",
+     "label": "Wrong-number opener",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "cta",
+     "label": "Call to action",
+     "detected": false,
+     "detail": "None",
+     "severity": "low",
+     "weight": 0.0
+    },
+    {
+     "id": "shouting",
+     "label": "Excessive capitals",
+     "detected": false,
+     "detail": "7% of letters uppercase",
+     "severity": "low",
+     "weight": 0.0
+    }
+   ],
+   "explanation": "Classified as spam with 98% confidence. The strongest learned spam indicators were “[currency mentions]”, “<CURRENCY>”, “<NUM>”. Threat signals present: embedded link, courier impersonation, urgency pressure, money or currency. Treat any links or numbers in it as untrusted.",
+   "latency_ms": 157.28
+  },
+  "compare": {
+   "votes": [
+    {
+     "key": "logistic_regression",
+     "name": "Logistic Regression",
+     "spam_probability": 0.927,
+     "ml_probability": 0.2772,
+     "threshold": 0.36,
+     "label": "spam"
+    },
+    {
+     "key": "naive_bayes",
+     "name": "Naive Bayes",
+     "spam_probability": 0.9541,
+     "ml_probability": 0.3856,
+     "threshold": 0.46,
+     "label": "spam"
+    },
+    {
+     "key": "decision_tree",
+     "name": "Decision Tree",
+     "spam_probability": 0.0033,
+     "ml_probability": 0.0,
+     "threshold": 0.88,
+     "label": "ham"
+    },
+    {
+     "key": "random_forest",
+     "name": "Random Forest",
+     "spam_probability": 0.9768,
+     "ml_probability": 0.56,
+     "threshold": 0.28,
+     "label": "spam"
+    },
+    {
+     "key": "knn",
+     "name": "K-Nearest Neighbors",
+     "spam_probability": 0.9581,
+     "ml_probability": 0.4082,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "svm",
+     "name": "Support Vector Machine",
+     "spam_probability": 0.9146,
+     "ml_probability": 0.2444,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "adaboost",
+     "name": "AdaBoost",
+     "spam_probability": 0.9667,
+     "ml_probability": 0.467,
+     "threshold": 0.5,
+     "label": "spam"
+    },
+    {
+     "key": "gradient_boosting",
+     "name": "Gradient Boosting",
+     "spam_probability": 0.6775,
+     "ml_probability": 0.0597,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "xgboost",
+     "name": "XGBoost",
+     "spam_probability": 0.9536,
+     "ml_probability": 0.3828,
+     "threshold": 0.83,
+     "label": "spam"
+    },
+    {
+     "key": "mlp",
+     "name": "MLP Neural Network",
+     "spam_probability": 0.9581,
+     "ml_probability": 0.4084,
+     "threshold": 0.27,
+     "label": "spam"
+    }
+   ],
+   "spam_votes": 9,
+   "total": 10,
+   "consensus": "spam"
+  }
+ },
+ "chase: a $849.00 charge was attempted on your card. if this wasn't you, log in at chase-secure-login.net to cancel it.": {
+  "predict": {
+   "label": "spam",
+   "is_spam": true,
+   "spam_probability": 0.9884,
+   "ml_probability": 0.72,
+   "heuristic_boost": 3.5,
+   "mode": "hybrid",
+   "confidence": 0.9884,
+   "threshold": 0.28,
+   "risk_level": "critical",
+   "model": {
+    "key": "random_forest",
+    "name": "Random Forest",
+    "family": "Ensemble (bagging)"
+   },
+   "cleaned_text": "chase currencytoken numtoken numtoken charge attempted card wasn log urltoken cancel",
+   "contributions": [
+    {
+     "feature": "[has URL]",
+     "kind": "engineered",
+     "value": 1.0,
+     "contribution": 4.1337,
+     "direction": "spam"
+    },
+    {
+     "feature": "[digit count]",
+     "kind": "engineered",
+     "value": 0.1064,
+     "contribution": 0.8935,
+     "direction": "spam"
+    },
+    {
+     "feature": "[currency mentions]",
+     "kind": "engineered",
+     "value": 0.3333,
+     "contribution": 0.8857,
+     "direction": "spam"
+    },
+    {
+     "feature": "<CURRENCY>",
+     "kind": "pattern",
+     "value": 0.2013,
+     "contribution": 0.4728,
+     "direction": "spam"
+    },
+    {
+     "feature": "<NUM>",
+     "kind": "pattern",
+     "value": 0.222,
+     "contribution": 0.4243,
+     "direction": "spam"
+    },
+    {
+     "feature": "<URL>",
+     "kind": "pattern",
+     "value": 0.2373,
+     "contribution": 0.3666,
+     "direction": "spam"
+    },
+    {
+     "feature": "log",
+     "kind": "token",
+     "value": 0.3554,
+     "contribution": -0.3098,
+     "direction": "ham"
+    },
+    {
+     "feature": "[message length]",
+     "kind": "engineered",
+     "value": 0.1841,
+     "contribution": 0.2672,
+     "direction": "spam"
+    },
+    {
+     "feature": "log <URL>",
+     "kind": "bigram",
+     "value": 0.3657,
+     "contribution": -0.2394,
+     "direction": "ham"
+    },
+    {
+     "feature": "[special characters]",
+     "kind": "engineered",
+     "value": 0.0752,
+     "contribution": -0.2167,
+     "direction": "ham"
+    }
+   ],
+   "signals": [
+    {
+     "id": "link",
+     "label": "Embedded link",
+     "detected": true,
+     "detail": "chase-secure-login.net",
+     "severity": "high",
+     "weight": 1.5
+    },
+    {
+     "id": "credentials",
+     "label": "Account / credential lure",
+     "detected": true,
+     "detail": "login",
+     "severity": "high",
+     "weight": 1.5
+    },
+    {
+     "id": "delivery",
+     "label": "Courier impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "prize",
+     "label": "Prize or reward language",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "urgency",
+     "label": "Urgency pressure",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "money",
+     "label": "Money or currency",
+     "detected": true,
+     "detail": "$",
+     "severity": "medium",
+     "weight": 0.9
+    },
+    {
+     "id": "shortcode",
+     "label": "Premium number / short code",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "giftcard",
+     "label": "Gift card / untraceable payment",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "authority",
+     "label": "Boss or authority impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "pressure",
+     "label": "Secrecy or pressure to reply",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "wrongnumber",
+     "label": "Wrong-number opener",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "cta",
+     "label": "Call to action",
+     "detected": false,
+     "detail": "None",
+     "severity": "low",
+     "weight": 0.0
+    },
+    {
+     "id": "shouting",
+     "label": "Excessive capitals",
+     "detected": false,
+     "detail": "4% of letters uppercase",
+     "severity": "low",
+     "weight": 0.0
+    }
+   ],
+   "explanation": "Classified as spam with 99% confidence. The strongest learned spam indicators were “[has URL]”, “[digit count]”, “[currency mentions]”. Threat signals present: embedded link, account / credential lure, money or currency. Treat any links or numbers in it as untrusted.",
+   "latency_ms": 154.7
+  },
+  "compare": {
+   "votes": [
+    {
+     "key": "logistic_regression",
+     "name": "Logistic Regression",
+     "spam_probability": 0.9991,
+     "ml_probability": 0.9708,
+     "threshold": 0.36,
+     "label": "spam"
+    },
+    {
+     "key": "naive_bayes",
+     "name": "Naive Bayes",
+     "spam_probability": 0.9998,
+     "ml_probability": 0.9948,
+     "threshold": 0.46,
+     "label": "spam"
+    },
+    {
+     "key": "decision_tree",
+     "name": "Decision Tree",
+     "spam_probability": 1.0,
+     "ml_probability": 1.0,
+     "threshold": 0.88,
+     "label": "spam"
+    },
+    {
+     "key": "random_forest",
+     "name": "Random Forest",
+     "spam_probability": 0.9884,
+     "ml_probability": 0.72,
+     "threshold": 0.28,
+     "label": "spam"
+    },
+    {
+     "key": "knn",
+     "name": "K-Nearest Neighbors",
+     "spam_probability": 0.9913,
+     "ml_probability": 0.7751,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "svm",
+     "name": "Support Vector Machine",
+     "spam_probability": 0.9998,
+     "ml_probability": 0.9926,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "adaboost",
+     "name": "AdaBoost",
+     "spam_probability": 0.9782,
+     "ml_probability": 0.5755,
+     "threshold": 0.5,
+     "label": "spam"
+    },
+    {
+     "key": "gradient_boosting",
+     "name": "Gradient Boosting",
+     "spam_probability": 0.9949,
+     "ml_probability": 0.8553,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "xgboost",
+     "name": "XGBoost",
+     "spam_probability": 0.9995,
+     "ml_probability": 0.9837,
+     "threshold": 0.83,
+     "label": "spam"
+    },
+    {
+     "key": "mlp",
+     "name": "MLP Neural Network",
+     "spam_probability": 0.9976,
+     "ml_probability": 0.925,
+     "threshold": 0.27,
+     "label": "spam"
+    }
+   ],
+   "spam_votes": 10,
+   "total": 10,
+   "consensus": "spam"
+  }
+ },
+ "congratulations! you have won a 1000 pound tesco gift card. call 09061701461 to claim. claim code kl341. valid 12 hours only!": {
+  "predict": {
+   "label": "spam",
+   "is_spam": true,
+   "spam_probability": 0.9977,
+   "ml_probability": 0.9475,
+   "heuristic_boost": 3.2,
+   "mode": "hybrid",
+   "confidence": 0.9977,
+   "threshold": 0.28,
+   "risk_level": "critical",
+   "model": {
+    "key": "random_forest",
+    "name": "Random Forest",
+    "family": "Ensemble (bagging)"
+   },
+   "cleaned_text": "congratulations won numtoken currencytoken tesco gift card call phonetoken claim claim code kl valid numtoken hours",
+   "contributions": [
+    {
+     "feature": "[digit count]",
+     "kind": "engineered",
+     "value": 0.4255,
+     "contribution": 5.6921,
+     "direction": "spam"
+    },
+    {
+     "feature": "[currency mentions]",
+     "kind": "engineered",
+     "value": 0.3333,
+     "contribution": 0.8857,
+     "direction": "spam"
+    },
+    {
+     "feature": "<PHONE>",
+     "kind": "pattern",
+     "value": 0.1252,
+     "contribution": 0.8227,
+     "direction": "spam"
+    },
+    {
+     "feature": "won",
+     "kind": "token",
+     "value": 0.1875,
+     "contribution": 0.5933,
+     "direction": "spam"
+    },
+    {
+     "feature": "claim",
+     "kind": "token",
+     "value": 0.3175,
+     "contribution": 0.514,
+     "direction": "spam"
+    },
+    {
+     "feature": "[exclamation marks]",
+     "kind": "engineered",
+     "value": 0.2,
+     "contribution": 0.4146,
+     "direction": "spam"
+    },
+    {
+     "feature": "call <PHONE>",
+     "kind": "bigram",
+     "value": 0.1579,
+     "contribution": 0.3577,
+     "direction": "spam"
+    },
+    {
+     "feature": "<CURRENCY>",
+     "kind": "pattern",
+     "value": 0.1453,
+     "contribution": 0.3362,
+     "direction": "spam"
+    },
+    {
+     "feature": "[message length]",
+     "kind": "engineered",
+     "value": 0.1952,
+     "contribution": 0.3149,
+     "direction": "spam"
+    },
+    {
+     "feature": "<NUM>",
+     "kind": "pattern",
+     "value": 0.1603,
+     "contribution": 0.2871,
+     "direction": "spam"
+    }
+   ],
+   "signals": [
+    {
+     "id": "link",
+     "label": "Embedded link",
+     "detected": false,
+     "detail": "No links found",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "credentials",
+     "label": "Account / credential lure",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "delivery",
+     "label": "Courier impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "prize",
+     "label": "Prize or reward language",
+     "detected": true,
+     "detail": "claim, congratulations, won",
+     "severity": "medium",
+     "weight": 0.9
+    },
+    {
+     "id": "urgency",
+     "label": "Urgency pressure",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "money",
+     "label": "Money or currency",
+     "detected": true,
+     "detail": "pound",
+     "severity": "medium",
+     "weight": 0.9
+    },
+    {
+     "id": "shortcode",
+     "label": "Premium number / short code",
+     "detected": true,
+     "detail": "09061701461",
+     "severity": "medium",
+     "weight": 0.9
+    },
+    {
+     "id": "giftcard",
+     "label": "Gift card / untraceable payment",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "authority",
+     "label": "Boss or authority impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "pressure",
+     "label": "Secrecy or pressure to reply",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "wrongnumber",
+     "label": "Wrong-number opener",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "cta",
+     "label": "Call to action",
+     "detected": true,
+     "detail": "call",
+     "severity": "low",
+     "weight": 0.5
+    },
+    {
+     "id": "shouting",
+     "label": "Excessive capitals",
+     "detected": false,
+     "detail": "14% of letters uppercase",
+     "severity": "low",
+     "weight": 0.0
+    }
+   ],
+   "explanation": "Classified as spam with 99.7% confidence. The strongest learned spam indicators were “[digit count]”, “[currency mentions]”, “<PHONE>”. Threat signals present: prize or reward language, money or currency, premium number / short code, call to action. Treat any links or numbers in it as untrusted.",
+   "latency_ms": 134.52
+  },
+  "compare": {
+   "votes": [
+    {
+     "key": "logistic_regression",
+     "name": "Logistic Regression",
+     "spam_probability": 1.0,
+     "ml_probability": 0.9995,
+     "threshold": 0.36,
+     "label": "spam"
+    },
+    {
+     "key": "naive_bayes",
+     "name": "Naive Bayes",
+     "spam_probability": 1.0,
+     "ml_probability": 1.0,
+     "threshold": 0.46,
+     "label": "spam"
+    },
+    {
+     "key": "decision_tree",
+     "name": "Decision Tree",
+     "spam_probability": 1.0,
+     "ml_probability": 1.0,
+     "threshold": 0.88,
+     "label": "spam"
+    },
+    {
+     "key": "random_forest",
+     "name": "Random Forest",
+     "spam_probability": 0.9977,
+     "ml_probability": 0.9475,
+     "threshold": 0.28,
+     "label": "spam"
+    },
+    {
+     "key": "knn",
+     "name": "K-Nearest Neighbors",
+     "spam_probability": 1.0,
+     "ml_probability": 1.0,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "svm",
+     "name": "Support Vector Machine",
+     "spam_probability": 1.0,
+     "ml_probability": 0.9997,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "adaboost",
+     "name": "AdaBoost",
+     "spam_probability": 0.9795,
+     "ml_probability": 0.6607,
+     "threshold": 0.5,
+     "label": "spam"
+    },
+    {
+     "key": "gradient_boosting",
+     "name": "Gradient Boosting",
+     "spam_probability": 0.9995,
+     "ml_probability": 0.9871,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "xgboost",
+     "name": "XGBoost",
+     "spam_probability": 1.0,
+     "ml_probability": 1.0,
+     "threshold": 0.83,
+     "label": "spam"
+    },
+    {
+     "key": "mlp",
+     "name": "MLP Neural Network",
+     "spam_probability": 0.998,
+     "ml_probability": 0.9542,
+     "threshold": 0.27,
+     "label": "spam"
+    }
+   ],
+   "spam_votes": 10,
+   "total": 10,
+   "consensus": "spam"
+  }
+ },
+ "hi, it's your manager. i'm stuck in a meeting and need 4 apple gift cards for a client today. text me back and i'll explain.": {
+  "predict": {
+   "label": "spam",
+   "is_spam": true,
+   "spam_probability": 0.7661,
+   "ml_probability": 0.09,
+   "heuristic_boost": 3.5,
+   "mode": "hybrid",
+   "confidence": 0.7661,
+   "threshold": 0.28,
+   "risk_level": "high",
+   "model": {
+    "key": "random_forest",
+    "name": "Random Forest",
+    "family": "Ensemble (bagging)"
+   },
+   "cleaned_text": "hi manager stuck meeting need numtoken apple gift cards client today text ll explain",
+   "contributions": [
+    {
+     "feature": "text",
+     "kind": "token",
+     "value": 0.2568,
+     "contribution": 1.3994,
+     "direction": "spam"
+    },
+    {
+     "feature": "[digit count]",
+     "kind": "engineered",
+     "value": 0.0213,
+     "contribution": -0.3861,
+     "direction": "ham"
+    },
+    {
+     "feature": "need <NUM>",
+     "kind": "bigram",
+     "value": 0.4004,
+     "contribution": -0.3503,
+     "direction": "ham"
+    },
+    {
+     "feature": "[message length]",
+     "kind": "engineered",
+     "value": 0.1937,
+     "contribution": 0.3081,
+     "direction": "spam"
+    },
+    {
+     "feature": "<NUM>",
+     "kind": "pattern",
+     "value": 0.1477,
+     "contribution": 0.2591,
+     "direction": "spam"
+    },
+    {
+     "feature": "ll",
+     "kind": "token",
+     "value": 0.2392,
+     "contribution": -0.2443,
+     "direction": "ham"
+    },
+    {
+     "feature": "meeting",
+     "kind": "token",
+     "value": 0.3369,
+     "contribution": -0.1912,
+     "direction": "ham"
+    },
+    {
+     "feature": "need",
+     "kind": "token",
+     "value": 0.2614,
+     "contribution": 0.1619,
+     "direction": "spam"
+    },
+    {
+     "feature": "hi",
+     "kind": "token",
+     "value": 0.2816,
+     "contribution": -0.1467,
+     "direction": "ham"
+    },
+    {
+     "feature": "[special characters]",
+     "kind": "engineered",
+     "value": 0.0526,
+     "contribution": -0.1044,
+     "direction": "ham"
+    }
+   ],
+   "signals": [
+    {
+     "id": "link",
+     "label": "Embedded link",
+     "detected": false,
+     "detail": "No links found",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "credentials",
+     "label": "Account / credential lure",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "delivery",
+     "label": "Courier impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "prize",
+     "label": "Prize or reward language",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "urgency",
+     "label": "Urgency pressure",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "money",
+     "label": "Money or currency",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "shortcode",
+     "label": "Premium number / short code",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "giftcard",
+     "label": "Gift card / untraceable payment",
+     "detected": true,
+     "detail": "need 4 apple gift cards",
+     "severity": "high",
+     "weight": 1.5
+    },
+    {
+     "id": "authority",
+     "label": "Boss or authority impersonation",
+     "detected": true,
+     "detail": "it's your manager",
+     "severity": "medium",
+     "weight": 0.9
+    },
+    {
+     "id": "pressure",
+     "label": "Secrecy or pressure to reply",
+     "detected": true,
+     "detail": "i'll explain, stuck in a meeting, text me back",
+     "severity": "medium",
+     "weight": 0.9
+    },
+    {
+     "id": "wrongnumber",
+     "label": "Wrong-number opener",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "cta",
+     "label": "Call to action",
+     "detected": true,
+     "detail": "text",
+     "severity": "low",
+     "weight": 0.5
+    },
+    {
+     "id": "shouting",
+     "label": "Excessive capitals",
+     "detected": false,
+     "detail": "5% of letters uppercase",
+     "severity": "low",
+     "weight": 0.0
+    }
+   ],
+   "explanation": "Classified as spam with 77% confidence. The strongest learned spam indicators were “text”, “[message length]”, “<NUM>”. Threat signals present: gift card / untraceable payment, boss or authority impersonation, secrecy or pressure to reply, call to action. Random Forest alone scored it below the spam threshold; the threat-signal layer escalated it because these patterns are under-represented in the 2011 training corpus. Treat any links or numbers in it as untrusted.",
+   "latency_ms": 156.64
+  },
+  "compare": {
+   "votes": [
+    {
+     "key": "logistic_regression",
+     "name": "Logistic Regression",
+     "spam_probability": 0.7352,
+     "ml_probability": 0.0774,
+     "threshold": 0.36,
+     "label": "spam"
+    },
+    {
+     "key": "naive_bayes",
+     "name": "Naive Bayes",
+     "spam_probability": 0.1818,
+     "ml_probability": 0.0067,
+     "threshold": 0.46,
+     "label": "ham"
+    },
+    {
+     "key": "decision_tree",
+     "name": "Decision Tree",
+     "spam_probability": 0.0033,
+     "ml_probability": 0.0,
+     "threshold": 0.88,
+     "label": "ham"
+    },
+    {
+     "key": "random_forest",
+     "name": "Random Forest",
+     "spam_probability": 0.7661,
+     "ml_probability": 0.09,
+     "threshold": 0.28,
+     "label": "spam"
+    },
+    {
+     "key": "knn",
+     "name": "K-Nearest Neighbors",
+     "spam_probability": 0.0033,
+     "ml_probability": 0.0,
+     "threshold": 0.38,
+     "label": "ham"
+    },
+    {
+     "key": "svm",
+     "name": "Support Vector Machine",
+     "spam_probability": 0.4398,
+     "ml_probability": 0.0232,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "adaboost",
+     "name": "AdaBoost",
+     "spam_probability": 0.959,
+     "ml_probability": 0.4139,
+     "threshold": 0.5,
+     "label": "spam"
+    },
+    {
+     "key": "gradient_boosting",
+     "name": "Gradient Boosting",
+     "spam_probability": 0.0844,
+     "ml_probability": 0.0028,
+     "threshold": 0.38,
+     "label": "ham"
+    },
+    {
+     "key": "xgboost",
+     "name": "XGBoost",
+     "spam_probability": 0.3182,
+     "ml_probability": 0.0139,
+     "threshold": 0.83,
+     "label": "ham"
+    },
+    {
+     "key": "mlp",
+     "name": "MLP Neural Network",
+     "spam_probability": 0.4702,
+     "ml_probability": 0.0261,
+     "threshold": 0.27,
+     "label": "spam"
+    }
+   ],
+   "spam_votes": 5,
+   "total": 10,
+   "consensus": "ham"
+  }
+ },
+ "your netflix payment was declined. update your billing info within 24 hours or your account will be cancelled: netflix-billing-update.co": {
+  "predict": {
+   "label": "spam",
+   "is_spam": true,
+   "spam_probability": 0.7416,
+   "ml_probability": 0.125,
+   "heuristic_boost": 3.0,
+   "mode": "hybrid",
+   "confidence": 0.7416,
+   "threshold": 0.28,
+   "risk_level": "high",
+   "model": {
+    "key": "random_forest",
+    "name": "Random Forest",
+    "family": "Ensemble (bagging)"
+   },
+   "cleaned_text": "netflix payment declined update billing info numtoken hours account cancelled netflix billing update",
+   "contributions": [
+    {
+     "feature": "info",
+     "kind": "token",
+     "value": 0.36,
+     "contribution": 0.6772,
+     "direction": "spam"
+    },
+    {
+     "feature": "update",
+     "kind": "token",
+     "value": 0.5766,
+     "contribution": 0.4468,
+     "direction": "spam"
+    },
+    {
+     "feature": "[message length]",
+     "kind": "engineered",
+     "value": 0.2127,
+     "contribution": 0.39,
+     "direction": "spam"
+    },
+    {
+     "feature": "account",
+     "kind": "token",
+     "value": 0.3097,
+     "contribution": 0.2608,
+     "direction": "spam"
+    },
+    {
+     "feature": "<NUM>",
+     "kind": "pattern",
+     "value": 0.1328,
+     "contribution": 0.226,
+     "direction": "spam"
+    },
+    {
+     "feature": "[digit count]",
+     "kind": "engineered",
+     "value": 0.0426,
+     "contribution": -0.0662,
+     "direction": "ham"
+    },
+    {
+     "feature": "[uppercase ratio]",
+     "kind": "engineered",
+     "value": 0.027,
+     "contribution": -0.04,
+     "direction": "ham"
+    },
+    {
+     "feature": "[special characters]",
+     "kind": "engineered",
+     "value": 0.0376,
+     "contribution": -0.0295,
+     "direction": "ham"
+    },
+    {
+     "feature": "[word count]",
+     "kind": "engineered",
+     "value": 0.1452,
+     "contribution": 0.0278,
+     "direction": "spam"
+    }
+   ],
+   "signals": [
+    {
+     "id": "link",
+     "label": "Embedded link",
+     "detected": true,
+     "detail": "netflix-billing-update.co",
+     "severity": "high",
+     "weight": 1.5
+    },
+    {
+     "id": "credentials",
+     "label": "Account / credential lure",
+     "detected": true,
+     "detail": "account",
+     "severity": "high",
+     "weight": 1.5
+    },
+    {
+     "id": "delivery",
+     "label": "Courier impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "prize",
+     "label": "Prize or reward language",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "urgency",
+     "label": "Urgency pressure",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "money",
+     "label": "Money or currency",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "shortcode",
+     "label": "Premium number / short code",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "giftcard",
+     "label": "Gift card / untraceable payment",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "authority",
+     "label": "Boss or authority impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "pressure",
+     "label": "Secrecy or pressure to reply",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "wrongnumber",
+     "label": "Wrong-number opener",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "cta",
+     "label": "Call to action",
+     "detected": false,
+     "detail": "None",
+     "severity": "low",
+     "weight": 0.0
+    },
+    {
+     "id": "shouting",
+     "label": "Excessive capitals",
+     "detected": false,
+     "detail": "3% of letters uppercase",
+     "severity": "low",
+     "weight": 0.0
+    }
+   ],
+   "explanation": "Classified as spam with 74% confidence. The strongest learned spam indicators were “info”, “update”, “[message length]”. Threat signals present: embedded link, account / credential lure. Random Forest alone scored it below the spam threshold; the threat-signal layer escalated it because these patterns are under-represented in the 2011 training corpus. Treat any links or numbers in it as untrusted.",
+   "latency_ms": 149.76
+  },
+  "compare": {
+   "votes": [
+    {
+     "key": "logistic_regression",
+     "name": "Logistic Regression",
+     "spam_probability": 0.8178,
+     "ml_probability": 0.1826,
+     "threshold": 0.36,
+     "label": "spam"
+    },
+    {
+     "key": "naive_bayes",
+     "name": "Naive Bayes",
+     "spam_probability": 0.9295,
+     "ml_probability": 0.3961,
+     "threshold": 0.46,
+     "label": "spam"
+    },
+    {
+     "key": "decision_tree",
+     "name": "Decision Tree",
+     "spam_probability": 0.002,
+     "ml_probability": 0.0,
+     "threshold": 0.88,
+     "label": "ham"
+    },
+    {
+     "key": "random_forest",
+     "name": "Random Forest",
+     "spam_probability": 0.7416,
+     "ml_probability": 0.125,
+     "threshold": 0.28,
+     "label": "spam"
+    },
+    {
+     "key": "knn",
+     "name": "K-Nearest Neighbors",
+     "spam_probability": 0.8284,
+     "ml_probability": 0.1937,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "svm",
+     "name": "Support Vector Machine",
+     "spam_probability": 0.7195,
+     "ml_probability": 0.1133,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "adaboost",
+     "name": "AdaBoost",
+     "spam_probability": 0.9432,
+     "ml_probability": 0.4527,
+     "threshold": 0.5,
+     "label": "spam"
+    },
+    {
+     "key": "gradient_boosting",
+     "name": "Gradient Boosting",
+     "spam_probability": 0.2556,
+     "ml_probability": 0.0168,
+     "threshold": 0.38,
+     "label": "ham"
+    },
+    {
+     "key": "xgboost",
+     "name": "XGBoost",
+     "spam_probability": 0.6041,
+     "ml_probability": 0.0706,
+     "threshold": 0.83,
+     "label": "ham"
+    },
+    {
+     "key": "mlp",
+     "name": "MLP Neural Network",
+     "spam_probability": 0.8802,
+     "ml_probability": 0.2678,
+     "threshold": 0.27,
+     "label": "spam"
+    }
+   ],
+   "spam_votes": 7,
+   "total": 10,
+   "consensus": "spam"
+  }
+ },
+ "final notice: you owe back taxes. a warrant will be issued for your arrest unless you call 1-866-555-0133 immediately.": {
+  "predict": {
+   "label": "spam",
+   "is_spam": true,
+   "spam_probability": 0.9409,
+   "ml_probability": 0.615,
+   "heuristic_boost": 2.3,
+   "mode": "hybrid",
+   "confidence": 0.9409,
+   "threshold": 0.28,
+   "risk_level": "critical",
+   "model": {
+    "key": "random_forest",
+    "name": "Random Forest",
+    "family": "Ensemble (bagging)"
+   },
+   "cleaned_text": "final notice owe taxes warrant issued arrest unless call numtoken numtoken numtoken numtoken immediately",
+   "contributions": [
+    {
+     "feature": "[digit count]",
+     "kind": "engineered",
+     "value": 0.234,
+     "contribution": 2.8129,
+     "direction": "spam"
+    },
+    {
+     "feature": "notice",
+     "kind": "token",
+     "value": 0.3562,
+     "contribution": 1.3236,
+     "direction": "spam"
+    },
+    {
+     "feature": "call <NUM>",
+     "kind": "bigram",
+     "value": 0.3275,
+     "contribution": 1.1011,
+     "direction": "spam"
+    },
+    {
+     "feature": "<NUM>",
+     "kind": "pattern",
+     "value": 0.2883,
+     "contribution": 0.5718,
+     "direction": "spam"
+    },
+    {
+     "feature": "unless",
+     "kind": "token",
+     "value": 0.337,
+     "contribution": -0.3716,
+     "direction": "ham"
+    },
+    {
+     "feature": "call",
+     "kind": "token",
+     "value": 0.1626,
+     "contribution": 0.2707,
+     "direction": "spam"
+    },
+    {
+     "feature": "[message length]",
+     "kind": "engineered",
+     "value": 0.1841,
+     "contribution": 0.2672,
+     "direction": "spam"
+    },
+    {
+     "feature": "final",
+     "kind": "token",
+     "value": 0.3129,
+     "contribution": 0.2146,
+     "direction": "spam"
+    },
+    {
+     "feature": "<NUM> <NUM>",
+     "kind": "bigram",
+     "value": 0.4243,
+     "contribution": -0.0995,
+     "direction": "ham"
+    },
+    {
+     "feature": "immediately",
+     "kind": "token",
+     "value": 0.337,
+     "contribution": 0.0772,
+     "direction": "spam"
+    }
+   ],
+   "signals": [
+    {
+     "id": "link",
+     "label": "Embedded link",
+     "detected": false,
+     "detail": "No links found",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "credentials",
+     "label": "Account / credential lure",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "delivery",
+     "label": "Courier impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "prize",
+     "label": "Prize or reward language",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "urgency",
+     "label": "Urgency pressure",
+     "detected": true,
+     "detail": "final notice, immediately",
+     "severity": "medium",
+     "weight": 0.9
+    },
+    {
+     "id": "money",
+     "label": "Money or currency",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "shortcode",
+     "label": "Premium number / short code",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "giftcard",
+     "label": "Gift card / untraceable payment",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "authority",
+     "label": "Boss or authority impersonation",
+     "detected": true,
+     "detail": "arrest, warrant",
+     "severity": "medium",
+     "weight": 0.9
+    },
+    {
+     "id": "pressure",
+     "label": "Secrecy or pressure to reply",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "wrongnumber",
+     "label": "Wrong-number opener",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "cta",
+     "label": "Call to action",
+     "detected": true,
+     "detail": "call",
+     "severity": "low",
+     "weight": 0.5
+    },
+    {
+     "id": "shouting",
+     "label": "Excessive capitals",
+     "detected": false,
+     "detail": "16% of letters uppercase",
+     "severity": "low",
+     "weight": 0.0
+    }
+   ],
+   "explanation": "Classified as spam with 94% confidence. The strongest learned spam indicators were “[digit count]”, “notice”, “call <NUM>”. Threat signals present: urgency pressure, boss or authority impersonation, call to action. Treat any links or numbers in it as untrusted.",
+   "latency_ms": 145.18
+  },
+  "compare": {
+   "votes": [
+    {
+     "key": "logistic_regression",
+     "name": "Logistic Regression",
+     "spam_probability": 0.994,
+     "ml_probability": 0.9434,
+     "threshold": 0.36,
+     "label": "spam"
+    },
+    {
+     "key": "naive_bayes",
+     "name": "Naive Bayes",
+     "spam_probability": 0.9817,
+     "ml_probability": 0.8434,
+     "threshold": 0.46,
+     "label": "spam"
+    },
+    {
+     "key": "decision_tree",
+     "name": "Decision Tree",
+     "spam_probability": 1.0,
+     "ml_probability": 1.0,
+     "threshold": 0.88,
+     "label": "spam"
+    },
+    {
+     "key": "random_forest",
+     "name": "Random Forest",
+     "spam_probability": 0.9409,
+     "ml_probability": 0.615,
+     "threshold": 0.28,
+     "label": "spam"
+    },
+    {
+     "key": "knn",
+     "name": "K-Nearest Neighbors",
+     "spam_probability": 0.6979,
+     "ml_probability": 0.1881,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "svm",
+     "name": "Support Vector Machine",
+     "spam_probability": 0.9986,
+     "ml_probability": 0.9865,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "adaboost",
+     "name": "AdaBoost",
+     "spam_probability": 0.9269,
+     "ml_probability": 0.5598,
+     "threshold": 0.5,
+     "label": "spam"
+    },
+    {
+     "key": "gradient_boosting",
+     "name": "Gradient Boosting",
+     "spam_probability": 0.9626,
+     "ml_probability": 0.721,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "xgboost",
+     "name": "XGBoost",
+     "spam_probability": 0.9949,
+     "ml_probability": 0.9518,
+     "threshold": 0.83,
+     "label": "spam"
+    },
+    {
+     "key": "mlp",
+     "name": "MLP Neural Network",
+     "spam_probability": 0.9406,
+     "ml_probability": 0.6137,
+     "threshold": 0.27,
+     "label": "spam"
+    }
+   ],
+   "spam_votes": 10,
+   "total": 10,
+   "consensus": "spam"
+  }
+ },
+ "hey, sorry wrong number! i'm lisa, we met at the gym last week. here's a pic of us :) bit.ly/3xyz9qa": {
+  "predict": {
+   "label": "spam",
+   "is_spam": true,
+   "spam_probability": 0.472,
+   "ml_probability": 0.075,
+   "heuristic_boost": 2.4,
+   "mode": "hybrid",
+   "confidence": 0.472,
+   "threshold": 0.28,
+   "risk_level": "elevated",
+   "model": {
+    "key": "random_forest",
+    "name": "Random Forest",
+    "family": "Ensemble (bagging)"
+   },
+   "cleaned_text": "hey sorry wrong number lisa met gym week pic bit ly xyz qa",
+   "contributions": [
+    {
+     "feature": "hey",
+     "kind": "token",
+     "value": 0.2702,
+     "contribution": -0.4735,
+     "direction": "ham"
+    },
+    {
+     "feature": "week",
+     "kind": "token",
+     "value": 0.2741,
+     "contribution": 0.4416,
+     "direction": "spam"
+    },
+    {
+     "feature": "number",
+     "kind": "token",
+     "value": 0.2852,
+     "contribution": 0.3682,
+     "direction": "spam"
+    },
+    {
+     "feature": "sorry",
+     "kind": "token",
+     "value": 0.2637,
+     "contribution": -0.3193,
+     "direction": "ham"
+    },
+    {
+     "feature": "bit",
+     "kind": "token",
+     "value": 0.3239,
+     "contribution": -0.2737,
+     "direction": "ham"
+    },
+    {
+     "feature": "[special characters]",
+     "kind": "engineered",
+     "value": 0.0752,
+     "contribution": -0.2167,
+     "direction": "ham"
+    },
+    {
+     "feature": "[exclamation marks]",
+     "kind": "engineered",
+     "value": 0.1,
+     "contribution": 0.1781,
+     "direction": "spam"
+    },
+    {
+     "feature": "[message length]",
+     "kind": "engineered",
+     "value": 0.1556,
+     "contribution": 0.1444,
+     "direction": "spam"
+    },
+    {
+     "feature": "wrong",
+     "kind": "token",
+     "value": 0.382,
+     "contribution": -0.1154,
+     "direction": "ham"
+    },
+    {
+     "feature": "pic",
+     "kind": "token",
+     "value": 0.3776,
+     "contribution": 0.0909,
+     "direction": "spam"
+    }
+   ],
+   "signals": [
+    {
+     "id": "link",
+     "label": "Embedded link",
+     "detected": true,
+     "detail": "bit.ly/3xyz9qa",
+     "severity": "high",
+     "weight": 1.5
+    },
+    {
+     "id": "credentials",
+     "label": "Account / credential lure",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "delivery",
+     "label": "Courier impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "prize",
+     "label": "Prize or reward language",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "urgency",
+     "label": "Urgency pressure",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "money",
+     "label": "Money or currency",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "shortcode",
+     "label": "Premium number / short code",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "giftcard",
+     "label": "Gift card / untraceable payment",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "authority",
+     "label": "Boss or authority impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "pressure",
+     "label": "Secrecy or pressure to reply",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "wrongnumber",
+     "label": "Wrong-number opener",
+     "detected": true,
+     "detail": "we met at, wrong number",
+     "severity": "medium",
+     "weight": 0.9
+    },
+    {
+     "id": "cta",
+     "label": "Call to action",
+     "detected": false,
+     "detail": "None",
+     "severity": "low",
+     "weight": 0.0
+    },
+    {
+     "id": "shouting",
+     "label": "Excessive capitals",
+     "detected": false,
+     "detail": "9% of letters uppercase",
+     "severity": "low",
+     "weight": 0.0
+    }
+   ],
+   "explanation": "Classified as spam with 47% confidence. The strongest learned spam indicators were “week”, “number”, “[exclamation marks]”. Threat signals present: embedded link, wrong-number opener. Random Forest alone scored it below the spam threshold; the threat-signal layer escalated it because these patterns are under-represented in the 2011 training corpus. Treat any links or numbers in it as untrusted.",
+   "latency_ms": 147.03
+  },
+  "compare": {
+   "votes": [
+    {
+     "key": "logistic_regression",
+     "name": "Logistic Regression",
+     "spam_probability": 0.2125,
+     "ml_probability": 0.0239,
+     "threshold": 0.36,
+     "label": "ham"
+    },
+    {
+     "key": "naive_bayes",
+     "name": "Naive Bayes",
+     "spam_probability": 0.0077,
+     "ml_probability": 0.0007,
+     "threshold": 0.46,
+     "label": "ham"
+    },
+    {
+     "key": "decision_tree",
+     "name": "Decision Tree",
+     "spam_probability": 0.0011,
+     "ml_probability": 0.0,
+     "threshold": 0.88,
+     "label": "ham"
+    },
+    {
+     "key": "random_forest",
+     "name": "Random Forest",
+     "spam_probability": 0.472,
+     "ml_probability": 0.075,
+     "threshold": 0.28,
+     "label": "spam"
+    },
+    {
+     "key": "knn",
+     "name": "K-Nearest Neighbors",
+     "spam_probability": 0.0011,
+     "ml_probability": 0.0,
+     "threshold": 0.38,
+     "label": "ham"
+    },
+    {
+     "key": "svm",
+     "name": "Support Vector Machine",
+     "spam_probability": 0.072,
+     "ml_probability": 0.007,
+     "threshold": 0.38,
+     "label": "ham"
+    },
+    {
+     "key": "adaboost",
+     "name": "AdaBoost",
+     "spam_probability": 0.9029,
+     "ml_probability": 0.4577,
+     "threshold": 0.5,
+     "label": "spam"
+    },
+    {
+     "key": "gradient_boosting",
+     "name": "Gradient Boosting",
+     "spam_probability": 0.3394,
+     "ml_probability": 0.0445,
+     "threshold": 0.38,
+     "label": "ham"
+    },
+    {
+     "key": "xgboost",
+     "name": "XGBoost",
+     "spam_probability": 0.7349,
+     "ml_probability": 0.2009,
+     "threshold": 0.83,
+     "label": "ham"
+    },
+    {
+     "key": "mlp",
+     "name": "MLP Neural Network",
+     "spam_probability": 0.1402,
+     "ml_probability": 0.0146,
+     "threshold": 0.27,
+     "label": "ham"
+    }
+   ],
+   "spam_votes": 2,
+   "total": 10,
+   "consensus": "ham"
+  }
+ },
+ "amazon: someone just tried to sign in to your account from russia. tap to secure your account: amzn-security-check.xyz": {
+  "predict": {
+   "label": "ham",
+   "is_spam": false,
+   "spam_probability": 0.2507,
+   "ml_probability": 0.01,
+   "heuristic_boost": 3.5,
+   "mode": "hybrid",
+   "confidence": 0.7493,
+   "threshold": 0.28,
+   "risk_level": "low",
+   "model": {
+    "key": "random_forest",
+    "name": "Random Forest",
+    "family": "Ensemble (bagging)"
+   },
+   "cleaned_text": "amazon just tried sign account russia tap secure account amzn security check xyz",
+   "contributions": [
+    {
+     "feature": "account",
+     "kind": "token",
+     "value": 0.5718,
+     "contribution": 0.4829,
+     "direction": "spam"
+    },
+    {
+     "feature": "sign",
+     "kind": "token",
+     "value": 0.4107,
+     "contribution": 0.4109,
+     "direction": "spam"
+    },
+    {
+     "feature": "[message length]",
+     "kind": "engineered",
+     "value": 0.1841,
+     "contribution": 0.2672,
+     "direction": "spam"
+    },
+    {
+     "feature": "[special characters]",
+     "kind": "engineered",
+     "value": 0.0451,
+     "contribution": -0.0669,
+     "direction": "ham"
+    },
+    {
+     "feature": "tried",
+     "kind": "token",
+     "value": 0.3647,
+     "contribution": 0.0479,
+     "direction": "spam"
+    },
+    {
+     "feature": "[uppercase ratio]",
+     "kind": "engineered",
+     "value": 0.0421,
+     "contribution": -0.0299,
+     "direction": "ham"
+    },
+    {
+     "feature": "[word count]",
+     "kind": "engineered",
+     "value": 0.1371,
+     "contribution": 0.0202,
+     "direction": "spam"
+    }
+   ],
+   "signals": [
+    {
+     "id": "link",
+     "label": "Embedded link",
+     "detected": true,
+     "detail": "amzn-security-check.xyz",
+     "severity": "high",
+     "weight": 1.5
+    },
+    {
+     "id": "credentials",
+     "label": "Account / credential lure",
+     "detected": true,
+     "detail": "account",
+     "severity": "high",
+     "weight": 1.5
+    },
+    {
+     "id": "delivery",
+     "label": "Courier impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "prize",
+     "label": "Prize or reward language",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "urgency",
+     "label": "Urgency pressure",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "money",
+     "label": "Money or currency",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "shortcode",
+     "label": "Premium number / short code",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "giftcard",
+     "label": "Gift card / untraceable payment",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "authority",
+     "label": "Boss or authority impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "pressure",
+     "label": "Secrecy or pressure to reply",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "wrongnumber",
+     "label": "Wrong-number opener",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "cta",
+     "label": "Call to action",
+     "detected": true,
+     "detail": "tap",
+     "severity": "low",
+     "weight": 0.5
+    },
+    {
+     "id": "shouting",
+     "label": "Excessive capitals",
+     "detected": false,
+     "detail": "4% of letters uppercase",
+     "severity": "low",
+     "weight": 0.0
+    }
+   ],
+   "explanation": "Classified as legitimate (ham) with 75% confidence. Conversational terms such as “[special characters]”, “[uppercase ratio]” pushed Random Forest toward ham. It still contains embedded link, account / credential lure, call to action, so stay cautious if it came from an unknown sender.",
+   "latency_ms": 138.71
+  },
+  "compare": {
+   "votes": [
+    {
+     "key": "logistic_regression",
+     "name": "Logistic Regression",
+     "spam_probability": 0.614,
+     "ml_probability": 0.0458,
+     "threshold": 0.36,
+     "label": "spam"
+    },
+    {
+     "key": "naive_bayes",
+     "name": "Naive Bayes",
+     "spam_probability": 0.8737,
+     "ml_probability": 0.1727,
+     "threshold": 0.46,
+     "label": "spam"
+    },
+    {
+     "key": "decision_tree",
+     "name": "Decision Tree",
+     "spam_probability": 0.0033,
+     "ml_probability": 0.0,
+     "threshold": 0.88,
+     "label": "ham"
+    },
+    {
+     "key": "random_forest",
+     "name": "Random Forest",
+     "spam_probability": 0.2507,
+     "ml_probability": 0.01,
+     "threshold": 0.28,
+     "label": "ham"
+    },
+    {
+     "key": "knn",
+     "name": "K-Nearest Neighbors",
+     "spam_probability": 0.0033,
+     "ml_probability": 0.0,
+     "threshold": 0.38,
+     "label": "ham"
+    },
+    {
+     "key": "svm",
+     "name": "Support Vector Machine",
+     "spam_probability": 0.3315,
+     "ml_probability": 0.0148,
+     "threshold": 0.38,
+     "label": "ham"
+    },
+    {
+     "key": "adaboost",
+     "name": "AdaBoost",
+     "spam_probability": 0.956,
+     "ml_probability": 0.3962,
+     "threshold": 0.5,
+     "label": "spam"
+    },
+    {
+     "key": "gradient_boosting",
+     "name": "Gradient Boosting",
+     "spam_probability": 0.0844,
+     "ml_probability": 0.0028,
+     "threshold": 0.38,
+     "label": "ham"
+    },
+    {
+     "key": "xgboost",
+     "name": "XGBoost",
+     "spam_probability": 0.0039,
+     "ml_probability": 0.0001,
+     "threshold": 0.83,
+     "label": "ham"
+    },
+    {
+     "key": "mlp",
+     "name": "MLP Neural Network",
+     "spam_probability": 0.8535,
+     "ml_probability": 0.1496,
+     "threshold": 0.27,
+     "label": "spam"
+    }
+   ],
+   "spam_votes": 4,
+   "total": 10,
+   "consensus": "ham"
+  }
+ },
+ "freemsg: txt win to 80086 now to claim your free ringtone! 18+ only. gbp 1.50 per msg until you reply stop.": {
+  "predict": {
+   "label": "spam",
+   "is_spam": true,
+   "spam_probability": 0.9993,
+   "ml_probability": 0.9775,
+   "heuristic_boost": 3.5,
+   "mode": "hybrid",
+   "confidence": 0.9993,
+   "threshold": 0.28,
+   "risk_level": "critical",
+   "model": {
+    "key": "random_forest",
+    "name": "Random Forest",
+    "family": "Ensemble (bagging)"
+   },
+   "cleaned_text": "freemsg txt win phonetoken now claim free ringtone numtoken currencytoken numtoken numtoken msg reply stop",
+   "contributions": [
+    {
+     "feature": "[digit count]",
+     "kind": "engineered",
+     "value": 0.2128,
+     "contribution": 2.493,
+     "direction": "spam"
+    },
+    {
+     "feature": "reply",
+     "kind": "token",
+     "value": 0.165,
+     "contribution": 0.9589,
+     "direction": "spam"
+    },
+    {
+     "feature": "ringtone",
+     "kind": "token",
+     "value": 0.2116,
+     "contribution": 0.9016,
+     "direction": "spam"
+    },
+    {
+     "feature": "[currency mentions]",
+     "kind": "engineered",
+     "value": 0.3333,
+     "contribution": 0.8857,
+     "direction": "spam"
+    },
+    {
+     "feature": "<PHONE>",
+     "kind": "pattern",
+     "value": 0.1156,
+     "contribution": 0.7528,
+     "direction": "spam"
+    },
+    {
+     "feature": "txt",
+     "kind": "token",
+     "value": 0.1575,
+     "contribution": 0.6088,
+     "direction": "spam"
+    },
+    {
+     "feature": "free",
+     "kind": "token",
+     "value": 0.1447,
+     "contribution": 0.5448,
+     "direction": "spam"
+    },
+    {
+     "feature": "win",
+     "kind": "token",
+     "value": 0.1865,
+     "contribution": 0.4592,
+     "direction": "spam"
+    },
+    {
+     "feature": "freemsg",
+     "kind": "token",
+     "value": 0.2339,
+     "contribution": 0.456,
+     "direction": "spam"
+    },
+    {
+     "feature": "stop",
+     "kind": "token",
+     "value": 0.1628,
+     "contribution": 0.3485,
+     "direction": "spam"
+    }
+   ],
+   "signals": [
+    {
+     "id": "link",
+     "label": "Embedded link",
+     "detected": false,
+     "detail": "No links found",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "credentials",
+     "label": "Account / credential lure",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "delivery",
+     "label": "Courier impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "prize",
+     "label": "Prize or reward language",
+     "detected": true,
+     "detail": "claim, free, win",
+     "severity": "medium",
+     "weight": 0.9
+    },
+    {
+     "id": "urgency",
+     "label": "Urgency pressure",
+     "detected": true,
+     "detail": "now",
+     "severity": "medium",
+     "weight": 0.9
+    },
+    {
+     "id": "money",
+     "label": "Money or currency",
+     "detected": true,
+     "detail": "gbp",
+     "severity": "medium",
+     "weight": 0.9
+    },
+    {
+     "id": "shortcode",
+     "label": "Premium number / short code",
+     "detected": true,
+     "detail": "80086",
+     "severity": "medium",
+     "weight": 0.9
+    },
+    {
+     "id": "giftcard",
+     "label": "Gift card / untraceable payment",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "authority",
+     "label": "Boss or authority impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "pressure",
+     "label": "Secrecy or pressure to reply",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "wrongnumber",
+     "label": "Wrong-number opener",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "cta",
+     "label": "Call to action",
+     "detected": true,
+     "detail": "reply, txt",
+     "severity": "low",
+     "weight": 0.5
+    },
+    {
+     "id": "shouting",
+     "label": "Excessive capitals",
+     "detected": false,
+     "detail": "24% of letters uppercase",
+     "severity": "low",
+     "weight": 0.0
+    }
+   ],
+   "explanation": "Classified as spam with 99.9% confidence. The strongest learned spam indicators were “[digit count]”, “reply”, “ringtone”. Threat signals present: prize or reward language, urgency pressure, money or currency, premium number / short code, call to action. Treat any links or numbers in it as untrusted.",
+   "latency_ms": 165.07
+  },
+  "compare": {
+   "votes": [
+    {
+     "key": "logistic_regression",
+     "name": "Logistic Regression",
+     "spam_probability": 1.0,
+     "ml_probability": 0.9997,
+     "threshold": 0.36,
+     "label": "spam"
+    },
+    {
+     "key": "naive_bayes",
+     "name": "Naive Bayes",
+     "spam_probability": 1.0,
+     "ml_probability": 1.0,
+     "threshold": 0.46,
+     "label": "spam"
+    },
+    {
+     "key": "decision_tree",
+     "name": "Decision Tree",
+     "spam_probability": 1.0,
+     "ml_probability": 1.0,
+     "threshold": 0.88,
+     "label": "spam"
+    },
+    {
+     "key": "random_forest",
+     "name": "Random Forest",
+     "spam_probability": 0.9993,
+     "ml_probability": 0.9775,
+     "threshold": 0.28,
+     "label": "spam"
+    },
+    {
+     "key": "knn",
+     "name": "K-Nearest Neighbors",
+     "spam_probability": 0.9927,
+     "ml_probability": 0.8033,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "svm",
+     "name": "Support Vector Machine",
+     "spam_probability": 1.0,
+     "ml_probability": 0.9999,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "adaboost",
+     "name": "AdaBoost",
+     "spam_probability": 0.9828,
+     "ml_probability": 0.633,
+     "threshold": 0.5,
+     "label": "spam"
+    },
+    {
+     "key": "gradient_boosting",
+     "name": "Gradient Boosting",
+     "spam_probability": 0.9999,
+     "ml_probability": 0.9952,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "xgboost",
+     "name": "XGBoost",
+     "spam_probability": 1.0,
+     "ml_probability": 1.0,
+     "threshold": 0.83,
+     "label": "spam"
+    },
+    {
+     "key": "mlp",
+     "name": "MLP Neural Network",
+     "spam_probability": 0.9992,
+     "ml_probability": 0.974,
+     "threshold": 0.27,
+     "label": "spam"
+    }
+   ],
+   "spam_votes": 10,
+   "total": 10,
+   "consensus": "spam"
+  }
+ },
+ "your social security number has been suspended due to suspicious activity. reply yes to speak with a federal officer.": {
+  "predict": {
+   "label": "spam",
+   "is_spam": true,
+   "spam_probability": 0.6425,
+   "ml_probability": 0.09,
+   "heuristic_boost": 2.9,
+   "mode": "hybrid",
+   "confidence": 0.6425,
+   "threshold": 0.28,
+   "risk_level": "high",
+   "model": {
+    "key": "random_forest",
+    "name": "Random Forest",
+    "family": "Ensemble (bagging)"
+   },
+   "cleaned_text": "social security number suspended suspicious activity reply yes speak federal officer",
+   "contributions": [
+    {
+     "feature": "reply",
+     "kind": "token",
+     "value": 0.2801,
+     "contribution": 1.6446,
+     "direction": "spam"
+    },
+    {
+     "feature": "number",
+     "kind": "token",
+     "value": 0.2964,
+     "contribution": 0.3829,
+     "direction": "spam"
+    },
+    {
+     "feature": "[message length]",
+     "kind": "engineered",
+     "value": 0.1825,
+     "contribution": 0.2604,
+     "direction": "spam"
+    },
+    {
+     "feature": "[special characters]",
+     "kind": "engineered",
+     "value": 0.015,
+     "contribution": 0.0828,
+     "direction": "spam"
+    },
+    {
+     "feature": "yes",
+     "kind": "token",
+     "value": 0.2947,
+     "contribution": -0.0495,
+     "direction": "ham"
+    },
+    {
+     "feature": "[word count]",
+     "kind": "engineered",
+     "value": 0.1452,
+     "contribution": 0.0278,
+     "direction": "spam"
+    },
+    {
+     "feature": "reply yes",
+     "kind": "bigram",
+     "value": 0.4372,
+     "contribution": 0.0111,
+     "direction": "spam"
+    },
+    {
+     "feature": "[uppercase ratio]",
+     "kind": "engineered",
+     "value": 0.0722,
+     "contribution": -0.0099,
+     "direction": "ham"
+    }
+   ],
+   "signals": [
+    {
+     "id": "link",
+     "label": "Embedded link",
+     "detected": false,
+     "detail": "No links found",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "credentials",
+     "label": "Account / credential lure",
+     "detected": true,
+     "detail": "suspended",
+     "severity": "high",
+     "weight": 1.5
+    },
+    {
+     "id": "delivery",
+     "label": "Courier impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "prize",
+     "label": "Prize or reward language",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "urgency",
+     "label": "Urgency pressure",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "money",
+     "label": "Money or currency",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "shortcode",
+     "label": "Premium number / short code",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "giftcard",
+     "label": "Gift card / untraceable payment",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "authority",
+     "label": "Boss or authority impersonation",
+     "detected": true,
+     "detail": "federal officer",
+     "severity": "medium",
+     "weight": 0.9
+    },
+    {
+     "id": "pressure",
+     "label": "Secrecy or pressure to reply",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "wrongnumber",
+     "label": "Wrong-number opener",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "cta",
+     "label": "Call to action",
+     "detected": true,
+     "detail": "reply",
+     "severity": "low",
+     "weight": 0.5
+    },
+    {
+     "id": "shouting",
+     "label": "Excessive capitals",
+     "detected": false,
+     "detail": "7% of letters uppercase",
+     "severity": "low",
+     "weight": 0.0
+    }
+   ],
+   "explanation": "Classified as spam with 64% confidence. The strongest learned spam indicators were “reply”, “number”, “[message length]”. Threat signals present: account / credential lure, boss or authority impersonation, call to action. Random Forest alone scored it below the spam threshold; the threat-signal layer escalated it because these patterns are under-represented in the 2011 training corpus. Treat any links or numbers in it as untrusted.",
+   "latency_ms": 153.93
+  },
+  "compare": {
+   "votes": [
+    {
+     "key": "logistic_regression",
+     "name": "Logistic Regression",
+     "spam_probability": 0.7519,
+     "ml_probability": 0.1429,
+     "threshold": 0.36,
+     "label": "spam"
+    },
+    {
+     "key": "naive_bayes",
+     "name": "Naive Bayes",
+     "spam_probability": 0.8863,
+     "ml_probability": 0.3002,
+     "threshold": 0.46,
+     "label": "spam"
+    },
+    {
+     "key": "decision_tree",
+     "name": "Decision Tree",
+     "spam_probability": 0.0018,
+     "ml_probability": 0.0,
+     "threshold": 0.88,
+     "label": "ham"
+    },
+    {
+     "key": "random_forest",
+     "name": "Random Forest",
+     "spam_probability": 0.6425,
+     "ml_probability": 0.09,
+     "threshold": 0.28,
+     "label": "spam"
+    },
+    {
+     "key": "knn",
+     "name": "K-Nearest Neighbors",
+     "spam_probability": 0.0018,
+     "ml_probability": 0.0,
+     "threshold": 0.38,
+     "label": "ham"
+    },
+    {
+     "key": "svm",
+     "name": "Support Vector Machine",
+     "spam_probability": 0.6591,
+     "ml_probability": 0.0961,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "adaboost",
+     "name": "AdaBoost",
+     "spam_probability": 0.9364,
+     "ml_probability": 0.4474,
+     "threshold": 0.5,
+     "label": "spam"
+    },
+    {
+     "key": "gradient_boosting",
+     "name": "Gradient Boosting",
+     "spam_probability": 0.3103,
+     "ml_probability": 0.0242,
+     "threshold": 0.38,
+     "label": "ham"
+    },
+    {
+     "key": "xgboost",
+     "name": "XGBoost",
+     "spam_probability": 0.3209,
+     "ml_probability": 0.0253,
+     "threshold": 0.83,
+     "label": "ham"
+    },
+    {
+     "key": "mlp",
+     "name": "MLP Neural Network",
+     "spam_probability": 0.7689,
+     "ml_probability": 0.1547,
+     "threshold": 0.27,
+     "label": "spam"
+    }
+   ],
+   "spam_votes": 6,
+   "total": 10,
+   "consensus": "spam"
+  }
+ },
+ "you received $250 from a venmo user. accept within 30 minutes or it will be returned: venmo-payments-claim.com": {
+  "predict": {
+   "label": "spam",
+   "is_spam": true,
+   "spam_probability": 0.9848,
+   "ml_probability": 0.705,
+   "heuristic_boost": 3.3,
+   "mode": "hybrid",
+   "confidence": 0.9848,
+   "threshold": 0.28,
+   "risk_level": "critical",
+   "model": {
+    "key": "random_forest",
+    "name": "Random Forest",
+    "family": "Ensemble (bagging)"
+   },
+   "cleaned_text": "received currencytoken numtoken venmo user accept numtoken minutes returned urltoken",
+   "contributions": [
+    {
+     "feature": "[has URL]",
+     "kind": "engineered",
+     "value": 1.0,
+     "contribution": 4.1337,
+     "direction": "spam"
+    },
+    {
+     "feature": "user",
+     "kind": "token",
+     "value": 0.3518,
+     "contribution": 1.4194,
+     "direction": "spam"
+    },
+    {
+     "feature": "[digit count]",
+     "kind": "engineered",
+     "value": 0.1064,
+     "contribution": 0.8935,
+     "direction": "spam"
+    },
+    {
+     "feature": "[currency mentions]",
+     "kind": "engineered",
+     "value": 0.3333,
+     "contribution": 0.8857,
+     "direction": "spam"
+    },
+    {
+     "feature": "received",
+     "kind": "token",
+     "value": 0.3918,
+     "contribution": 0.605,
+     "direction": "spam"
+    },
+    {
+     "feature": "<CURRENCY>",
+     "kind": "pattern",
+     "value": 0.1936,
+     "contribution": 0.4541,
+     "direction": "spam"
+    },
+    {
+     "feature": "<NUM>",
+     "kind": "pattern",
+     "value": 0.2136,
+     "contribution": 0.4055,
+     "direction": "spam"
+    },
+    {
+     "feature": "<URL>",
+     "kind": "pattern",
+     "value": 0.2283,
+     "contribution": 0.3524,
+     "direction": "spam"
+    },
+    {
+     "feature": "[message length]",
+     "kind": "engineered",
+     "value": 0.1714,
+     "contribution": 0.2126,
+     "direction": "spam"
+    },
+    {
+     "feature": "<CURRENCY> <NUM>",
+     "kind": "bigram",
+     "value": 0.2021,
+     "contribution": 0.1987,
+     "direction": "spam"
+    }
+   ],
+   "signals": [
+    {
+     "id": "link",
+     "label": "Embedded link",
+     "detected": true,
+     "detail": "venmo-payments-claim.com",
+     "severity": "high",
+     "weight": 1.5
+    },
+    {
+     "id": "credentials",
+     "label": "Account / credential lure",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "delivery",
+     "label": "Courier impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "prize",
+     "label": "Prize or reward language",
+     "detected": true,
+     "detail": "claim",
+     "severity": "medium",
+     "weight": 0.9
+    },
+    {
+     "id": "urgency",
+     "label": "Urgency pressure",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "money",
+     "label": "Money or currency",
+     "detected": true,
+     "detail": "$",
+     "severity": "medium",
+     "weight": 0.9
+    },
+    {
+     "id": "shortcode",
+     "label": "Premium number / short code",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "giftcard",
+     "label": "Gift card / untraceable payment",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "authority",
+     "label": "Boss or authority impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "pressure",
+     "label": "Secrecy or pressure to reply",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "wrongnumber",
+     "label": "Wrong-number opener",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "cta",
+     "label": "Call to action",
+     "detected": false,
+     "detail": "None",
+     "severity": "low",
+     "weight": 0.0
+    },
+    {
+     "id": "shouting",
+     "label": "Excessive capitals",
+     "detected": false,
+     "detail": "4% of letters uppercase",
+     "severity": "low",
+     "weight": 0.0
+    }
+   ],
+   "explanation": "Classified as spam with 98% confidence. The strongest learned spam indicators were “[has URL]”, “user”, “[digit count]”. Threat signals present: embedded link, prize or reward language, money or currency. Treat any links or numbers in it as untrusted.",
+   "latency_ms": 140.63
+  },
+  "compare": {
+   "votes": [
+    {
+     "key": "logistic_regression",
+     "name": "Logistic Regression",
+     "spam_probability": 0.9999,
+     "ml_probability": 0.9979,
+     "threshold": 0.36,
+     "label": "spam"
+    },
+    {
+     "key": "naive_bayes",
+     "name": "Naive Bayes",
+     "spam_probability": 0.9998,
+     "ml_probability": 0.9955,
+     "threshold": 0.46,
+     "label": "spam"
+    },
+    {
+     "key": "decision_tree",
+     "name": "Decision Tree",
+     "spam_probability": 1.0,
+     "ml_probability": 1.0,
+     "threshold": 0.88,
+     "label": "spam"
+    },
+    {
+     "key": "random_forest",
+     "name": "Random Forest",
+     "spam_probability": 0.9848,
+     "ml_probability": 0.705,
+     "threshold": 0.28,
+     "label": "spam"
+    },
+    {
+     "key": "knn",
+     "name": "K-Nearest Neighbors",
+     "spam_probability": 0.9913,
+     "ml_probability": 0.8082,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "svm",
+     "name": "Support Vector Machine",
+     "spam_probability": 1.0,
+     "ml_probability": 0.9998,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "adaboost",
+     "name": "AdaBoost",
+     "spam_probability": 0.9723,
+     "ml_probability": 0.5643,
+     "threshold": 0.5,
+     "label": "spam"
+    },
+    {
+     "key": "gradient_boosting",
+     "name": "Gradient Boosting",
+     "spam_probability": 1.0,
+     "ml_probability": 0.9997,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "xgboost",
+     "name": "XGBoost",
+     "spam_probability": 0.9999,
+     "ml_probability": 0.9979,
+     "threshold": 0.83,
+     "label": "spam"
+    },
+    {
+     "key": "mlp",
+     "name": "MLP Neural Network",
+     "spam_probability": 0.9963,
+     "ml_probability": 0.9082,
+     "threshold": 0.27,
+     "label": "spam"
+    }
+   ],
+   "spam_votes": 10,
+   "total": 10,
+   "consensus": "spam"
+  }
+ },
+ "don't forget grandma's birthday dinner on sunday at 5. can you pick up a cake on the way?": {
+  "predict": {
+   "label": "ham",
+   "is_spam": false,
+   "spam_probability": 0.0025,
+   "ml_probability": 0.0025,
+   "heuristic_boost": 0.0,
+   "mode": "hybrid",
+   "confidence": 0.9975,
+   "threshold": 0.28,
+   "risk_level": "low",
+   "model": {
+    "key": "random_forest",
+    "name": "Random Forest",
+    "family": "Ensemble (bagging)"
+   },
+   "cleaned_text": "don forget grandma birthday dinner sunday numtoken pick cake way",
+   "contributions": [
+    {
+     "feature": "[digit count]",
+     "kind": "engineered",
+     "value": 0.0213,
+     "contribution": -0.3861,
+     "direction": "ham"
+    },
+    {
+     "feature": "don",
+     "kind": "token",
+     "value": 0.2216,
+     "contribution": -0.3385,
+     "direction": "ham"
+    },
+    {
+     "feature": "way",
+     "kind": "token",
+     "value": 0.2435,
+     "contribution": -0.2906,
+     "direction": "ham"
+    },
+    {
+     "feature": "<NUM>",
+     "kind": "pattern",
+     "value": 0.1222,
+     "contribution": 0.2024,
+     "direction": "spam"
+    },
+    {
+     "feature": "pick",
+     "kind": "token",
+     "value": 0.2618,
+     "contribution": -0.1906,
+     "direction": "ham"
+    },
+    {
+     "feature": "dinner",
+     "kind": "token",
+     "value": 0.2817,
+     "contribution": -0.1533,
+     "direction": "ham"
+    },
+    {
+     "feature": "sunday",
+     "kind": "token",
+     "value": 0.3408,
+     "contribution": -0.0994,
+     "direction": "ham"
+    },
+    {
+     "feature": "birthday",
+     "kind": "token",
+     "value": 0.3003,
+     "contribution": -0.0796,
+     "direction": "ham"
+    },
+    {
+     "feature": "[message length]",
+     "kind": "engineered",
+     "value": 0.1381,
+     "contribution": 0.0694,
+     "direction": "spam"
+    },
+    {
+     "feature": "don forget",
+     "kind": "bigram",
+     "value": 0.3602,
+     "contribution": -0.0286,
+     "direction": "ham"
+    }
+   ],
+   "signals": [
+    {
+     "id": "link",
+     "label": "Embedded link",
+     "detected": false,
+     "detail": "No links found",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "credentials",
+     "label": "Account / credential lure",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "delivery",
+     "label": "Courier impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "prize",
+     "label": "Prize or reward language",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "urgency",
+     "label": "Urgency pressure",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "money",
+     "label": "Money or currency",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "shortcode",
+     "label": "Premium number / short code",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "giftcard",
+     "label": "Gift card / untraceable payment",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "authority",
+     "label": "Boss or authority impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "pressure",
+     "label": "Secrecy or pressure to reply",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "wrongnumber",
+     "label": "Wrong-number opener",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "cta",
+     "label": "Call to action",
+     "detected": false,
+     "detail": "None",
+     "severity": "low",
+     "weight": 0.0
+    },
+    {
+     "id": "shouting",
+     "label": "Excessive capitals",
+     "detected": false,
+     "detail": "6% of letters uppercase",
+     "severity": "low",
+     "weight": 0.0
+    }
+   ],
+   "explanation": "Classified as legitimate (ham) with 99.7% confidence. Conversational terms such as “[digit count]”, “don”, “way” pushed Random Forest toward ham. No common threat signals were found.",
+   "latency_ms": 148.22
+  },
+  "compare": {
+   "votes": [
+    {
+     "key": "logistic_regression",
+     "name": "Logistic Regression",
+     "spam_probability": 0.009,
+     "ml_probability": 0.009,
+     "threshold": 0.36,
+     "label": "ham"
+    },
+    {
+     "key": "naive_bayes",
+     "name": "Naive Bayes",
+     "spam_probability": 0.0004,
+     "ml_probability": 0.0004,
+     "threshold": 0.46,
+     "label": "ham"
+    },
+    {
+     "key": "decision_tree",
+     "name": "Decision Tree",
+     "spam_probability": 0.0,
+     "ml_probability": 0.0,
+     "threshold": 0.88,
+     "label": "ham"
+    },
+    {
+     "key": "random_forest",
+     "name": "Random Forest",
+     "spam_probability": 0.0025,
+     "ml_probability": 0.0025,
+     "threshold": 0.28,
+     "label": "ham"
+    },
+    {
+     "key": "knn",
+     "name": "K-Nearest Neighbors",
+     "spam_probability": 0.0,
+     "ml_probability": 0.0,
+     "threshold": 0.38,
+     "label": "ham"
+    },
+    {
+     "key": "svm",
+     "name": "Support Vector Machine",
+     "spam_probability": 0.0026,
+     "ml_probability": 0.0026,
+     "threshold": 0.38,
+     "label": "ham"
+    },
+    {
+     "key": "adaboost",
+     "name": "AdaBoost",
+     "spam_probability": 0.38,
+     "ml_probability": 0.38,
+     "threshold": 0.5,
+     "label": "ham"
+    },
+    {
+     "key": "gradient_boosting",
+     "name": "Gradient Boosting",
+     "spam_probability": 0.0028,
+     "ml_probability": 0.0028,
+     "threshold": 0.38,
+     "label": "ham"
+    },
+    {
+     "key": "xgboost",
+     "name": "XGBoost",
+     "spam_probability": 0.0001,
+     "ml_probability": 0.0001,
+     "threshold": 0.83,
+     "label": "ham"
+    },
+    {
+     "key": "mlp",
+     "name": "MLP Neural Network",
+     "spam_probability": 0.0198,
+     "ml_probability": 0.0198,
+     "threshold": 0.27,
+     "label": "ham"
+    }
+   ],
+   "spam_votes": 0,
+   "total": 10,
+   "consensus": "ham"
+  }
+ },
+ "cvs: your prescription is ready for pickup at 1200 main st. reply stop to opt out of text alerts.": {
+  "predict": {
+   "label": "spam",
+   "is_spam": true,
+   "spam_probability": 0.5938,
+   "ml_probability": 0.47,
+   "heuristic_boost": 0.5,
+   "mode": "hybrid",
+   "confidence": 0.5938,
+   "threshold": 0.28,
+   "risk_level": "elevated",
+   "model": {
+    "key": "random_forest",
+    "name": "Random Forest",
+    "family": "Ensemble (bagging)"
+   },
+   "cleaned_text": "cvs prescription ready pickup numtoken main st reply stop opt text alerts",
+   "contributions": [
+    {
+     "feature": "reply",
+     "kind": "token",
+     "value": 0.3085,
+     "contribution": 1.814,
+     "direction": "spam"
+    },
+    {
+     "feature": "text",
+     "kind": "token",
+     "value": 0.284,
+     "contribution": 1.552,
+     "direction": "spam"
+    },
+    {
+     "feature": "stop",
+     "kind": "token",
+     "value": 0.3044,
+     "contribution": 0.6606,
+     "direction": "spam"
+    },
+    {
+     "feature": "reply stop",
+     "kind": "bigram",
+     "value": 0.4717,
+     "contribution": 0.6064,
+     "direction": "spam"
+    },
+    {
+     "feature": "[digit count]",
+     "kind": "engineered",
+     "value": 0.0851,
+     "contribution": 0.5736,
+     "direction": "spam"
+    },
+    {
+     "feature": "opt",
+     "kind": "token",
+     "value": 0.4489,
+     "contribution": 0.5691,
+     "direction": "spam"
+    },
+    {
+     "feature": "st",
+     "kind": "token",
+     "value": 0.3726,
+     "contribution": -0.3492,
+     "direction": "ham"
+    },
+    {
+     "feature": "<NUM>",
+     "kind": "pattern",
+     "value": 0.1634,
+     "contribution": 0.294,
+     "direction": "spam"
+    },
+    {
+     "feature": "[message length]",
+     "kind": "engineered",
+     "value": 0.1508,
+     "contribution": 0.124,
+     "direction": "spam"
+    },
+    {
+     "feature": "[special characters]",
+     "kind": "engineered",
+     "value": 0.0226,
+     "contribution": 0.0454,
+     "direction": "spam"
+    }
+   ],
+   "signals": [
+    {
+     "id": "link",
+     "label": "Embedded link",
+     "detected": false,
+     "detail": "No links found",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "credentials",
+     "label": "Account / credential lure",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "delivery",
+     "label": "Courier impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "prize",
+     "label": "Prize or reward language",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "urgency",
+     "label": "Urgency pressure",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "money",
+     "label": "Money or currency",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "shortcode",
+     "label": "Premium number / short code",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "giftcard",
+     "label": "Gift card / untraceable payment",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "authority",
+     "label": "Boss or authority impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "pressure",
+     "label": "Secrecy or pressure to reply",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "wrongnumber",
+     "label": "Wrong-number opener",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "cta",
+     "label": "Call to action",
+     "detected": true,
+     "detail": "reply, text",
+     "severity": "low",
+     "weight": 0.5
+    },
+    {
+     "id": "shouting",
+     "label": "Excessive capitals",
+     "detected": false,
+     "detail": "15% of letters uppercase",
+     "severity": "low",
+     "weight": 0.0
+    }
+   ],
+   "explanation": "Classified as spam with 59% confidence. The strongest learned spam indicators were “reply”, “text”, “stop”. Threat signals present: call to action. Treat any links or numbers in it as untrusted.",
+   "latency_ms": 145.22
+  },
+  "compare": {
+   "votes": [
+    {
+     "key": "logistic_regression",
+     "name": "Logistic Regression",
+     "spam_probability": 0.9585,
+     "ml_probability": 0.9334,
+     "threshold": 0.36,
+     "label": "spam"
+    },
+    {
+     "key": "naive_bayes",
+     "name": "Naive Bayes",
+     "spam_probability": 0.9655,
+     "ml_probability": 0.9443,
+     "threshold": 0.46,
+     "label": "spam"
+    },
+    {
+     "key": "decision_tree",
+     "name": "Decision Tree",
+     "spam_probability": 0.8508,
+     "ml_probability": 0.7758,
+     "threshold": 0.88,
+     "label": "ham"
+    },
+    {
+     "key": "random_forest",
+     "name": "Random Forest",
+     "spam_probability": 0.5938,
+     "ml_probability": 0.47,
+     "threshold": 0.28,
+     "label": "spam"
+    },
+    {
+     "key": "knn",
+     "name": "K-Nearest Neighbors",
+     "spam_probability": 0.9999,
+     "ml_probability": 1.0,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "svm",
+     "name": "Support Vector Machine",
+     "spam_probability": 0.9794,
+     "ml_probability": 0.9665,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "adaboost",
+     "name": "AdaBoost",
+     "spam_probability": 0.6306,
+     "ml_probability": 0.5087,
+     "threshold": 0.5,
+     "label": "spam"
+    },
+    {
+     "key": "gradient_boosting",
+     "name": "Gradient Boosting",
+     "spam_probability": 0.8143,
+     "ml_probability": 0.7267,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "xgboost",
+     "name": "XGBoost",
+     "spam_probability": 0.9965,
+     "ml_probability": 0.9942,
+     "threshold": 0.83,
+     "label": "spam"
+    },
+    {
+     "key": "mlp",
+     "name": "MLP Neural Network",
+     "spam_probability": 0.7696,
+     "ml_probability": 0.6696,
+     "threshold": 0.27,
+     "label": "spam"
+    }
+   ],
+   "spam_votes": 9,
+   "total": 10,
+   "consensus": "spam"
+  }
+ },
+ "running 10 min late, can you grab us a table?": {
+  "predict": {
+   "label": "ham",
+   "is_spam": false,
+   "spam_probability": 0.04,
+   "ml_probability": 0.04,
+   "heuristic_boost": 0.0,
+   "mode": "hybrid",
+   "confidence": 0.96,
+   "threshold": 0.28,
+   "risk_level": "low",
+   "model": {
+    "key": "random_forest",
+    "name": "Random Forest",
+    "family": "Ensemble (bagging)"
+   },
+   "cleaned_text": "running numtoken min late grab table",
+   "contributions": [
+    {
+     "feature": "running",
+     "kind": "token",
+     "value": 0.4972,
+     "contribution": 1.0568,
+     "direction": "spam"
+    },
+    {
+     "feature": "<NUM>",
+     "kind": "pattern",
+     "value": 0.1647,
+     "contribution": 0.2969,
+     "direction": "spam"
+    },
+    {
+     "feature": "late",
+     "kind": "token",
+     "value": 0.3571,
+     "contribution": -0.2448,
+     "direction": "ham"
+    },
+    {
+     "feature": "[message length]",
+     "kind": "engineered",
+     "value": 0.0683,
+     "contribution": -0.2307,
+     "direction": "ham"
+    },
+    {
+     "feature": "min",
+     "kind": "token",
+     "value": 0.3542,
+     "contribution": 0.2229,
+     "direction": "spam"
+    },
+    {
+     "feature": "[special characters]",
+     "kind": "engineered",
+     "value": 0.015,
+     "contribution": 0.0828,
+     "direction": "spam"
+    },
+    {
+     "feature": "table",
+     "kind": "token",
+     "value": 0.5116,
+     "contribution": -0.0692,
+     "direction": "ham"
+    },
+    {
+     "feature": "[digit count]",
+     "kind": "engineered",
+     "value": 0.0426,
+     "contribution": -0.0662,
+     "direction": "ham"
+    },
+    {
+     "feature": "<NUM> min",
+     "kind": "bigram",
+     "value": 0.4593,
+     "contribution": -0.0544,
+     "direction": "ham"
+    },
+    {
+     "feature": "[word count]",
+     "kind": "engineered",
+     "value": 0.0726,
+     "contribution": -0.0401,
+     "direction": "ham"
+    }
+   ],
+   "signals": [
+    {
+     "id": "link",
+     "label": "Embedded link",
+     "detected": false,
+     "detail": "No links found",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "credentials",
+     "label": "Account / credential lure",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "delivery",
+     "label": "Courier impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "prize",
+     "label": "Prize or reward language",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "urgency",
+     "label": "Urgency pressure",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "money",
+     "label": "Money or currency",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "shortcode",
+     "label": "Premium number / short code",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "giftcard",
+     "label": "Gift card / untraceable payment",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "authority",
+     "label": "Boss or authority impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "pressure",
+     "label": "Secrecy or pressure to reply",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "wrongnumber",
+     "label": "Wrong-number opener",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "cta",
+     "label": "Call to action",
+     "detected": false,
+     "detail": "None",
+     "severity": "low",
+     "weight": 0.0
+    },
+    {
+     "id": "shouting",
+     "label": "Excessive capitals",
+     "detected": false,
+     "detail": "3% of letters uppercase",
+     "severity": "low",
+     "weight": 0.0
+    }
+   ],
+   "explanation": "Classified as legitimate (ham) with 96% confidence. Conversational terms such as “late”, “[message length]”, “table” pushed Random Forest toward ham. No common threat signals were found.",
+   "latency_ms": 137.17
+  },
+  "compare": {
+   "votes": [
+    {
+     "key": "logistic_regression",
+     "name": "Logistic Regression",
+     "spam_probability": 0.0774,
+     "ml_probability": 0.0774,
+     "threshold": 0.36,
+     "label": "ham"
+    },
+    {
+     "key": "naive_bayes",
+     "name": "Naive Bayes",
+     "spam_probability": 0.0233,
+     "ml_probability": 0.0233,
+     "threshold": 0.46,
+     "label": "ham"
+    },
+    {
+     "key": "decision_tree",
+     "name": "Decision Tree",
+     "spam_probability": 0.0,
+     "ml_probability": 0.0,
+     "threshold": 0.88,
+     "label": "ham"
+    },
+    {
+     "key": "random_forest",
+     "name": "Random Forest",
+     "spam_probability": 0.04,
+     "ml_probability": 0.04,
+     "threshold": 0.28,
+     "label": "ham"
+    },
+    {
+     "key": "knn",
+     "name": "K-Nearest Neighbors",
+     "spam_probability": 0.0,
+     "ml_probability": 0.0,
+     "threshold": 0.38,
+     "label": "ham"
+    },
+    {
+     "key": "svm",
+     "name": "Support Vector Machine",
+     "spam_probability": 0.0592,
+     "ml_probability": 0.0592,
+     "threshold": 0.38,
+     "label": "ham"
+    },
+    {
+     "key": "adaboost",
+     "name": "AdaBoost",
+     "spam_probability": 0.3974,
+     "ml_probability": 0.3974,
+     "threshold": 0.5,
+     "label": "ham"
+    },
+    {
+     "key": "gradient_boosting",
+     "name": "Gradient Boosting",
+     "spam_probability": 0.012,
+     "ml_probability": 0.012,
+     "threshold": 0.38,
+     "label": "ham"
+    },
+    {
+     "key": "xgboost",
+     "name": "XGBoost",
+     "spam_probability": 0.0046,
+     "ml_probability": 0.0046,
+     "threshold": 0.83,
+     "label": "ham"
+    },
+    {
+     "key": "mlp",
+     "name": "MLP Neural Network",
+     "spam_probability": 0.0878,
+     "ml_probability": 0.0878,
+     "threshold": 0.27,
+     "label": "ham"
+    }
+   ],
+   "spam_votes": 0,
+   "total": 10,
+   "consensus": "ham"
+  }
+ },
+ "reminder: you have an appointment tomorrow at 2:30 pm. reply c to confirm or call the number on your card.": {
+  "predict": {
+   "label": "spam",
+   "is_spam": true,
+   "spam_probability": 0.4703,
+   "ml_probability": 0.35,
+   "heuristic_boost": 0.5,
+   "mode": "hybrid",
+   "confidence": 0.4703,
+   "threshold": 0.28,
+   "risk_level": "elevated",
+   "model": {
+    "key": "random_forest",
+    "name": "Random Forest",
+    "family": "Ensemble (bagging)"
+   },
+   "cleaned_text": "reminder appointment tomorrow numtoken numtoken pm reply confirm call number card",
+   "contributions": [
+    {
+     "feature": "reply",
+     "kind": "token",
+     "value": 0.2044,
+     "contribution": 1.1938,
+     "direction": "spam"
+    },
+    {
+     "feature": "<NUM>",
+     "kind": "pattern",
+     "value": 0.1833,
+     "contribution": 0.3382,
+     "direction": "spam"
+    },
+    {
+     "feature": "tomorrow",
+     "kind": "token",
+     "value": 0.2163,
+     "contribution": -0.2987,
+     "direction": "ham"
+    },
+    {
+     "feature": "reminder",
+     "kind": "token",
+     "value": 0.3363,
+     "contribution": 0.2904,
+     "direction": "spam"
+    },
+    {
+     "feature": "number",
+     "kind": "token",
+     "value": 0.2163,
+     "contribution": 0.2778,
+     "direction": "spam"
+    },
+    {
+     "feature": "[digit count]",
+     "kind": "engineered",
+     "value": 0.0638,
+     "contribution": 0.2537,
+     "direction": "spam"
+    },
+    {
+     "feature": "call",
+     "kind": "token",
+     "value": 0.1457,
+     "contribution": 0.2399,
+     "direction": "spam"
+    },
+    {
+     "feature": "[message length]",
+     "kind": "engineered",
+     "value": 0.1651,
+     "contribution": 0.1854,
+     "direction": "spam"
+    },
+    {
+     "feature": "<NUM> pm",
+     "kind": "bigram",
+     "value": 0.2897,
+     "contribution": -0.0633,
+     "direction": "ham"
+    },
+    {
+     "feature": "appointment",
+     "kind": "token",
+     "value": 0.3268,
+     "contribution": -0.051,
+     "direction": "ham"
+    }
+   ],
+   "signals": [
+    {
+     "id": "link",
+     "label": "Embedded link",
+     "detected": false,
+     "detail": "No links found",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "credentials",
+     "label": "Account / credential lure",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "delivery",
+     "label": "Courier impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "prize",
+     "label": "Prize or reward language",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "urgency",
+     "label": "Urgency pressure",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "money",
+     "label": "Money or currency",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "shortcode",
+     "label": "Premium number / short code",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "giftcard",
+     "label": "Gift card / untraceable payment",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "authority",
+     "label": "Boss or authority impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "pressure",
+     "label": "Secrecy or pressure to reply",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "wrongnumber",
+     "label": "Wrong-number opener",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "cta",
+     "label": "Call to action",
+     "detected": true,
+     "detail": "call, reply",
+     "severity": "low",
+     "weight": 0.5
+    },
+    {
+     "id": "shouting",
+     "label": "Excessive capitals",
+     "detected": false,
+     "detail": "6% of letters uppercase",
+     "severity": "low",
+     "weight": 0.0
+    }
+   ],
+   "explanation": "Classified as spam with 47% confidence. The strongest learned spam indicators were “reply”, “<NUM>”, “reminder”. Threat signals present: call to action. Treat any links or numbers in it as untrusted.",
+   "latency_ms": 148.91
+  },
+  "compare": {
+   "votes": [
+    {
+     "key": "logistic_regression",
+     "name": "Logistic Regression",
+     "spam_probability": 0.3775,
+     "ml_probability": 0.2689,
+     "threshold": 0.36,
+     "label": "spam"
+    },
+    {
+     "key": "naive_bayes",
+     "name": "Naive Bayes",
+     "spam_probability": 0.3825,
+     "ml_probability": 0.2731,
+     "threshold": 0.46,
+     "label": "ham"
+    },
+    {
+     "key": "decision_tree",
+     "name": "Decision Tree",
+     "spam_probability": 0.958,
+     "ml_probability": 0.9326,
+     "threshold": 0.88,
+     "label": "spam"
+    },
+    {
+     "key": "random_forest",
+     "name": "Random Forest",
+     "spam_probability": 0.4703,
+     "ml_probability": 0.35,
+     "threshold": 0.28,
+     "label": "spam"
+    },
+    {
+     "key": "knn",
+     "name": "K-Nearest Neighbors",
+     "spam_probability": 0.0002,
+     "ml_probability": 0.0,
+     "threshold": 0.38,
+     "label": "ham"
+    },
+    {
+     "key": "svm",
+     "name": "Support Vector Machine",
+     "spam_probability": 0.2865,
+     "ml_probability": 0.1958,
+     "threshold": 0.38,
+     "label": "ham"
+    },
+    {
+     "key": "adaboost",
+     "name": "AdaBoost",
+     "spam_probability": 0.5694,
+     "ml_probability": 0.445,
+     "threshold": 0.5,
+     "label": "spam"
+    },
+    {
+     "key": "gradient_boosting",
+     "name": "Gradient Boosting",
+     "spam_probability": 0.2236,
+     "ml_probability": 0.1487,
+     "threshold": 0.38,
+     "label": "ham"
+    },
+    {
+     "key": "xgboost",
+     "name": "XGBoost",
+     "spam_probability": 0.6383,
+     "ml_probability": 0.5169,
+     "threshold": 0.83,
+     "label": "ham"
+    },
+    {
+     "key": "mlp",
+     "name": "MLP Neural Network",
+     "spam_probability": 0.2997,
+     "ml_probability": 0.2061,
+     "threshold": 0.27,
+     "label": "spam"
+    }
+   ],
+   "spam_votes": 5,
+   "total": 10,
+   "consensus": "ham"
+  }
+ },
+ "class is moved to room 204 tomorrow. please bring your laptop for the lab.": {
+  "predict": {
+   "label": "ham",
+   "is_spam": false,
+   "spam_probability": 0.0425,
+   "ml_probability": 0.0425,
+   "heuristic_boost": 0.0,
+   "mode": "hybrid",
+   "confidence": 0.9575,
+   "threshold": 0.28,
+   "risk_level": "low",
+   "model": {
+    "key": "random_forest",
+    "name": "Random Forest",
+    "family": "Ensemble (bagging)"
+   },
+   "cleaned_text": "class moved room numtoken tomorrow bring laptop lab",
+   "contributions": [
+    {
+     "feature": "tomorrow",
+     "kind": "token",
+     "value": 0.2877,
+     "contribution": -0.3994,
+     "direction": "ham"
+    },
+    {
+     "feature": "class",
+     "kind": "token",
+     "value": 0.3251,
+     "contribution": -0.2928,
+     "direction": "ham"
+    },
+    {
+     "feature": "[digit count]",
+     "kind": "engineered",
+     "value": 0.0638,
+     "contribution": 0.2537,
+     "direction": "spam"
+    },
+    {
+     "feature": "<NUM>",
+     "kind": "pattern",
+     "value": 0.144,
+     "contribution": 0.2508,
+     "direction": "spam"
+    },
+    {
+     "feature": "bring",
+     "kind": "token",
+     "value": 0.3539,
+     "contribution": -0.2012,
+     "direction": "ham"
+    },
+    {
+     "feature": "room",
+     "kind": "token",
+     "value": 0.3397,
+     "contribution": -0.197,
+     "direction": "ham"
+    },
+    {
+     "feature": "lab",
+     "kind": "token",
+     "value": 0.4347,
+     "contribution": -0.1078,
+     "direction": "ham"
+    },
+    {
+     "feature": "[special characters]",
+     "kind": "engineered",
+     "value": 0.015,
+     "contribution": 0.0828,
+     "direction": "spam"
+    },
+    {
+     "feature": "laptop",
+     "kind": "token",
+     "value": 0.4016,
+     "contribution": -0.0687,
+     "direction": "ham"
+    },
+    {
+     "feature": "[message length]",
+     "kind": "engineered",
+     "value": 0.1143,
+     "contribution": -0.0329,
+     "direction": "ham"
+    }
+   ],
+   "signals": [
+    {
+     "id": "link",
+     "label": "Embedded link",
+     "detected": false,
+     "detail": "No links found",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "credentials",
+     "label": "Account / credential lure",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "delivery",
+     "label": "Courier impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "prize",
+     "label": "Prize or reward language",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "urgency",
+     "label": "Urgency pressure",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "money",
+     "label": "Money or currency",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "shortcode",
+     "label": "Premium number / short code",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "giftcard",
+     "label": "Gift card / untraceable payment",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "authority",
+     "label": "Boss or authority impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "pressure",
+     "label": "Secrecy or pressure to reply",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "wrongnumber",
+     "label": "Wrong-number opener",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "cta",
+     "label": "Call to action",
+     "detected": false,
+     "detail": "None",
+     "severity": "low",
+     "weight": 0.0
+    },
+    {
+     "id": "shouting",
+     "label": "Excessive capitals",
+     "detected": false,
+     "detail": "5% of letters uppercase",
+     "severity": "low",
+     "weight": 0.0
+    }
+   ],
+   "explanation": "Classified as legitimate (ham) with 96% confidence. Conversational terms such as “tomorrow”, “class”, “bring” pushed Random Forest toward ham. No common threat signals were found.",
+   "latency_ms": 158.04
+  },
+  "compare": {
+   "votes": [
+    {
+     "key": "logistic_regression",
+     "name": "Logistic Regression",
+     "spam_probability": 0.0155,
+     "ml_probability": 0.0155,
+     "threshold": 0.36,
+     "label": "ham"
+    },
+    {
+     "key": "naive_bayes",
+     "name": "Naive Bayes",
+     "spam_probability": 0.0003,
+     "ml_probability": 0.0003,
+     "threshold": 0.46,
+     "label": "ham"
+    },
+    {
+     "key": "decision_tree",
+     "name": "Decision Tree",
+     "spam_probability": 0.0,
+     "ml_probability": 0.0,
+     "threshold": 0.88,
+     "label": "ham"
+    },
+    {
+     "key": "random_forest",
+     "name": "Random Forest",
+     "spam_probability": 0.0425,
+     "ml_probability": 0.0425,
+     "threshold": 0.28,
+     "label": "ham"
+    },
+    {
+     "key": "knn",
+     "name": "K-Nearest Neighbors",
+     "spam_probability": 0.0,
+     "ml_probability": 0.0,
+     "threshold": 0.38,
+     "label": "ham"
+    },
+    {
+     "key": "svm",
+     "name": "Support Vector Machine",
+     "spam_probability": 0.0055,
+     "ml_probability": 0.0055,
+     "threshold": 0.38,
+     "label": "ham"
+    },
+    {
+     "key": "adaboost",
+     "name": "AdaBoost",
+     "spam_probability": 0.4174,
+     "ml_probability": 0.4174,
+     "threshold": 0.5,
+     "label": "ham"
+    },
+    {
+     "key": "gradient_boosting",
+     "name": "Gradient Boosting",
+     "spam_probability": 0.0238,
+     "ml_probability": 0.0238,
+     "threshold": 0.38,
+     "label": "ham"
+    },
+    {
+     "key": "xgboost",
+     "name": "XGBoost",
+     "spam_probability": 0.1171,
+     "ml_probability": 0.1171,
+     "threshold": 0.83,
+     "label": "ham"
+    },
+    {
+     "key": "mlp",
+     "name": "MLP Neural Network",
+     "spam_probability": 0.0249,
+     "ml_probability": 0.0249,
+     "threshold": 0.27,
+     "label": "ham"
+    }
+   ],
+   "spam_votes": 0,
+   "total": 10,
+   "consensus": "ham"
+  }
+ },
+ "your verification code is 482915. don't share this code with anyone. it expires in 10 minutes.": {
+  "predict": {
+   "label": "spam",
+   "is_spam": true,
+   "spam_probability": 0.9701,
+   "ml_probability": 0.545,
+   "heuristic_boost": 3.3,
+   "mode": "hybrid",
+   "confidence": 0.9701,
+   "threshold": 0.28,
+   "risk_level": "critical",
+   "model": {
+    "key": "random_forest",
+    "name": "Random Forest",
+    "family": "Ensemble (bagging)"
+   },
+   "cleaned_text": "verification code phonetoken don share code expires numtoken minutes",
+   "contributions": [
+    {
+     "feature": "[digit count]",
+     "kind": "engineered",
+     "value": 0.1702,
+     "contribution": 1.8532,
+     "direction": "spam"
+    },
+    {
+     "feature": "<PHONE>",
+     "kind": "pattern",
+     "value": 0.1601,
+     "contribution": 1.0749,
+     "direction": "spam"
+    },
+    {
+     "feature": "don",
+     "kind": "token",
+     "value": 0.2194,
+     "contribution": -0.3351,
+     "direction": "ham"
+    },
+    {
+     "feature": "<NUM>",
+     "kind": "pattern",
+     "value": 0.121,
+     "contribution": 0.1997,
+     "direction": "spam"
+    },
+    {
+     "feature": "<NUM> minutes",
+     "kind": "bigram",
+     "value": 0.3653,
+     "contribution": -0.1314,
+     "direction": "ham"
+    },
+    {
+     "feature": "[message length]",
+     "kind": "engineered",
+     "value": 0.146,
+     "contribution": 0.1035,
+     "direction": "spam"
+    },
+    {
+     "feature": "[uppercase ratio]",
+     "kind": "engineered",
+     "value": 0.0448,
+     "contribution": -0.0281,
+     "direction": "ham"
+    },
+    {
+     "feature": "[special characters]",
+     "kind": "engineered",
+     "value": 0.0301,
+     "contribution": 0.0079,
+     "direction": "spam"
+    },
+    {
+     "feature": "[word count]",
+     "kind": "engineered",
+     "value": 0.121,
+     "contribution": 0.0052,
+     "direction": "spam"
+    },
+    {
+     "feature": "code",
+     "kind": "token",
+     "value": 0.4928,
+     "contribution": 0.0044,
+     "direction": "spam"
+    }
+   ],
+   "signals": [
+    {
+     "id": "link",
+     "label": "Embedded link",
+     "detected": false,
+     "detail": "No links found",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "credentials",
+     "label": "Account / credential lure",
+     "detected": true,
+     "detail": "verification",
+     "severity": "high",
+     "weight": 1.5
+    },
+    {
+     "id": "delivery",
+     "label": "Courier impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "prize",
+     "label": "Prize or reward language",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "urgency",
+     "label": "Urgency pressure",
+     "detected": true,
+     "detail": "expires",
+     "severity": "medium",
+     "weight": 0.9
+    },
+    {
+     "id": "money",
+     "label": "Money or currency",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "shortcode",
+     "label": "Premium number / short code",
+     "detected": true,
+     "detail": "482915",
+     "severity": "medium",
+     "weight": 0.9
+    },
+    {
+     "id": "giftcard",
+     "label": "Gift card / untraceable payment",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "authority",
+     "label": "Boss or authority impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "pressure",
+     "label": "Secrecy or pressure to reply",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "wrongnumber",
+     "label": "Wrong-number opener",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "cta",
+     "label": "Call to action",
+     "detected": false,
+     "detail": "None",
+     "severity": "low",
+     "weight": 0.0
+    },
+    {
+     "id": "shouting",
+     "label": "Excessive capitals",
+     "detected": false,
+     "detail": "4% of letters uppercase",
+     "severity": "low",
+     "weight": 0.0
+    }
+   ],
+   "explanation": "Classified as spam with 97% confidence. The strongest learned spam indicators were “[digit count]”, “<PHONE>”, “<NUM>”. Threat signals present: account / credential lure, urgency pressure, premium number / short code. Treat any links or numbers in it as untrusted.",
+   "latency_ms": 143.93
+  },
+  "compare": {
+   "votes": [
+    {
+     "key": "logistic_regression",
+     "name": "Logistic Regression",
+     "spam_probability": 0.9395,
+     "ml_probability": 0.364,
+     "threshold": 0.36,
+     "label": "spam"
+    },
+    {
+     "key": "naive_bayes",
+     "name": "Naive Bayes",
+     "spam_probability": 0.9987,
+     "ml_probability": 0.9662,
+     "threshold": 0.46,
+     "label": "spam"
+    },
+    {
+     "key": "decision_tree",
+     "name": "Decision Tree",
+     "spam_probability": 1.0,
+     "ml_probability": 1.0,
+     "threshold": 0.88,
+     "label": "spam"
+    },
+    {
+     "key": "random_forest",
+     "name": "Random Forest",
+     "spam_probability": 0.9701,
+     "ml_probability": 0.545,
+     "threshold": 0.28,
+     "label": "spam"
+    },
+    {
+     "key": "knn",
+     "name": "K-Nearest Neighbors",
+     "spam_probability": 1.0,
+     "ml_probability": 1.0,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "svm",
+     "name": "Support Vector Machine",
+     "spam_probability": 0.864,
+     "ml_probability": 0.1898,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "adaboost",
+     "name": "AdaBoost",
+     "spam_probability": 0.9683,
+     "ml_probability": 0.53,
+     "threshold": 0.5,
+     "label": "spam"
+    },
+    {
+     "key": "gradient_boosting",
+     "name": "Gradient Boosting",
+     "spam_probability": 0.9905,
+     "ml_probability": 0.7928,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "xgboost",
+     "name": "XGBoost",
+     "spam_probability": 0.9917,
+     "ml_probability": 0.815,
+     "threshold": 0.83,
+     "label": "spam"
+    },
+    {
+     "key": "mlp",
+     "name": "MLP Neural Network",
+     "spam_probability": 0.9549,
+     "ml_probability": 0.4383,
+     "threshold": 0.27,
+     "label": "spam"
+    }
+   ],
+   "spam_votes": 10,
+   "total": 10,
+   "consensus": "spam"
+  }
+ },
+ "did you see the game last night?! that ending was insane": {
+  "predict": {
+   "label": "ham",
+   "is_spam": false,
+   "spam_probability": 0.02,
+   "ml_probability": 0.02,
+   "heuristic_boost": 0.0,
+   "mode": "hybrid",
+   "confidence": 0.98,
+   "threshold": 0.28,
+   "risk_level": "low",
+   "model": {
+    "key": "random_forest",
+    "name": "Random Forest",
+    "family": "Ensemble (bagging)"
+   },
+   "cleaned_text": "did game night ending insane",
+   "contributions": [
+    {
+     "feature": "game",
+     "kind": "token",
+     "value": 0.5494,
+     "contribution": 0.2403,
+     "direction": "spam"
+    },
+    {
+     "feature": "night",
+     "kind": "token",
+     "value": 0.4104,
+     "contribution": 0.1876,
+     "direction": "spam"
+    },
+    {
+     "feature": "[exclamation marks]",
+     "kind": "engineered",
+     "value": 0.1,
+     "contribution": 0.1781,
+     "direction": "spam"
+    },
+    {
+     "feature": "did",
+     "kind": "token",
+     "value": 0.401,
+     "contribution": -0.1683,
+     "direction": "ham"
+    },
+    {
+     "feature": "[message length]",
+     "kind": "engineered",
+     "value": 0.0857,
+     "contribution": -0.1557,
+     "direction": "ham"
+    },
+    {
+     "feature": "[special characters]",
+     "kind": "engineered",
+     "value": 0.015,
+     "contribution": 0.0828,
+     "direction": "spam"
+    },
+    {
+     "feature": "[word count]",
+     "kind": "engineered",
+     "value": 0.0806,
+     "contribution": -0.0325,
+     "direction": "ham"
+    },
+    {
+     "feature": "[uppercase ratio]",
+     "kind": "engineered",
+     "value": 0.0455,
+     "contribution": -0.0277,
+     "direction": "ham"
+    },
+    {
+     "feature": "ending",
+     "kind": "token",
+     "value": 0.6075,
+     "contribution": 0.0044,
+     "direction": "spam"
+    }
+   ],
+   "signals": [
+    {
+     "id": "link",
+     "label": "Embedded link",
+     "detected": false,
+     "detail": "No links found",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "credentials",
+     "label": "Account / credential lure",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "delivery",
+     "label": "Courier impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "prize",
+     "label": "Prize or reward language",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "urgency",
+     "label": "Urgency pressure",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "money",
+     "label": "Money or currency",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "shortcode",
+     "label": "Premium number / short code",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "giftcard",
+     "label": "Gift card / untraceable payment",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "authority",
+     "label": "Boss or authority impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "pressure",
+     "label": "Secrecy or pressure to reply",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "wrongnumber",
+     "label": "Wrong-number opener",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "cta",
+     "label": "Call to action",
+     "detected": false,
+     "detail": "None",
+     "severity": "low",
+     "weight": 0.0
+    },
+    {
+     "id": "shouting",
+     "label": "Excessive capitals",
+     "detected": false,
+     "detail": "5% of letters uppercase",
+     "severity": "low",
+     "weight": 0.0
+    }
+   ],
+   "explanation": "Classified as legitimate (ham) with 98% confidence. Conversational terms such as “did”, “[message length]”, “[word count]” pushed Random Forest toward ham. No common threat signals were found.",
+   "latency_ms": 139.55
+  },
+  "compare": {
+   "votes": [
+    {
+     "key": "logistic_regression",
+     "name": "Logistic Regression",
+     "spam_probability": 0.0218,
+     "ml_probability": 0.0218,
+     "threshold": 0.36,
+     "label": "ham"
+    },
+    {
+     "key": "naive_bayes",
+     "name": "Naive Bayes",
+     "spam_probability": 0.0354,
+     "ml_probability": 0.0354,
+     "threshold": 0.46,
+     "label": "ham"
+    },
+    {
+     "key": "decision_tree",
+     "name": "Decision Tree",
+     "spam_probability": 0.0,
+     "ml_probability": 0.0,
+     "threshold": 0.88,
+     "label": "ham"
+    },
+    {
+     "key": "random_forest",
+     "name": "Random Forest",
+     "spam_probability": 0.02,
+     "ml_probability": 0.02,
+     "threshold": 0.28,
+     "label": "ham"
+    },
+    {
+     "key": "knn",
+     "name": "K-Nearest Neighbors",
+     "spam_probability": 0.0,
+     "ml_probability": 0.0,
+     "threshold": 0.38,
+     "label": "ham"
+    },
+    {
+     "key": "svm",
+     "name": "Support Vector Machine",
+     "spam_probability": 0.0113,
+     "ml_probability": 0.0113,
+     "threshold": 0.38,
+     "label": "ham"
+    },
+    {
+     "key": "adaboost",
+     "name": "AdaBoost",
+     "spam_probability": 0.3724,
+     "ml_probability": 0.3724,
+     "threshold": 0.5,
+     "label": "ham"
+    },
+    {
+     "key": "gradient_boosting",
+     "name": "Gradient Boosting",
+     "spam_probability": 0.0031,
+     "ml_probability": 0.0031,
+     "threshold": 0.38,
+     "label": "ham"
+    },
+    {
+     "key": "xgboost",
+     "name": "XGBoost",
+     "spam_probability": 0.0001,
+     "ml_probability": 0.0001,
+     "threshold": 0.83,
+     "label": "ham"
+    },
+    {
+     "key": "mlp",
+     "name": "MLP Neural Network",
+     "spam_probability": 0.0574,
+     "ml_probability": 0.0574,
+     "threshold": 0.27,
+     "label": "ham"
+    }
+   ],
+   "spam_votes": 0,
+   "total": 10,
+   "consensus": "ham"
+  }
+ },
+ "your driver marcus is arriving in 2 minutes in a white toyota camry (abc 1234).": {
+  "predict": {
+   "label": "ham",
+   "is_spam": false,
+   "spam_probability": 0.2025,
+   "ml_probability": 0.2025,
+   "heuristic_boost": 0.0,
+   "mode": "hybrid",
+   "confidence": 0.7975,
+   "threshold": 0.28,
+   "risk_level": "low",
+   "model": {
+    "key": "random_forest",
+    "name": "Random Forest",
+    "family": "Ensemble (bagging)"
+   },
+   "cleaned_text": "driver marcus arriving numtoken minutes white toyota camry abc numtoken",
+   "contributions": [
+    {
+     "feature": "[digit count]",
+     "kind": "engineered",
+     "value": 0.1064,
+     "contribution": 0.8935,
+     "direction": "spam"
+    },
+    {
+     "feature": "<NUM>",
+     "kind": "pattern",
+     "value": 0.2784,
+     "contribution": 0.5498,
+     "direction": "spam"
+    },
+    {
+     "feature": "<NUM> minutes",
+     "kind": "bigram",
+     "value": 0.4964,
+     "contribution": -0.1786,
+     "direction": "ham"
+    },
+    {
+     "feature": "white",
+     "kind": "token",
+     "value": 0.4847,
+     "contribution": -0.1085,
+     "direction": "ham"
+    },
+    {
+     "feature": "[special characters]",
+     "kind": "engineered",
+     "value": 0.0226,
+     "contribution": 0.0454,
+     "direction": "spam"
+    },
+    {
+     "feature": "[uppercase ratio]",
+     "kind": "engineered",
+     "value": 0.1228,
+     "contribution": 0.0239,
+     "direction": "spam"
+    },
+    {
+     "feature": "[word count]",
+     "kind": "engineered",
+     "value": 0.1129,
+     "contribution": -0.0024,
+     "direction": "ham"
+    },
+    {
+     "feature": "[message length]",
+     "kind": "engineered",
+     "value": 0.1222,
+     "contribution": 0.0012,
+     "direction": "spam"
+    }
+   ],
+   "signals": [
+    {
+     "id": "link",
+     "label": "Embedded link",
+     "detected": false,
+     "detail": "No links found",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "credentials",
+     "label": "Account / credential lure",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "delivery",
+     "label": "Courier impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "prize",
+     "label": "Prize or reward language",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "urgency",
+     "label": "Urgency pressure",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "money",
+     "label": "Money or currency",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "shortcode",
+     "label": "Premium number / short code",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "giftcard",
+     "label": "Gift card / untraceable payment",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "authority",
+     "label": "Boss or authority impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "pressure",
+     "label": "Secrecy or pressure to reply",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "wrongnumber",
+     "label": "Wrong-number opener",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "cta",
+     "label": "Call to action",
+     "detected": false,
+     "detail": "None",
+     "severity": "low",
+     "weight": 0.0
+    },
+    {
+     "id": "shouting",
+     "label": "Excessive capitals",
+     "detected": false,
+     "detail": "12% of letters uppercase",
+     "severity": "low",
+     "weight": 0.0
+    }
+   ],
+   "explanation": "Classified as legitimate (ham) with 80% confidence. Conversational terms such as “<NUM> minutes”, “white”, “[word count]” pushed Random Forest toward ham. No common threat signals were found.",
+   "latency_ms": 144.96
+  },
+  "compare": {
+   "votes": [
+    {
+     "key": "logistic_regression",
+     "name": "Logistic Regression",
+     "spam_probability": 0.1024,
+     "ml_probability": 0.1024,
+     "threshold": 0.36,
+     "label": "ham"
+    },
+    {
+     "key": "naive_bayes",
+     "name": "Naive Bayes",
+     "spam_probability": 0.0245,
+     "ml_probability": 0.0245,
+     "threshold": 0.46,
+     "label": "ham"
+    },
+    {
+     "key": "decision_tree",
+     "name": "Decision Tree",
+     "spam_probability": 1.0,
+     "ml_probability": 1.0,
+     "threshold": 0.88,
+     "label": "spam"
+    },
+    {
+     "key": "random_forest",
+     "name": "Random Forest",
+     "spam_probability": 0.2025,
+     "ml_probability": 0.2025,
+     "threshold": 0.28,
+     "label": "ham"
+    },
+    {
+     "key": "knn",
+     "name": "K-Nearest Neighbors",
+     "spam_probability": 0.0,
+     "ml_probability": 0.0,
+     "threshold": 0.38,
+     "label": "ham"
+    },
+    {
+     "key": "svm",
+     "name": "Support Vector Machine",
+     "spam_probability": 0.0311,
+     "ml_probability": 0.0311,
+     "threshold": 0.38,
+     "label": "ham"
+    },
+    {
+     "key": "adaboost",
+     "name": "AdaBoost",
+     "spam_probability": 0.5313,
+     "ml_probability": 0.5313,
+     "threshold": 0.5,
+     "label": "spam"
+    },
+    {
+     "key": "gradient_boosting",
+     "name": "Gradient Boosting",
+     "spam_probability": 0.3287,
+     "ml_probability": 0.3287,
+     "threshold": 0.38,
+     "label": "ham"
+    },
+    {
+     "key": "xgboost",
+     "name": "XGBoost",
+     "spam_probability": 0.7964,
+     "ml_probability": 0.7964,
+     "threshold": 0.83,
+     "label": "ham"
+    },
+    {
+     "key": "mlp",
+     "name": "MLP Neural Network",
+     "spam_probability": 0.1044,
+     "ml_probability": 0.1044,
+     "threshold": 0.27,
+     "label": "ham"
+    }
+   ],
+   "spam_votes": 2,
+   "total": 10,
+   "consensus": "ham"
+  }
+ },
+ "i'll send you the $40 for groceries tonight, thanks for covering me!": {
+  "predict": {
+   "label": "spam",
+   "is_spam": true,
+   "spam_probability": 0.4793,
+   "ml_probability": 0.185,
+   "heuristic_boost": 1.4,
+   "mode": "hybrid",
+   "confidence": 0.4793,
+   "threshold": 0.28,
+   "risk_level": "elevated",
+   "model": {
+    "key": "random_forest",
+    "name": "Random Forest",
+    "family": "Ensemble (bagging)"
+   },
+   "cleaned_text": "ll send currencytoken numtoken groceries tonight thanks covering",
+   "contributions": [
+    {
+     "feature": "[currency mentions]",
+     "kind": "engineered",
+     "value": 0.3333,
+     "contribution": 0.8857,
+     "direction": "spam"
+    },
+    {
+     "feature": "<CURRENCY>",
+     "kind": "pattern",
+     "value": 0.3392,
+     "contribution": 0.8093,
+     "direction": "spam"
+    },
+    {
+     "feature": "send",
+     "kind": "token",
+     "value": 0.3841,
+     "contribution": 0.4417,
+     "direction": "spam"
+    },
+    {
+     "feature": "<NUM>",
+     "kind": "pattern",
+     "value": 0.2209,
+     "contribution": 0.422,
+     "direction": "spam"
+    },
+    {
+     "feature": "ll",
+     "kind": "token",
+     "value": 0.3578,
+     "contribution": -0.3711,
+     "direction": "ham"
+    },
+    {
+     "feature": "<CURRENCY> <NUM>",
+     "kind": "bigram",
+     "value": 0.354,
+     "contribution": 0.3532,
+     "direction": "spam"
+    },
+    {
+     "feature": "tonight",
+     "kind": "token",
+     "value": 0.4716,
+     "contribution": -0.3477,
+     "direction": "ham"
+    },
+    {
+     "feature": "[exclamation marks]",
+     "kind": "engineered",
+     "value": 0.1,
+     "contribution": 0.1781,
+     "direction": "spam"
+    },
+    {
+     "feature": "[message length]",
+     "kind": "engineered",
+     "value": 0.1048,
+     "contribution": -0.0738,
+     "direction": "ham"
+    },
+    {
+     "feature": "[digit count]",
+     "kind": "engineered",
+     "value": 0.0426,
+     "contribution": -0.0662,
+     "direction": "ham"
+    }
+   ],
+   "signals": [
+    {
+     "id": "link",
+     "label": "Embedded link",
+     "detected": false,
+     "detail": "No links found",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "credentials",
+     "label": "Account / credential lure",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "delivery",
+     "label": "Courier impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "prize",
+     "label": "Prize or reward language",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "urgency",
+     "label": "Urgency pressure",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "money",
+     "label": "Money or currency",
+     "detected": true,
+     "detail": "$",
+     "severity": "medium",
+     "weight": 0.9
+    },
+    {
+     "id": "shortcode",
+     "label": "Premium number / short code",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "giftcard",
+     "label": "Gift card / untraceable payment",
+     "detected": false,
+     "detail": "None",
+     "severity": "high",
+     "weight": 0.0
+    },
+    {
+     "id": "authority",
+     "label": "Boss or authority impersonation",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "pressure",
+     "label": "Secrecy or pressure to reply",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "wrongnumber",
+     "label": "Wrong-number opener",
+     "detected": false,
+     "detail": "None",
+     "severity": "medium",
+     "weight": 0.0
+    },
+    {
+     "id": "cta",
+     "label": "Call to action",
+     "detected": true,
+     "detail": "send",
+     "severity": "low",
+     "weight": 0.5
+    },
+    {
+     "id": "shouting",
+     "label": "Excessive capitals",
+     "detected": false,
+     "detail": "2% of letters uppercase",
+     "severity": "low",
+     "weight": 0.0
+    }
+   ],
+   "explanation": "Classified as spam with 48% confidence. The strongest learned spam indicators were “[currency mentions]”, “<CURRENCY>”, “send”. Threat signals present: money or currency, call to action. Random Forest alone scored it below the spam threshold; the threat-signal layer escalated it because these patterns are under-represented in the 2011 training corpus. Treat any links or numbers in it as untrusted.",
+   "latency_ms": 151.32
+  },
+  "compare": {
+   "votes": [
+    {
+     "key": "logistic_regression",
+     "name": "Logistic Regression",
+     "spam_probability": 0.5776,
+     "ml_probability": 0.2522,
+     "threshold": 0.36,
+     "label": "spam"
+    },
+    {
+     "key": "naive_bayes",
+     "name": "Naive Bayes",
+     "spam_probability": 0.4772,
+     "ml_probability": 0.1837,
+     "threshold": 0.46,
+     "label": "spam"
+    },
+    {
+     "key": "decision_tree",
+     "name": "Decision Tree",
+     "spam_probability": 0.0004,
+     "ml_probability": 0.0,
+     "threshold": 0.88,
+     "label": "ham"
+    },
+    {
+     "key": "random_forest",
+     "name": "Random Forest",
+     "spam_probability": 0.4793,
+     "ml_probability": 0.185,
+     "threshold": 0.28,
+     "label": "spam"
+    },
+    {
+     "key": "knn",
+     "name": "K-Nearest Neighbors",
+     "spam_probability": 0.5018,
+     "ml_probability": 0.199,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "svm",
+     "name": "Support Vector Machine",
+     "spam_probability": 0.5714,
+     "ml_probability": 0.2474,
+     "threshold": 0.38,
+     "label": "spam"
+    },
+    {
+     "key": "adaboost",
+     "name": "AdaBoost",
+     "spam_probability": 0.765,
+     "ml_probability": 0.4452,
+     "threshold": 0.5,
+     "label": "spam"
+    },
+    {
+     "key": "gradient_boosting",
+     "name": "Gradient Boosting",
+     "spam_probability": 0.0496,
+     "ml_probability": 0.0127,
+     "threshold": 0.38,
+     "label": "ham"
+    },
+    {
+     "key": "xgboost",
+     "name": "XGBoost",
+     "spam_probability": 0.2589,
+     "ml_probability": 0.0793,
+     "threshold": 0.83,
+     "label": "ham"
+    },
+    {
+     "key": "mlp",
+     "name": "MLP Neural Network",
+     "spam_probability": 0.5494,
+     "ml_probability": 0.2312,
+     "threshold": 0.27,
+     "label": "spam"
+    }
+   ],
+   "spam_votes": 7,
+   "total": 10,
+   "consensus": "spam"
+  }
+ }
+}

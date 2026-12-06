@@ -1,0 +1,368 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{float}
+
+\title{Assignment 10: Visualization-Based Evaluation of SpamShield SMS Spam Classifiers}
+\author{Jason A. Houston \\ Kean University \\ \texttt{houstonj@kean.edu}}
+\date{\today}
+
+% --- macros filled by a10_data.tex ---
+\newcommand{\aTenMetric}[6]{}
+\newcommand{\aTenGap}[4]{}
+\newcommand{\aTenAP}[2]{}
+\newcommand{\aTenLearnTrain}[2]{}
+\newcommand{\aTenLearnCV}[2]{}
+\newcommand{\aTenPR}[2]{}
+\newcommand{\aTenROC}[2]{}
+\newcommand{\aTenAUC}[2]{}
+\newcommand{\aTenBestCM}[4]{}
+\input{a10_data.tex}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This Assignment~10 report presents a visualization-based evaluation of ten traditional machine-learning classifiers for SMS spam detection on the SMS Spam Collection dataset.
+All metrics come from the SpamShield experimental pipeline (stratified 80/20 hold-out; thresholds tuned on training folds only).
+The report supplies the required classification charts (Accuracy/Precision/Recall/F1 bars, ROC curves, Precision--Recall curves, confusion matrices), train-versus-test and learning-curve analyses for overfitting, and a research interpretation that is consistent with the IEEE paper and the interactive \texttt{/evaluation} dashboard on the research website.
+\end{abstract}
+
+\section{Research Problem and Experimental Setup}
+\paragraph{Task type.} Binary \textbf{classification}: label each English SMS message as ham ($y=0$) or spam ($y=1$).
+
+\paragraph{Dataset.} SMS Spam Collection~\cite{almeida}: 5\,572 raw messages; 5\,168 unique after de-duplication; $\approx$13.4\% spam (imbalanced).
+
+\paragraph{Split and protocol.} Stratified 80/20 split (seed 42) yields 4\,134 training and 1\,034 test messages.
+Every model shares TF--IDF (1--2 grams) + eight meta-features + $\chi^{2}$ selection ($k{=}3000$).
+Decision thresholds maximize F1 on five-fold out-of-fold training scores; the test set is reserved for final scoring.
+
+\paragraph{Models (10).} Logistic Regression (baseline), Naive Bayes, Decision Tree, Random Forest (proposed improved model), $k$-NN, linear SVM, AdaBoost, Gradient Boosting, XGBoost, and MLP.
+This matches the A-level recommendation of comparing at least ten traditional classifiers of the same task type.
+
+\paragraph{Reproduction.}
+\begin{verbatim}
+cd backend && python -m ml.assignment10_eval
+make snapshot   # copies artifacts/*.json into the frontend
+\end{verbatim}
+Hold-out tables below use the committed \texttt{evaluation.json} (IEEE paper numbers).
+Train/test gaps, Precision--Recall curves, and learning curves use \texttt{assignment10.json} from the reproducible re-run.
+
+\section{Evaluation Metrics}
+For the spam class, with TP/TN/FP/FN defined as usual,
+\begin{align}
+\mathrm{Accuracy}&=\tfrac{\mathrm{TP}+\mathrm{TN}}{\mathrm{TP}+\mathrm{TN}+\mathrm{FP}+\mathrm{FN}},\\
+\mathrm{Precision}&=\tfrac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FP}},\quad
+\mathrm{Recall}=\tfrac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}},\quad
+F_1=\tfrac{2PR}{P+R}.
+\end{align}
+ROC-AUC summarizes ranking quality; Average Precision (AP) summarizes the Precision--Recall curve and is especially informative under class imbalance.
+
+\section{Model Comparison Table}
+Table~\ref{tab:a10-metrics} reports hold-out metrics for all ten models.
+\textbf{XGBoost} ranks first on accuracy (0.9894), precision (0.9917), and F1 (0.9562) with only one false positive.
+\textbf{Random Forest} (proposed) improves precision and cuts false positives versus Logistic Regression (9$\to$6) while remaining competitive on F1.
+\textbf{MLP} attains the highest recall (0.9615); \textbf{Logistic Regression} retains the highest ROC-AUC (0.9980).
+Different metrics therefore identify different ``best'' models---an important Assignment~10 interpretation point.
+
+\begin{table}[H]
+\centering
+\caption{Hold-out comparison on 1\,034 test messages (SpamShield \texttt{evaluation.json}).}
+\label{tab:a10-metrics}
+\begin{tabular}{lcccccc}
+\toprule
+Model & Acc. & Prec. & Rec. & F1 & ROC-AUC & FP \\
+\midrule
+Logistic Regression & 0.9855 & 0.9323 & 0.9538 & 0.9430 & \textbf{0.9980} & 9 \\
+Naive Bayes & 0.9884 & 0.9538 & 0.9538 & 0.9538 & 0.9952 & 6 \\
+Decision Tree & 0.9700 & 0.8722 & 0.8923 & 0.8821 & 0.9634 & 17 \\
+Random Forest (proposed) & 0.9874 & 0.9535 & 0.9462 & 0.9498 & 0.9971 & 6 \\
+$k$-NN & 0.9739 & 0.9328 & 0.8538 & 0.8916 & 0.9709 & 8 \\
+Linear SVM & 0.9865 & 0.9462 & 0.9462 & 0.9462 & 0.9979 & 7 \\
+AdaBoost & 0.9855 & 0.9752 & 0.9077 & 0.9402 & 0.9940 & 3 \\
+Gradient Boosting & 0.9855 & 0.9675 & 0.9154 & 0.9407 & 0.9937 & 4 \\
+XGBoost (best overall) & \textbf{0.9894} & \textbf{0.9917} & 0.9231 & \textbf{0.9562} & 0.9955 & \textbf{1} \\
+MLP & 0.9865 & 0.9328 & \textbf{0.9615} & 0.9470 & 0.9950 & 9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Required Classification Visualizations}
+
+\subsection{Bar Chart: Accuracy, Precision, Recall, and F1}
+Figure~\ref{fig:a10-bars} compares all four required metrics for the baseline, proposed, and best models on the test set.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,
+  bar width=5pt,
+  width=0.95\textwidth,
+  height=5.2cm,
+  ymin=0.90, ymax=1.005,
+  ylabel={Score (test set)},
+  symbolic x coords={LR,RF,XGB},
+  xtick=data,
+  legend style={at={(0.5,1.02)},anchor=south,legend columns=4,font=\scriptsize,draw=none},
+  enlarge x limits=0.2,
+  nodes near coords,
+  every node near coord/.append style={font=\tiny,/pgf/number format/fixed,/pgf/number format/precision=3},
+]
+\addplot[fill=gray!40] coordinates {(LR,0.9855) (RF,0.9874) (XGB,0.9894)};
+\addplot[fill=blue!35] coordinates {(LR,0.9323) (RF,0.9535) (XGB,0.9917)};
+\addplot[fill=green!40] coordinates {(LR,0.9538) (RF,0.9462) (XGB,0.9231)};
+\addplot[fill=orange!50] coordinates {(LR,0.9430) (RF,0.9498) (XGB,0.9562)};
+\legend{Accuracy,Precision,Recall,F1}
+\end{axis}
+\end{tikzpicture}
+\caption{Accuracy, Precision, Recall, and F1 for Logistic Regression (LR), Random Forest (RF), and XGBoost (XGB) on the 1\,034-message test set.}
+\label{fig:a10-bars}
+\end{figure}
+
+\textbf{Trade-off.} XGBoost wins accuracy/precision/F1 but trades some recall versus LR/MLP.
+RF sits between them: higher precision and fewer false positives than LR, with only a small recall drop---aligned with automated blocking risk.
+
+\subsection{Confusion Matrix for the Best Model}
+Figure~\ref{fig:a10-cm} shows the confusion matrix for \textbf{XGBoost}, the best overall model by composite score and F1.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small]
+\draw[fill=green!12] (0,1.2) rectangle (2.2,2.4);
+\draw[fill=red!12] (2.2,1.2) rectangle (4.4,2.4);
+\draw[fill=red!18] (0,0) rectangle (2.2,1.2);
+\draw[fill=green!22] (2.2,0) rectangle (4.4,1.2);
+\node at (1.1,1.8) {\textbf{TN 903}};
+\node at (3.3,1.8) {\textbf{FP 1}};
+\node at (1.1,0.6) {\textbf{FN 10}};
+\node at (3.3,0.6) {\textbf{TP 120}};
+\node[rotate=90] at (-0.45,1.2) {Actual};
+\node at (2.2,2.7) {Predicted (XGBoost, test set)};
+\node at (1.1,-0.35) {Ham}; \node at (3.3,-0.35) {Spam};
+\end{tikzpicture}
+\caption{Confusion matrix of the best-performing model (XGBoost) on the hold-out test set.}
+\label{fig:a10-cm}
+\end{figure}
+
+\subsection{ROC Curves}
+Figure~\ref{fig:a10-roc} plots ROC curves for LR, RF, and XGBoost.
+All three hug the top-left corner (AUC $\ge 0.995$), confirming strong class separability in the shared feature space.
+Differences appear mainly at very low false-positive rates---exactly the operating region of a production spam filter.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.72\textwidth,
+  height=6.2cm,
+  xlabel={False positive rate},
+  ylabel={True positive rate},
+  xmin=0, xmax=0.25,
+  ymin=0.85, ymax=1.01,
+  legend pos=south east,
+  legend style={font=\scriptsize},
+  grid=both,
+]
+\addplot[thick,blue] coordinates {
+(0.0,0.0) (0.0169,0.9692) (0.0508,0.9846) (0.0847,0.9923) (0.1186,1.0) (0.2034,1.0) (1.0,1.0)
+};
+\addplot[thick,orange] coordinates {
+(0.0,0.0) (0.0169,0.9769) (0.0508,0.9846) (0.0847,0.9923) (0.1186,1.0) (0.2034,1.0) (1.0,1.0)
+};
+\addplot[thick,teal] coordinates {
+(0.0,0.0) (0.0169,0.9538) (0.0508,0.9692) (0.0847,0.9846) (0.1525,0.9923) (0.2034,1.0) (1.0,1.0)
+};
+\addplot[dashed,gray] coordinates {(0,0) (1,1)};
+\legend{LR (AUC 0.998), RF (AUC 0.997), XGB (AUC 0.996)}
+\end{axis}
+\end{tikzpicture}
+\caption{Zoomed ROC curves (FPR $\le 0.25$) for baseline, proposed, and best models. Full interactive ROC charts for all ten models are on the research website (\texttt{/evaluation\#roc}).}
+\label{fig:a10-roc}
+\end{figure}
+
+\subsection{Precision--Recall Curves (Imbalanced Data)}
+Because spam is only $\approx$13\% of messages, Precision--Recall curves are required.
+Figure~\ref{fig:a10-pr} shows PR curves for LR, RF, and XGBoost with Average Precision scores of 0.990, 0.988, and 0.986 respectively.
+Precision remains near 1.0 until high recall, then declines---matching the rare-class setting.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.72\textwidth,
+  height=6.2cm,
+  xlabel={Recall},
+  ylabel={Precision},
+  xmin=0, xmax=1,
+  ymin=0.75, ymax=1.02,
+  legend pos=south west,
+  legend style={font=\scriptsize},
+  grid=both,
+]
+\addplot[thick,blue] coordinates {
+(0.0,1.0) (0.2,1.0) (0.4,1.0) (0.6,1.0) (0.8,1.0) (0.8974,1.0) (0.9231,0.9836) (0.9487,0.9464) (0.9744,0.8704) (1.0,0.1257)
+};
+\addplot[thick,orange] coordinates {
+(0.0,1.0) (0.2,1.0) (0.4,1.0) (0.6,1.0) (0.8,1.0) (0.8974,1.0) (0.9231,0.9756) (0.9487,0.9612) (0.9744,0.8449) (1.0,0.379)
+};
+\addplot[thick,teal] coordinates {
+(0.0,1.0) (0.2,1.0) (0.4,1.0) (0.6,1.0) (0.8,1.0) (0.8974,1.0) (0.9231,1.0) (0.9487,0.984) (0.9744,0.7804) (1.0,0.1257)
+};
+\legend{LR (AP 0.990), RF (AP 0.988), XGB (AP 0.986)}
+\end{axis}
+\end{tikzpicture}
+\caption{Precision--Recall curves on the imbalanced test set for Logistic Regression, Random Forest, and XGBoost.}
+\label{fig:a10-pr}
+\end{figure}
+
+\section{Training versus Testing Performance and Learning Curves}
+
+\subsection{Train--Test F1 Gaps}
+Table~\ref{tab:a10-gaps} and Figure~\ref{fig:a10-gaps} compare training and test F1 at the tuned threshold.
+Large positive gaps indicate overfitting risk.
+
+\begin{table}[H]
+\centering
+\caption{Training vs.\ test F1 (tuned threshold). Largest gap: $k$-NN.}
+\label{tab:a10-gaps}
+\begin{tabular}{lccc}
+\toprule
+Model & Train F1 & Test F1 & Gap \\
+\midrule
+Logistic Regression & 0.983 & 0.943 & $+0.040$ \\
+Naive Bayes & 0.978 & 0.954 & $+0.024$ \\
+Decision Tree & 0.967 & 0.882 & $+0.085$ \\
+Random Forest & 1.000 & 0.950 & $+0.050$ \\
+$k$-NN & 1.000 & 0.892 & $+0.108$ \\
+Linear SVM & 0.983 & 0.946 & $+0.037$ \\
+AdaBoost & 0.935 & 0.940 & $-0.006$ \\
+Gradient Boosting & 0.999 & 0.941 & $+0.058$ \\
+XGBoost & 1.000 & 0.960 & $+0.040$ \\
+MLP & 0.971 & 0.947 & $+0.024$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,
+  bar width=4.5pt,
+  width=0.98\textwidth,
+  height=5.0cm,
+  ymin=0.85, ymax=1.02,
+  ylabel={F1},
+  symbolic x coords={LR,NB,DT,RF,kNN,SVM,ADA,GB,XGB,MLP},
+  xtick=data,
+  x tick label style={font=\tiny},
+  legend style={at={(0.5,1.02)},anchor=south,legend columns=2,font=\scriptsize,draw=none},
+  enlarge x limits=0.05,
+]
+\addplot[fill=gray!35] coordinates {(LR,0.983) (NB,0.978) (DT,0.967) (RF,1.0) (kNN,1.0) (SVM,0.983) (ADA,0.935) (GB,0.999) (XGB,1.0) (MLP,0.971)};
+\addplot[fill=blue!40] coordinates {(LR,0.943) (NB,0.954) (DT,0.882) (RF,0.950) (kNN,0.892) (SVM,0.946) (ADA,0.940) (GB,0.941) (XGB,0.960) (MLP,0.947)};
+\legend{Train F1,Test F1}
+\end{axis}
+\end{tikzpicture}
+\caption{Training versus testing F1 for all ten models. Large gaps for $k$-NN and Decision Tree indicate overfitting relative to linear models.}
+\label{fig:a10-gaps}
+\end{figure}
+
+\paragraph{Overfitting / underfitting discussion.}
+\begin{itemize}[leftmargin=1.2em]
+\item \textbf{$k$-NN} shows the largest F1 gap ($+0.108$) and perfect training F1---memorization of neighbors with weaker generalization.
+\item \textbf{Decision Tree} also overfits (gap $+0.085$) and has the weakest test F1/ROC among the ten.
+\item \textbf{Random Forest / XGBoost} fit the training set almost perfectly, but their test F1 remains high (0.95--0.96) and learning-curve CV F1 rises with more data, so the gap is partly capacity rather than harmful collapse.
+\item \textbf{Logistic Regression} and \textbf{Naive Bayes} show smaller gaps and strong test ROC-AUC---good bias--variance balance for this sparse text problem.
+\item No model is clearly underfit: all exceed 0.88 test F1 and 0.96 ROC-AUC.
+\end{itemize}
+
+\subsection{Learning Curves}
+Figure~\ref{fig:a10-learn} shows 3-fold F1 learning curves for LR, RF, and XGBoost as the training set grows from 20\% to 100\% of the training partition.
+CV F1 increases with more data for all three; training F1 stays near ceiling for tree ensembles.
+Additional labeled modern SMS would likely help more than simply enlarging the 2011 corpus alone, but the upward CV trend supports collecting more data.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.85\textwidth,
+  height=6.0cm,
+  xlabel={Training examples},
+  ylabel={F1 (3-fold CV / train)},
+  ymin=0.88, ymax=1.02,
+  legend style={at={(0.98,0.35)},anchor=east,font=\scriptsize},
+  grid=both,
+]
+\addplot[blue,thick,mark=*] coordinates {(551,0.9955) (1102,0.993) (1653,0.9939) (2204,0.9941) (2756,0.9938)};
+\addplot[blue,thick,dashed,mark=o] coordinates {(551,0.9224) (1102,0.9272) (1653,0.9317) (2204,0.9337) (2756,0.9372)};
+\addplot[orange,thick,mark=*] coordinates {(551,1.0) (1102,1.0) (1653,1.0) (2204,1.0) (2756,1.0)};
+\addplot[orange,thick,dashed,mark=o] coordinates {(551,0.9153) (1102,0.9198) (1653,0.9209) (2204,0.9244) (2756,0.9273)};
+\addplot[teal,thick,mark=*] coordinates {(551,1.0) (1102,1.0) (1653,1.0) (2204,1.0) (2756,1.0)};
+\addplot[teal,thick,dashed,mark=o] coordinates {(551,0.8972) (1102,0.9204) (1653,0.9277) (2204,0.9247) (2756,0.9315)};
+\legend{LR train, LR CV, RF train, RF CV, XGB train, XGB CV}
+\end{axis}
+\end{tikzpicture}
+\caption{Learning curves (F1) for Logistic Regression, Random Forest, and XGBoost. Solid: training score; dashed: cross-validation score.}
+\label{fig:a10-learn}
+\end{figure}
+
+\paragraph{Best generalization balance.} Logistic Regression offers the smallest harmful gap with top ROC-AUC.
+XGBoost offers the best test F1/precision with a moderate gap.
+Random Forest is the proposed precision-oriented improvement over LR without the extreme memorization failure of a single tree or $k$-NN.
+
+\section{Interactive Dashboard (Research Website)}
+The SpamShield site at \texttt{/evaluation} serves as the Assignment~10 dashboard and includes:
+\begin{itemize}[leftmargin=1.2em]
+\item Research problem framing and hold-out protocol description.
+\item Interactive ranking table for all ten models and five metrics.
+\item Metric comparison bars, radar profile, ROC curves (toggleable), and confusion matrices.
+\item Classification reports and threshold-calibration table.
+\item Newly added Precision--Recall and train-versus-test panels fed by \texttt{assignment10.json}.
+\end{itemize}
+Related pages: Dataset, EDA, Preprocessing, Models, Explainability, and Live Detector.
+
+\section{Research Interpretation (Task 7)}
+\begin{enumerate}[leftmargin=1.4em]
+\item \textbf{Best model by composite/F1/precision:} XGBoost.
+\item \textbf{Different metrics, different winners:} LR (ROC-AUC), MLP (recall), XGBoost (precision/F1/accuracy), RF (strong precision with fewer FP than LR).
+\item \textbf{Visualization strengths:} ROC/PR show excellent ranking; CM shows XGBoost almost never false-alarms; gap charts expose $k$-NN/DT overfitting.
+\item \textbf{Imbalance:} PR curves and AP remain high; accuracy alone would hide the rare-class trade-offs.
+\item \textbf{Proposed vs baseline:} Random Forest improves precision ($0.932\to0.953$) and reduces FP ($9\to6$) versus Logistic Regression, supporting the research hypothesis on false-alarm control, even though XGBoost is stronger overall under the same features.
+\item \textbf{Limitations / next experiments:} 2011 corpus drift, no nested CV, no adversarial obfuscation tests, no transformer baselines; next steps include PR-focused thresholding, modern smishing data, and learning-curve studies with contemporary labels.
+\end{enumerate}
+
+\section{IEEE Paper Sections (Experimental Results \& Conclusion)}
+This Assignment~10 package completes the visualization evidence that backs the IEEE manuscript sections:
+\begin{itemize}[leftmargin=1.2em]
+\item \textbf{Experimental Results:} setup, metrics, ten-model table, figures (bars, ROC, PR, CM, learning curves), and discussion.
+\item \textbf{Conclusion:} problem, SpamShield method, key findings (RF vs LR; XGBoost best overall), contributions, limitations, future work---kept consistent with measured numbers (no unsupported superiority claims).
+\end{itemize}
+See also \texttt{paper/main.tex} / \texttt{paper/main.pdf} for the conference-formatted paper.
+
+\section{Conclusion}
+SpamShield evaluates ten SMS spam classifiers under a shared, leakage-aware protocol.
+Visual evidence shows that classical ensembles deliver near-ceiling ROC/PR performance, that XGBoost is the strongest overall hold-out model, and that the proposed Random Forest improves the false-positive profile versus Logistic Regression.
+Train--test and learning-curve analyses identify $k$-NN and Decision Tree as overfitting-prone, while linear and ensemble models generalize more reliably.
+The interactive website dashboard and this report together satisfy Assignment~10's visualization, analysis, and paper-integration requirements.
+
+\begin{thebibliography}{9}
+\bibitem{almeida}
+T.~A. Almeida, J.~M. G{\'o}mez Hidalgo, and A.~Yamakami,
+``Contributions to the study of SMS spam filtering: New collection and results,''
+in \emph{Proc. ACM DocEng}, 2011, pp.~259--262.
+\end{thebibliography}
+
+\end{document}

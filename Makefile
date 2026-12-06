@@ -1,4 +1,4 @@
-.PHONY: install install-backend install-frontend train ddos seclog kb snapshot api web dev test lint build
+.PHONY: install install-backend install-frontend train ddos seclog kb a10 snapshot api web dev test lint build
 
 BACKEND_PORT ?= 8417
 FRONTEND_PORT ?= 3417
@@ -29,6 +29,11 @@ seclog:
 ## Export the assistant knowledge base (built from the artifacts above) for the Next.js /api/v1/assistant route.
 kb:
 	cd backend && uv run python -m ml.export_kb
+	$(MAKE) snapshot
+
+## Assignment 10: PR curves, train/test gaps, learning curves → artifacts/assignment10.json
+a10:
+	cd backend && uv run python -m ml.assignment10_eval
 	$(MAKE) snapshot
 
 snapshot:

@@ -30,6 +30,29 @@ DELIVERY_RE = re.compile(
     re.I,
 )
 
+# Social-engineering patterns that carry no link and no keywords from the 2011 training data:
+# gift-card / untraceable-payment requests, "it's your boss" impersonation, secrecy or "text me back"
+# pressure, and the "wrong number" conversation opener.
+GIFTCARD_RE = re.compile(
+    r"\b(?:(?:buy|get|purchase|need|send|pick up|grab|order)\w*\s+(?:me\s+|us\s+)?"
+    r"(?:\d+|a|an|some|two|three|four|five|several)\s+(?:[a-z]+\s+){0,2}gift\s*cards?"
+    r"|gift\s*cards?\s+(?:codes?|numbers?|pins?)"
+    r"|(?:itunes|google play|steam) cards?|western union|moneygram|bitcoin|wire (?:the )?money)\b",
+    re.I,
+)
+AUTHORITY_RE = re.compile(
+    r"\b(?:(?:it['’]?s|this is)\s+(?:your|the)\s+(?:boss|manager|supervisor|ceo|director|principal|landlord)"
+    r"|irs|fbi|warrant|arrest|federal officer|sheriff)\b",
+    re.I,
+)
+PRESSURE_RE = re.compile(
+    r"\b(?:stuck in a (?:meeting|class)|can['’]?t (?:talk|call)(?: right now)?|text me back|i['’]?ll explain"
+    r"|i will explain|don['’]?t tell|do not tell|keep (?:this|it) (?:between us|secret|quiet|confidential)"
+    r"|don['’]?t call|do not call)\b",
+    re.I,
+)
+WRONG_NUMBER_RE = re.compile(r"\b(?:wrong number|we met (?:at|last|on|through)|remember me\?)", re.I)
+
 SEVERITY_WEIGHT = {"high": 1.5, "medium": 0.9, "low": 0.5}
 MAX_HEURISTIC_LOGIT = 3.5
 
@@ -54,6 +77,8 @@ def extract_signals(text: str) -> list[dict]:
     links, phones, money = found(LINK_RE), found(PHONE_RE), found(CURRENCY_RE)
     urgency, prize, cta, creds = found(URGENCY_RE), found(PRIZE_RE), found(CTA_RE), found(CREDENTIAL_RE)
     delivery = found(DELIVERY_RE)
+    giftcard, authority = found(GIFTCARD_RE), found(AUTHORITY_RE)
+    pressure, wrong_number = found(PRESSURE_RE), found(WRONG_NUMBER_RE)
 
     def sig(id_: str, label: str, hit: bool, detail: str, severity: str) -> Signal:
         return Signal(id_, label, hit, detail, severity, SEVERITY_WEIGHT[severity] if hit else 0.0)
@@ -66,6 +91,10 @@ def extract_signals(text: str) -> list[dict]:
         sig("urgency", "Urgency pressure", bool(urgency), ", ".join(urgency[:4]) or "None", "medium"),
         sig("money", "Money or currency", bool(money), ", ".join(money[:3]) or "None", "medium"),
         sig("shortcode", "Premium number / short code", bool(phones), ", ".join(phones[:2]) or "None", "medium"),
+        sig("giftcard", "Gift card / untraceable payment", bool(giftcard), ", ".join(giftcard[:3]) or "None", "high"),
+        sig("authority", "Boss or authority impersonation", bool(authority), ", ".join(authority[:3]) or "None", "medium"),
+        sig("pressure", "Secrecy or pressure to reply", bool(pressure), ", ".join(pressure[:3]) or "None", "medium"),
+        sig("wrongnumber", "Wrong-number opener", bool(wrong_number), ", ".join(wrong_number[:2]) or "None", "medium"),
         sig("cta", "Call to action", bool(cta), ", ".join(cta[:4]) or "None", "low"),
         sig(
             "shouting",

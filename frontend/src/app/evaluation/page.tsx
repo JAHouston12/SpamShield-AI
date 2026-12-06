@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { AlertTriangle, Award, ShieldCheck, Target, Trophy } from "lucide-react";
 
+import { PrChart } from "@/components/charts/pr-chart";
 import { RadarChart } from "@/components/charts/radar-chart";
 import { RocChart } from "@/components/charts/roc-chart";
 import { COLORS } from "@/components/charts/theme";
+import { TrainTestChart } from "@/components/charts/train-test-chart";
 import { ClassificationReport } from "@/components/evaluation/classification-report";
 import { ConfusionMatrix } from "@/components/evaluation/confusion-matrix";
 import { MetricComparison } from "@/components/evaluation/metric-comparison";
@@ -15,7 +17,7 @@ import { Section } from "@/components/sections/section";
 import { SourceBadge } from "@/components/sections/source-badge";
 import { StatCard } from "@/components/sections/stat-card";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import a10 from "@/data/generated/assignment10.json";
 import { getEvaluation } from "@/lib/api";
 import { deriveFindings } from "@/lib/findings";
 import { METRIC_KEYS, METRIC_LABELS, pct, signed } from "@/lib/format";
@@ -219,16 +221,93 @@ export default async function EvaluationPage() {
         </Card>
       </Section>
 
+      <Section
+        id="pr"
+        title="Precision–Recall curves"
+        description="Required for this imbalanced task (~13% spam). Average Precision (AP) summarizes ranking quality when positive labels are rare."
+      >
+        <Card className="bg-card/70">
+          <CardContent className="p-5">
+            <PrChart
+              curves={a10.pr_curves.map((c) => ({
+                key: c.key,
+                name: c.name,
+                average_precision: c.average_precision,
+                points: c.points,
+              }))}
+              initial={[a10.baseline_model, a10.proposed_model, a10.best_model]}
+            />
+            <Insight>
+              Precision stays near 1.0 until high recall for the top models. AP is highest for {a10.pr_curves.reduce((b, c) =>
+                c.average_precision > b.average_precision ? c : b,
+              ).name}{" "}
+              ({a10.pr_curves.reduce((b, c) => (c.average_precision > b.average_precision ? c : b)).average_precision.toFixed(3)}).
+              Use PR curves—not accuracy alone—when tuning a filter that must limit false alarms on rare spam.
+            </Insight>
+          </CardContent>
+        </Card>
+      </Section>
+
+      <Section
+        id="generalization"
+        title="Training vs testing and overfitting"
+        description="Compare F1 on the training set versus the untouched hold-out set at each model’s tuned threshold. Large positive gaps suggest overfitting."
+      >
+        <ChartCard title="Train vs test F1" description="All ten models · Assignment 10 generalization panel">
+          <TrainTestChart
+            rows={a10.train_vs_test.map((r) => ({
+              key: r.key,
+              name: r.name,
+              train: r.train.f1,
+              test: r.test.f1,
+              gap: r.gap.f1,
+            }))}
+          />
+        </ChartCard>
+        <div className="mt-4 overflow-x-auto rounded-xl border bg-card/70">
+          <Table>
+            <TableHeader>
+              <TableRow className="bg-muted/40 hover:bg-muted/40">
+                <TableHead>Model</TableHead>
+                <TableHead className="text-right">Train F1</TableHead>
+                <TableHead className="text-right">Test F1</TableHead>
+                <TableHead className="text-right">Gap</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {a10.train_vs_test.map((r) => (
+                <TableRow key={r.key} className={cn(r.key === a10.findings.largest_f1_gap && "bg-warning/5")}>
+                  <TableCell>{r.name}</TableCell>
+                  <TableCell className="text-right font-mono">{pct(r.train.f1, 2)}</TableCell>
+                  <TableCell className="text-right font-mono">{pct(r.test.f1, 2)}</TableCell>
+                  <TableCell className={cn("text-right font-mono", r.gap.f1 > 0.07 ? "text-spam" : r.gap.f1 < 0.03 ? "text-ham" : "text-warning")}>
+                    {signed(r.gap.f1, 2)}
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+        <Insight>
+          Largest F1 gap: {a10.train_vs_test.find((r) => r.key === a10.findings.largest_f1_gap)?.name} (
+          {signed(a10.train_vs_test.find((r) => r.key === a10.findings.largest_f1_gap)?.gap.f1 ?? 0, 2)}). Decision Tree and
+          k-NN overfit most; Logistic Regression and Naive Bayes keep smaller gaps with strong test ROC-AUC. Tree ensembles
+          can fit the training set nearly perfectly yet still generalize well when test F1 stays high—as with Random Forest and
+          XGBoost. Learning curves for LR/RF/XGB are documented in <code className="text-xs">paper/assignment10/</code>.
+        </Insight>
+      </Section>
+
       <Section id="confusion" title="Confusion matrices" description="Counts on the hold-out set. Off-diagonal cells are errors: false positives block legitimate messages, false negatives let threats through.">
-        <div className="mb-5 grid gap-4 md:grid-cols-2">
+        <div className="mb-5 grid gap-4 md:grid-cols-3">
           <ConfusionMatrix name={`${f.baseline.name} (baseline)`} cm={f.baseline.confusion_matrix} />
           <ConfusionMatrix name={`${f.improved.name} (improved)`} cm={f.improved.confusion_matrix} highlight />
+          <ConfusionMatrix name={`${f.best.name} (best overall)`} cm={f.best.confusion_matrix} highlight={f.best.key === ev.best_model} />
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {ev.results
-            .filter((r) => r.key !== ev.baseline && r.key !== ev.improved)
+            .filter((r) => r.key !== ev.baseline && r.key !== ev.improved && r.key !== ev.best_model)
             .map((r) => (
-              <ConfusionMatrix key={r.key} name={r.name} cm={r.confusion_matrix} compact highlight={r.key === ev.best_model} />
+              <ConfusionMatrix key={r.key} name={r.name} cm={r.confusion_matrix} compact />
             ))}
         </div>
       </Section>

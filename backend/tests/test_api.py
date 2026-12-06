@@ -97,6 +97,26 @@ def test_ml_mode_reports_raw_probability():
 
 
 @needs_models
+def test_gift_card_boss_scam_is_flagged():
+    text = (
+        "Hi, it's your manager. I'm stuck in a meeting and need 4 Apple gift cards for a client today. "
+        "Text me back and I'll explain."
+    )
+    body = client.post("/api/v1/predict", json={"text": text}).json()
+    hits = {s["id"] for s in body["signals"] if s["detected"]}
+    assert {"giftcard", "authority", "pressure"} <= hits
+    assert body["label"] == "spam"
+
+
+@needs_models
+def test_friend_gift_card_message_is_not_flagged():
+    text = "Happy birthday! I got you a gift card to that bookstore you love, hope you like it!"
+    body = client.post("/api/v1/predict", json={"text": text}).json()
+    assert not any(s["detected"] for s in body["signals"] if s["id"] == "giftcard")
+    assert body["label"] == "ham"
+
+
+@needs_models
 def test_hybrid_flags_modern_phishing():
     body = client.post(
         "/api/v1/predict", json={"text": "URGENT! Your account is locked, verify at bit.ly/x now"}

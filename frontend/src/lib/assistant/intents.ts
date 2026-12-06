@@ -48,9 +48,16 @@ const COLOR_RE = new RegExp(`\\b(${Object.keys(COLORS).join("|")})\\b`, "i");
 
 const PAGES: { re: RegExp; href: string; label: string }[] = [
   { re: /\blab\s*(1|one)\b/, href: "/assignments/lab-1", label: "Lab 1" },
+  { re: /\blab\s*(2|two)\b/, href: "/assignments/lab-2", label: "Lab 2" },
+  { re: /\blab\s*(3|three)\b/, href: "/assignments/lab-3", label: "Lab 3" },
+  { re: /\blab\s*(4|four)\b/, href: "/assignments/lab-4", label: "Lab 4" },
+  { re: /\blab\s*(5|five)\b/, href: "/assignments/lab-5", label: "Lab 5" },
+  { re: /\blab\s*(6|six)\b/, href: "/assignments/lab-6", label: "Lab 6" },
   { re: /\bassignment\s*(6|six)\b/, href: "/assignments/assignment-6", label: "Assignment 6" },
   { re: /\bassignment\s*(7|seven)\b/, href: "/assignments/assignment-7", label: "Assignment 7" },
   { re: /\bassignment\s*(8|eight)\b/, href: "/assignments/assignment-8", label: "Assignment 8" },
+  { re: /\bassignment\s*(9|nine)\b/, href: "/assignments/assignment-9", label: "Assignment 9" },
+  { re: /\bassignment\s*(10|ten)\b/, href: "/assignments/assignment-10", label: "Assignment 10" },
   { re: /\bassignments?\b/, href: "/assignments", label: "Assignments" },
   { re: /\b(monitor(ing)?|dashboard|threat level|security logs?|intrusion)\b/, href: "/monitor", label: "Security Monitor" },
   { re: /\b(live )?detector|spam checker|check a message\b/, href: "/detector", label: "Live Detector" },
@@ -63,6 +70,7 @@ const PAGES: { re: RegExp; href: string; label: string }[] = [
   { re: /\b(evaluation|results|metrics)\b/, href: "/evaluation", label: "Evaluation" },
   { re: /\b(docs|documentation)\b/, href: "/docs", label: "Documentation" },
   { re: /\b(report|presentation)\b/, href: "/report", label: "Report" },
+  { re: /\b(paper|manuscript|ieee)\b/, href: "/paper", label: "Conference paper" },
   { re: /\b(home|homepage|home page|main page|start page)\b/, href: "/", label: "Home" },
 ];
 
