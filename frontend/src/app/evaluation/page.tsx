@@ -17,6 +17,7 @@ import { Section } from "@/components/sections/section";
 import { SourceBadge } from "@/components/sections/source-badge";
 import { StatCard } from "@/components/sections/stat-card";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import a10 from "@/data/generated/assignment10.json";
 import { getEvaluation } from "@/lib/api";
 import { deriveFindings } from "@/lib/findings";
