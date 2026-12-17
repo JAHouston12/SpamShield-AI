@@ -1,0 +1,1862 @@
+{
+  "versions": {
+    "python": "3.13.5",
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.1",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "fpr_cap": 0.01,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "dataset": {
+    "raw": 5572,
+    "exact": 5168,
+    "exact_ham": 4516,
+    "exact_spam": 652,
+    "near_removed": 122,
+    "conflict_groups": 0,
+    "conflict_rows": 0,
+    "grouped": 5046,
+    "grouped_ham": 4455,
+    "grouped_spam": 591
+  },
+  "primary_split": {
+    "train": 4036,
+    "test": 1010,
+    "train_spam": 473,
+    "test_spam": 118,
+    "train_ham": 3563,
+    "test_ham": 892
+  },
+  "primary": {
+    "logistic_regression": {
+      "name": "Logistic Regression",
+      "tau_f1": 0.31,
+      "tau_fpr": 0.46,
+      "at_0.5": {
+        "accuracy": 0.9871,
+        "precision": 0.9817,
+        "recall": 0.9068,
+        "f1": 0.9427,
+        "fpr": 0.0022,
+        "tn": 890,
+        "fp": 2,
+        "fn": 11,
+        "tp": 107
+      },
+      "at_f1": {
+        "accuracy": 0.9871,
+        "precision": 0.9565,
+        "recall": 0.9322,
+        "f1": 0.9442,
+        "fpr": 0.0056,
+        "tn": 887,
+        "fp": 5,
+        "fn": 8,
+        "tp": 110
+      },
+      "at_fpr": {
+        "accuracy": 0.9871,
+        "precision": 0.973,
+        "recall": 0.9153,
+        "f1": 0.9432,
+        "fpr": 0.0034,
+        "tn": 889,
+        "fp": 3,
+        "fn": 10,
+        "tp": 108
+      },
+      "train_f1": 0.9773,
+      "oof_f1_at_tau": 0.939,
+      "fold_f1_mean": 0.9317,
+      "fold_f1_std": 0.0192,
+      "average_precision": 0.9692,
+      "roc_auc": 0.9905,
+      "pr": [
+        [
+          1.0,
+          0.1168
+        ],
+        [
+          1.0,
+          0.1335
+        ],
+        [
+          1.0,
+          0.1557
+        ],
+        [
+          1.0,
+          0.1867
+        ],
+        [
+          1.0,
+          0.2332
+        ],
+        [
+          0.9915,
+          0.3087
+        ],
+        [
+          0.9746,
+          0.4545
+        ],
+        [
+          0.9322,
+          0.8661
+        ],
+        [
+          0.0085,
+          1.0
+        ]
+      ],
+      "seconds": 7.3
+    },
+    "naive_bayes": {
+      "name": "Naive Bayes",
+      "tau_f1": 0.5,
+      "tau_fpr": 0.5,
+      "at_0.5": {
+        "accuracy": 0.9861,
+        "precision": 0.9906,
+        "recall": 0.8898,
+        "f1": 0.9375,
+        "fpr": 0.0011,
+        "tn": 891,
+        "fp": 1,
+        "fn": 13,
+        "tp": 105
+      },
+      "at_f1": {
+        "accuracy": 0.9861,
+        "precision": 0.9906,
+        "recall": 0.8898,
+        "f1": 0.9375,
+        "fpr": 0.0011,
+        "tn": 891,
+        "fp": 1,
+        "fn": 13,
+        "tp": 105
+      },
+      "at_fpr": {
+        "accuracy": 0.9861,
+        "precision": 0.9906,
+        "recall": 0.8898,
+        "f1": 0.9375,
+        "fpr": 0.0011,
+        "tn": 891,
+        "fp": 1,
+        "fn": 13,
+        "tp": 105
+      },
+      "train_f1": 0.9745,
+      "oof_f1_at_tau": 0.9423,
+      "fold_f1_mean": 0.9314,
+      "fold_f1_std": 0.0169,
+      "average_precision": 0.9643,
+      "roc_auc": 0.988,
+      "pr": [
+        [
+          1.0,
+          0.1168
+        ],
+        [
+          1.0,
+          0.1335
+        ],
+        [
+          1.0,
+          0.1557
+        ],
+        [
+          1.0,
+          0.1867
+        ],
+        [
+          0.9915,
+          0.2312
+        ],
+        [
+          0.9831,
+          0.3053
+        ],
+        [
+          0.9831,
+          0.4567
+        ],
+        [
+          0.9322,
+          0.8661
+        ],
+        [
+          0.0085,
+          1.0
+        ]
+      ],
+      "seconds": 8.6
+    },
+    "decision_tree": {
+      "name": "Decision Tree",
+      "tau_f1": 0.89,
+      "tau_fpr": 0.89,
+      "at_0.5": {
+        "accuracy": 0.9673,
+        "precision": 0.8632,
+        "recall": 0.8559,
+        "f1": 0.8596,
+        "fpr": 0.0179,
+        "tn": 876,
+        "fp": 16,
+        "fn": 17,
+        "tp": 101
+      },
+      "at_f1": {
+        "accuracy": 0.9703,
+        "precision": 0.8929,
+        "recall": 0.8475,
+        "f1": 0.8696,
+        "fpr": 0.0135,
+        "tn": 880,
+        "fp": 12,
+        "fn": 18,
+        "tp": 100
+      },
+      "at_fpr": {
+        "accuracy": 0.9703,
+        "precision": 0.8929,
+        "recall": 0.8475,
+        "f1": 0.8696,
+        "fpr": 0.0135,
+        "tn": 880,
+        "fp": 12,
+        "fn": 18,
+        "tp": 100
+      },
+      "train_f1": 0.9741,
+      "oof_f1_at_tau": 0.8901,
+      "fold_f1_mean": 0.8894,
+      "fold_f1_std": 0.0331,
+      "average_precision": 0.7868,
+      "roc_auc": 0.9213,
+      "pr": [
+        [
+          1.0,
+          0.1168
+        ],
+        [
+          0.8559,
+          0.8632
+        ],
+        [
+          0.8475,
+          0.8929
+        ],
+        [
+          0.839,
+          0.9
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "seconds": 8.6
+    },
+    "random_forest": {
+      "name": "Random Forest",
+      "tau_f1": 0.33,
+      "tau_fpr": 0.33,
+      "at_0.5": {
+        "accuracy": 0.9782,
+        "precision": 1.0,
+        "recall": 0.8136,
+        "f1": 0.8972,
+        "fpr": 0.0,
+        "tn": 892,
+        "fp": 0,
+        "fn": 22,
+        "tp": 96
+      },
+      "at_f1": {
+        "accuracy": 0.9861,
+        "precision": 0.9906,
+        "recall": 0.8898,
+        "f1": 0.9375,
+        "fpr": 0.0011,
+        "tn": 891,
+        "fp": 1,
+        "fn": 13,
+        "tp": 105
+      },
+      "at_fpr": {
+        "accuracy": 0.9861,
+        "precision": 0.9906,
+        "recall": 0.8898,
+        "f1": 0.9375,
+        "fpr": 0.0011,
+        "tn": 891,
+        "fp": 1,
+        "fn": 13,
+        "tp": 105
+      },
+      "train_f1": 1.0,
+      "oof_f1_at_tau": 0.949,
+      "fold_f1_mean": 0.9465,
+      "fold_f1_std": 0.0273,
+      "average_precision": 0.9606,
+      "roc_auc": 0.9835,
+      "pr": [
+        [
+          1.0,
+          0.1168
+        ],
+        [
+          0.9576,
+          0.5539
+        ],
+        [
+          0.9407,
+          0.745
+        ],
+        [
+          0.9322,
+          0.8661
+        ],
+        [
+          0.8898,
+          0.9906
+        ],
+        [
+          0.7542,
+          1.0
+        ],
+        [
+          0.6017,
+          1.0
+        ],
+        [
+          0.4492,
+          1.0
+        ],
+        [
+          0.161,
+          1.0
+        ]
+      ],
+      "seconds": 16.3
+    },
+    "knn": {
+      "name": "K-Nearest Neighbors",
+      "tau_f1": 0.23,
+      "tau_fpr": 0.39,
+      "at_0.5": {
+        "accuracy": 0.9802,
+        "precision": 1.0,
+        "recall": 0.8305,
+        "f1": 0.9074,
+        "fpr": 0.0,
+        "tn": 892,
+        "fp": 0,
+        "fn": 20,
+        "tp": 98
+      },
+      "at_f1": {
+        "accuracy": 0.9752,
+        "precision": 0.9189,
+        "recall": 0.8644,
+        "f1": 0.8908,
+        "fpr": 0.0101,
+        "tn": 883,
+        "fp": 9,
+        "fn": 16,
+        "tp": 102
+      },
+      "at_fpr": {
+        "accuracy": 0.9792,
+        "precision": 0.9802,
+        "recall": 0.839,
+        "f1": 0.9041,
+        "fpr": 0.0022,
+        "tn": 890,
+        "fp": 2,
+        "fn": 19,
+        "tp": 99
+      },
+      "train_f1": 1.0,
+      "oof_f1_at_tau": 0.907,
+      "fold_f1_mean": 0.8929,
+      "fold_f1_std": 0.029,
+      "average_precision": 0.9062,
+      "roc_auc": 0.9477,
+      "pr": [
+        [
+          1.0,
+          0.1168
+        ],
+        [
+          0.8983,
+          0.8983
+        ],
+        [
+          0.8729,
+          0.9196
+        ],
+        [
+          0.8559,
+          0.9528
+        ],
+        [
+          0.8305,
+          0.98
+        ],
+        [
+          0.7966,
+          1.0
+        ],
+        [
+          0.7458,
+          1.0
+        ],
+        [
+          0.6949,
+          1.0
+        ],
+        [
+          0.6441,
+          1.0
+        ]
+      ],
+      "seconds": 4.5
+    },
+    "svm": {
+      "name": "Support Vector Machine",
+      "tau_f1": 0.43,
+      "tau_fpr": 0.43,
+      "at_0.5": {
+        "accuracy": 0.9861,
+        "precision": 0.9906,
+        "recall": 0.8898,
+        "f1": 0.9375,
+        "fpr": 0.0011,
+        "tn": 891,
+        "fp": 1,
+        "fn": 13,
+        "tp": 105
+      },
+      "at_f1": {
+        "accuracy": 0.9851,
+        "precision": 0.9813,
+        "recall": 0.8898,
+        "f1": 0.9333,
+        "fpr": 0.0022,
+        "tn": 890,
+        "fp": 2,
+        "fn": 13,
+        "tp": 105
+      },
+      "at_fpr": {
+        "accuracy": 0.9851,
+        "precision": 0.9813,
+        "recall": 0.8898,
+        "f1": 0.9333,
+        "fpr": 0.0022,
+        "tn": 890,
+        "fp": 2,
+        "fn": 13,
+        "tp": 105
+      },
+      "train_f1": 0.9864,
+      "oof_f1_at_tau": 0.9382,
+      "fold_f1_mean": 0.9332,
+      "fold_f1_std": 0.0241,
+      "average_precision": 0.9733,
+      "roc_auc": 0.9929,
+      "pr": [
+        [
+          1.0,
+          0.1168
+        ],
+        [
+          1.0,
+          0.1333
+        ],
+        [
+          1.0,
+          0.1553
+        ],
+        [
+          1.0,
+          0.1858
+        ],
+        [
+          1.0,
+          0.2314
+        ],
+        [
+          1.0,
+          0.3097
+        ],
+        [
+          0.9831,
+          0.4531
+        ],
+        [
+          0.9407,
+          0.8473
+        ],
+        [
+          0.0508,
+          1.0
+        ]
+      ],
+      "seconds": 8.3
+    },
+    "adaboost": {
+      "name": "AdaBoost",
+      "tau_f1": 0.49,
+      "tau_fpr": 0.49,
+      "at_0.5": {
+        "accuracy": 0.9822,
+        "precision": 0.9902,
+        "recall": 0.8559,
+        "f1": 0.9182,
+        "fpr": 0.0011,
+        "tn": 891,
+        "fp": 1,
+        "fn": 17,
+        "tp": 101
+      },
+      "at_f1": {
+        "accuracy": 0.9832,
+        "precision": 0.981,
+        "recall": 0.8729,
+        "f1": 0.9238,
+        "fpr": 0.0022,
+        "tn": 890,
+        "fp": 2,
+        "fn": 15,
+        "tp": 103
+      },
+      "at_fpr": {
+        "accuracy": 0.9832,
+        "precision": 0.981,
+        "recall": 0.8729,
+        "f1": 0.9238,
+        "fpr": 0.0022,
+        "tn": 890,
+        "fp": 2,
+        "fn": 15,
+        "tp": 103
+      },
+      "train_f1": 0.9309,
+      "oof_f1_at_tau": 0.9219,
+      "fold_f1_mean": 0.9141,
+      "fold_f1_std": 0.0215,
+      "average_precision": 0.9449,
+      "roc_auc": 0.9833,
+      "pr": [
+        [
+          1.0,
+          0.1168
+        ],
+        [
+          1.0,
+          0.1748
+        ],
+        [
+          0.9915,
+          0.2272
+        ],
+        [
+          0.9915,
+          0.3524
+        ],
+        [
+          0.9322,
+          0.5213
+        ],
+        [
+          0.9068,
+          0.7181
+        ],
+        [
+          0.8136,
+          1.0
+        ],
+        [
+          0.4322,
+          1.0
+        ],
+        [
+          0.0169,
+          1.0
+        ]
+      ],
+      "seconds": 15.1
+    },
+    "gradient_boosting": {
+      "name": "Gradient Boosting",
+      "tau_f1": 0.24,
+      "tau_fpr": 0.24,
+      "at_0.5": {
+        "accuracy": 0.9822,
+        "precision": 1.0,
+        "recall": 0.8475,
+        "f1": 0.9174,
+        "fpr": 0.0,
+        "tn": 892,
+        "fp": 0,
+        "fn": 18,
+        "tp": 100
+      },
+      "at_f1": {
+        "accuracy": 0.9832,
+        "precision": 0.955,
+        "recall": 0.8983,
+        "f1": 0.9258,
+        "fpr": 0.0056,
+        "tn": 887,
+        "fp": 5,
+        "fn": 12,
+        "tp": 106
+      },
+      "at_fpr": {
+        "accuracy": 0.9832,
+        "precision": 0.955,
+        "recall": 0.8983,
+        "f1": 0.9258,
+        "fpr": 0.0056,
+        "tn": 887,
+        "fp": 5,
+        "fn": 12,
+        "tp": 106
+      },
+      "train_f1": 0.9885,
+      "oof_f1_at_tau": 0.9163,
+      "fold_f1_mean": 0.9113,
+      "fold_f1_std": 0.0184,
+      "average_precision": 0.9474,
+      "roc_auc": 0.972,
+      "pr": [
+        [
+          1.0,
+          0.1168
+        ],
+        [
+          0.9407,
+          0.5663
+        ],
+        [
+          0.9322,
+          0.6832
+        ],
+        [
+          0.9322,
+          0.8397
+        ],
+        [
+          0.8983,
+          0.9725
+        ],
+        [
+          0.7458,
+          1.0
+        ],
+        [
+          0.5678,
+          1.0
+        ],
+        [
+          0.2288,
+          1.0
+        ],
+        [
+          0.0254,
+          1.0
+        ]
+      ],
+      "seconds": 14.5
+    },
+    "xgboost": {
+      "name": "XGBoost",
+      "tau_f1": 0.76,
+      "tau_fpr": 0.76,
+      "at_0.5": {
+        "accuracy": 0.9802,
+        "precision": 0.9804,
+        "recall": 0.8475,
+        "f1": 0.9091,
+        "fpr": 0.0022,
+        "tn": 890,
+        "fp": 2,
+        "fn": 18,
+        "tp": 100
+      },
+      "at_f1": {
+        "accuracy": 0.9822,
+        "precision": 1.0,
+        "recall": 0.8475,
+        "f1": 0.9174,
+        "fpr": 0.0,
+        "tn": 892,
+        "fp": 0,
+        "fn": 18,
+        "tp": 100
+      },
+      "at_fpr": {
+        "accuracy": 0.9822,
+        "precision": 1.0,
+        "recall": 0.8475,
+        "f1": 0.9174,
+        "fpr": 0.0,
+        "tn": 892,
+        "fp": 0,
+        "fn": 18,
+        "tp": 100
+      },
+      "train_f1": 1.0,
+      "oof_f1_at_tau": 0.9398,
+      "fold_f1_mean": 0.9328,
+      "fold_f1_std": 0.0086,
+      "average_precision": 0.9551,
+      "roc_auc": 0.9862,
+      "pr": [
+        [
+          1.0,
+          0.1168
+        ],
+        [
+          1.0,
+          0.1323
+        ],
+        [
+          1.0,
+          0.1586
+        ],
+        [
+          0.9915,
+          0.1953
+        ],
+        [
+          0.9915,
+          0.2479
+        ],
+        [
+          0.9915,
+          0.3314
+        ],
+        [
+          0.9746,
+          0.4792
+        ],
+        [
+          0.8898,
+          0.8333
+        ],
+        [
+          0.0424,
+          1.0
+        ]
+      ],
+      "seconds": 15.6
+    },
+    "mlp": {
+      "name": "MLP Neural Network",
+      "tau_f1": 0.36,
+      "tau_fpr": 0.36,
+      "at_0.5": {
+        "accuracy": 0.9822,
+        "precision": 0.9902,
+        "recall": 0.8559,
+        "f1": 0.9182,
+        "fpr": 0.0011,
+        "tn": 891,
+        "fp": 1,
+        "fn": 17,
+        "tp": 101
+      },
+      "at_f1": {
+        "accuracy": 0.9861,
+        "precision": 0.9906,
+        "recall": 0.8898,
+        "f1": 0.9375,
+        "fpr": 0.0011,
+        "tn": 891,
+        "fp": 1,
+        "fn": 13,
+        "tp": 105
+      },
+      "at_fpr": {
+        "accuracy": 0.9861,
+        "precision": 0.9906,
+        "recall": 0.8898,
+        "f1": 0.9375,
+        "fpr": 0.0011,
+        "tn": 891,
+        "fp": 1,
+        "fn": 13,
+        "tp": 105
+      },
+      "train_f1": 0.9841,
+      "oof_f1_at_tau": 0.9408,
+      "fold_f1_mean": 0.94,
+      "fold_f1_std": 0.0254,
+      "average_precision": 0.9615,
+      "roc_auc": 0.9863,
+      "pr": [
+        [
+          1.0,
+          0.1168
+        ],
+        [
+          1.0,
+          0.1335
+        ],
+        [
+          1.0,
+          0.1557
+        ],
+        [
+          0.9915,
+          0.1851
+        ],
+        [
+          0.9915,
+          0.2312
+        ],
+        [
+          0.9831,
+          0.3053
+        ],
+        [
+          0.9831,
+          0.4567
+        ],
+        [
+          0.9322,
+          0.8661
+        ],
+        [
+          0.0085,
+          1.0
+        ]
+      ],
+      "seconds": 41.3
+    }
+  },
+  "exact_only": {
+    "logistic_regression": {
+      "name": "Logistic Regression",
+      "tau_f1": 0.39,
+      "tau_fpr": 0.39,
+      "at_0.5": {
+        "accuracy": 0.9874,
+        "precision": 0.9535,
+        "recall": 0.9462,
+        "f1": 0.9498,
+        "fpr": 0.0066,
+        "tn": 898,
+        "fp": 6,
+        "fn": 7,
+        "tp": 123
+      },
+      "at_f1": {
+        "accuracy": 0.9855,
+        "precision": 0.9323,
+        "recall": 0.9538,
+        "f1": 0.943,
+        "fpr": 0.01,
+        "tn": 895,
+        "fp": 9,
+        "fn": 6,
+        "tp": 124
+      },
+      "at_fpr": {
+        "accuracy": 0.9855,
+        "precision": 0.9323,
+        "recall": 0.9538,
+        "f1": 0.943,
+        "fpr": 0.01,
+        "tn": 895,
+        "fp": 9,
+        "fn": 6,
+        "tp": 124
+      },
+      "train_f1": 0.9849,
+      "oof_f1_at_tau": 0.9477,
+      "fold_f1_mean": 0.9403,
+      "fold_f1_std": 0.0144,
+      "average_precision": 0.9898,
+      "roc_auc": 0.998,
+      "pr": [
+        [
+          1.0,
+          0.1257
+        ],
+        [
+          1.0,
+          0.1436
+        ],
+        [
+          1.0,
+          0.1675
+        ],
+        [
+          1.0,
+          0.2009
+        ],
+        [
+          1.0,
+          0.251
+        ],
+        [
+          1.0,
+          0.3342
+        ],
+        [
+          1.0,
+          0.5
+        ],
+        [
+          0.9538,
+          0.9466
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "seconds": 3.8
+    },
+    "naive_bayes": {
+      "name": "Naive Bayes",
+      "tau_f1": 0.5,
+      "tau_fpr": 0.5,
+      "at_0.5": {
+        "accuracy": 0.9894,
+        "precision": 0.9612,
+        "recall": 0.9538,
+        "f1": 0.9575,
+        "fpr": 0.0055,
+        "tn": 899,
+        "fp": 5,
+        "fn": 6,
+        "tp": 124
+      },
+      "at_f1": {
+        "accuracy": 0.9894,
+        "precision": 0.9612,
+        "recall": 0.9538,
+        "f1": 0.9575,
+        "fpr": 0.0055,
+        "tn": 899,
+        "fp": 5,
+        "fn": 6,
+        "tp": 124
+      },
+      "at_fpr": {
+        "accuracy": 0.9894,
+        "precision": 0.9612,
+        "recall": 0.9538,
+        "f1": 0.9575,
+        "fpr": 0.0055,
+        "tn": 899,
+        "fp": 5,
+        "fn": 6,
+        "tp": 124
+      },
+      "train_f1": 0.9767,
+      "oof_f1_at_tau": 0.949,
+      "fold_f1_mean": 0.9429,
+      "fold_f1_std": 0.0178,
+      "average_precision": 0.9865,
+      "roc_auc": 0.9952,
+      "pr": [
+        [
+          1.0,
+          0.1257
+        ],
+        [
+          1.0,
+          0.1436
+        ],
+        [
+          1.0,
+          0.1675
+        ],
+        [
+          1.0,
+          0.2009
+        ],
+        [
+          1.0,
+          0.251
+        ],
+        [
+          0.9923,
+          0.3316
+        ],
+        [
+          0.9846,
+          0.4923
+        ],
+        [
+          0.9615,
+          0.9542
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "seconds": 4.0
+    },
+    "random_forest": {
+      "name": "Random Forest",
+      "tau_f1": 0.34,
+      "tau_fpr": 0.34,
+      "at_0.5": {
+        "accuracy": 0.9874,
+        "precision": 0.9835,
+        "recall": 0.9154,
+        "f1": 0.9482,
+        "fpr": 0.0022,
+        "tn": 902,
+        "fp": 2,
+        "fn": 11,
+        "tp": 119
+      },
+      "at_f1": {
+        "accuracy": 0.9903,
+        "precision": 0.9762,
+        "recall": 0.9462,
+        "f1": 0.9609,
+        "fpr": 0.0033,
+        "tn": 901,
+        "fp": 3,
+        "fn": 7,
+        "tp": 123
+      },
+      "at_fpr": {
+        "accuracy": 0.9903,
+        "precision": 0.9762,
+        "recall": 0.9462,
+        "f1": 0.9609,
+        "fpr": 0.0033,
+        "tn": 901,
+        "fp": 3,
+        "fn": 7,
+        "tp": 123
+      },
+      "train_f1": 1.0,
+      "oof_f1_at_tau": 0.9486,
+      "fold_f1_mean": 0.9468,
+      "fold_f1_std": 0.0089,
+      "average_precision": 0.9882,
+      "roc_auc": 0.9971,
+      "pr": [
+        [
+          1.0,
+          0.1257
+        ],
+        [
+          0.9923,
+          0.5309
+        ],
+        [
+          0.9846,
+          0.7273
+        ],
+        [
+          0.9769,
+          0.8581
+        ],
+        [
+          0.9462,
+          0.9685
+        ],
+        [
+          0.8308,
+          1.0
+        ],
+        [
+          0.6769,
+          1.0
+        ],
+        [
+          0.4462,
+          1.0
+        ],
+        [
+          0.1154,
+          1.0
+        ]
+      ],
+      "seconds": 14.8
+    },
+    "xgboost": {
+      "name": "XGBoost",
+      "tau_f1": 0.31,
+      "tau_fpr": 0.31,
+      "at_0.5": {
+        "accuracy": 0.9913,
+        "precision": 0.9764,
+        "recall": 0.9538,
+        "f1": 0.965,
+        "fpr": 0.0033,
+        "tn": 901,
+        "fp": 3,
+        "fn": 6,
+        "tp": 124
+      },
+      "at_f1": {
+        "accuracy": 0.9855,
+        "precision": 0.9323,
+        "recall": 0.9538,
+        "f1": 0.943,
+        "fpr": 0.01,
+        "tn": 895,
+        "fp": 9,
+        "fn": 6,
+        "tp": 124
+      },
+      "at_fpr": {
+        "accuracy": 0.9855,
+        "precision": 0.9323,
+        "recall": 0.9538,
+        "f1": 0.943,
+        "fpr": 0.01,
+        "tn": 895,
+        "fp": 9,
+        "fn": 6,
+        "tp": 124
+      },
+      "train_f1": 1.0,
+      "oof_f1_at_tau": 0.9337,
+      "fold_f1_mean": 0.9209,
+      "fold_f1_std": 0.0198,
+      "average_precision": 0.9859,
+      "roc_auc": 0.9961,
+      "pr": [
+        [
+          1.0,
+          0.1257
+        ],
+        [
+          1.0,
+          0.1433
+        ],
+        [
+          1.0,
+          0.1682
+        ],
+        [
+          1.0,
+          0.2054
+        ],
+        [
+          1.0,
+          0.2595
+        ],
+        [
+          0.9923,
+          0.3413
+        ],
+        [
+          0.9923,
+          0.5019
+        ],
+        [
+          0.9538,
+          0.9118
+        ],
+        [
+          0.0154,
+          1.0
+        ]
+      ],
+      "seconds": 15.5
+    }
+  },
+  "ablations": {
+    "full": {
+      "logistic_regression": {
+        "at_f1": {
+          "accuracy": 0.9871,
+          "precision": 0.9565,
+          "recall": 0.9322,
+          "f1": 0.9442,
+          "fpr": 0.0056,
+          "tn": 887,
+          "fp": 5,
+          "fn": 8,
+          "tp": 110
+        },
+        "tau_f1": 0.31
+      },
+      "naive_bayes": {
+        "at_f1": {
+          "accuracy": 0.9861,
+          "precision": 0.9906,
+          "recall": 0.8898,
+          "f1": 0.9375,
+          "fpr": 0.0011,
+          "tn": 891,
+          "fp": 1,
+          "fn": 13,
+          "tp": 105
+        },
+        "tau_f1": 0.5
+      },
+      "random_forest": {
+        "at_f1": {
+          "accuracy": 0.9861,
+          "precision": 0.9906,
+          "recall": 0.8898,
+          "f1": 0.9375,
+          "fpr": 0.0011,
+          "tn": 891,
+          "fp": 1,
+          "fn": 13,
+          "tp": 105
+        },
+        "tau_f1": 0.33
+      },
+      "xgboost": {
+        "at_f1": {
+          "accuracy": 0.9822,
+          "precision": 1.0,
+          "recall": 0.8475,
+          "f1": 0.9174,
+          "fpr": 0.0,
+          "tn": 892,
+          "fp": 0,
+          "fn": 18,
+          "tp": 100
+        },
+        "tau_f1": 0.76
+      }
+    },
+    "no_token": {
+      "logistic_regression": {
+        "at_f1": {
+          "accuracy": 0.9891,
+          "precision": 0.982,
+          "recall": 0.9237,
+          "f1": 0.952,
+          "fpr": 0.0022,
+          "tn": 890,
+          "fp": 2,
+          "fn": 9,
+          "tp": 109
+        },
+        "tau_f1": 0.41
+      },
+      "naive_bayes": {
+        "at_f1": {
+          "accuracy": 0.9812,
+          "precision": 0.9459,
+          "recall": 0.8898,
+          "f1": 0.917,
+          "fpr": 0.0067,
+          "tn": 886,
+          "fp": 6,
+          "fn": 13,
+          "tp": 105
+        },
+        "tau_f1": 0.4
+      },
+      "random_forest": {
+        "at_f1": {
+          "accuracy": 0.9842,
+          "precision": 0.9904,
+          "recall": 0.8729,
+          "f1": 0.9279,
+          "fpr": 0.0011,
+          "tn": 891,
+          "fp": 1,
+          "fn": 15,
+          "tp": 103
+        },
+        "tau_f1": 0.38
+      },
+      "xgboost": {
+        "at_f1": {
+          "accuracy": 0.9812,
+          "precision": 0.9806,
+          "recall": 0.8559,
+          "f1": 0.914,
+          "fpr": 0.0022,
+          "tn": 890,
+          "fp": 2,
+          "fn": 17,
+          "tp": 101
+        },
+        "tau_f1": 0.65
+      }
+    },
+    "no_meta": {
+      "logistic_regression": {
+        "at_f1": {
+          "accuracy": 0.9832,
+          "precision": 0.9903,
+          "recall": 0.8644,
+          "f1": 0.9231,
+          "fpr": 0.0011,
+          "tn": 891,
+          "fp": 1,
+          "fn": 16,
+          "tp": 102
+        },
+        "tau_f1": 0.62
+      },
+      "naive_bayes": {
+        "at_f1": {
+          "accuracy": 0.9832,
+          "precision": 0.972,
+          "recall": 0.8814,
+          "f1": 0.9244,
+          "fpr": 0.0034,
+          "tn": 889,
+          "fp": 3,
+          "fn": 14,
+          "tp": 104
+        },
+        "tau_f1": 0.41
+      },
+      "random_forest": {
+        "at_f1": {
+          "accuracy": 0.9851,
+          "precision": 0.9813,
+          "recall": 0.8898,
+          "f1": 0.9333,
+          "fpr": 0.0022,
+          "tn": 890,
+          "fp": 2,
+          "fn": 13,
+          "tp": 105
+        },
+        "tau_f1": 0.3
+      },
+      "xgboost": {
+        "at_f1": {
+          "accuracy": 0.9832,
+          "precision": 0.972,
+          "recall": 0.8814,
+          "f1": 0.9244,
+          "fpr": 0.0034,
+          "tn": 889,
+          "fp": 3,
+          "fn": 14,
+          "tp": 104
+        },
+        "tau_f1": 0.42
+      }
+    },
+    "no_chi2": {
+      "logistic_regression": {
+        "at_f1": {
+          "accuracy": 0.9881,
+          "precision": 0.9732,
+          "recall": 0.9237,
+          "f1": 0.9478,
+          "fpr": 0.0034,
+          "tn": 889,
+          "fp": 3,
+          "fn": 9,
+          "tp": 109
+        },
+        "tau_f1": 0.46
+      },
+      "naive_bayes": {
+        "at_f1": {
+          "accuracy": 0.9861,
+          "precision": 0.9906,
+          "recall": 0.8898,
+          "f1": 0.9375,
+          "fpr": 0.0011,
+          "tn": 891,
+          "fp": 1,
+          "fn": 13,
+          "tp": 105
+        },
+        "tau_f1": 0.56
+      },
+      "random_forest": {
+        "at_f1": {
+          "accuracy": 0.9861,
+          "precision": 0.9906,
+          "recall": 0.8898,
+          "f1": 0.9375,
+          "fpr": 0.0011,
+          "tn": 891,
+          "fp": 1,
+          "fn": 13,
+          "tp": 105
+        },
+        "tau_f1": 0.37
+      },
+      "xgboost": {
+        "at_f1": {
+          "accuracy": 0.9822,
+          "precision": 1.0,
+          "recall": 0.8475,
+          "f1": 0.9174,
+          "fpr": 0.0,
+          "tn": 892,
+          "fp": 0,
+          "fn": 18,
+          "tp": 100
+        },
+        "tau_f1": 0.74
+      }
+    }
+  },
+  "repeats": [
+    {
+      "seed": 42,
+      "key": "logistic_regression",
+      "f1": 0.9442,
+      "fpr": 0.0056,
+      "precision": 0.9565,
+      "recall": 0.9322
+    },
+    {
+      "seed": 42,
+      "key": "naive_bayes",
+      "f1": 0.9375,
+      "fpr": 0.0011,
+      "precision": 0.9906,
+      "recall": 0.8898
+    },
+    {
+      "seed": 42,
+      "key": "random_forest",
+      "f1": 0.9375,
+      "fpr": 0.0011,
+      "precision": 0.9906,
+      "recall": 0.8898
+    },
+    {
+      "seed": 42,
+      "key": "xgboost",
+      "f1": 0.9174,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "recall": 0.8475
+    },
+    {
+      "seed": 43,
+      "key": "logistic_regression",
+      "f1": 0.9264,
+      "fpr": 0.0067,
+      "precision": 0.9469,
+      "recall": 0.9068
+    },
+    {
+      "seed": 43,
+      "key": "naive_bayes",
+      "f1": 0.9196,
+      "fpr": 0.0034,
+      "precision": 0.9717,
+      "recall": 0.8729
+    },
+    {
+      "seed": 43,
+      "key": "random_forest",
+      "f1": 0.9432,
+      "fpr": 0.0034,
+      "precision": 0.973,
+      "recall": 0.9153
+    },
+    {
+      "seed": 43,
+      "key": "xgboost",
+      "f1": 0.9524,
+      "fpr": 0.0034,
+      "precision": 0.9735,
+      "recall": 0.9322
+    },
+    {
+      "seed": 44,
+      "key": "logistic_regression",
+      "f1": 0.9496,
+      "fpr": 0.0078,
+      "precision": 0.9417,
+      "recall": 0.9576
+    },
+    {
+      "seed": 44,
+      "key": "naive_bayes",
+      "f1": 0.9407,
+      "fpr": 0.0078,
+      "precision": 0.9407,
+      "recall": 0.9407
+    },
+    {
+      "seed": 44,
+      "key": "random_forest",
+      "f1": 0.9492,
+      "fpr": 0.0067,
+      "precision": 0.9492,
+      "recall": 0.9492
+    },
+    {
+      "seed": 44,
+      "key": "xgboost",
+      "f1": 0.9322,
+      "fpr": 0.009,
+      "precision": 0.9322,
+      "recall": 0.9322
+    },
+    {
+      "seed": 45,
+      "key": "logistic_regression",
+      "f1": 0.9447,
+      "fpr": 0.0067,
+      "precision": 0.9487,
+      "recall": 0.9407
+    },
+    {
+      "seed": 45,
+      "key": "naive_bayes",
+      "f1": 0.9469,
+      "fpr": 0.0011,
+      "precision": 0.9907,
+      "recall": 0.9068
+    },
+    {
+      "seed": 45,
+      "key": "random_forest",
+      "f1": 0.9524,
+      "fpr": 0.0034,
+      "precision": 0.9735,
+      "recall": 0.9322
+    },
+    {
+      "seed": 45,
+      "key": "xgboost",
+      "f1": 0.9339,
+      "fpr": 0.0034,
+      "precision": 0.9725,
+      "recall": 0.8983
+    },
+    {
+      "seed": 46,
+      "key": "logistic_regression",
+      "f1": 0.9407,
+      "fpr": 0.0078,
+      "precision": 0.9407,
+      "recall": 0.9407
+    },
+    {
+      "seed": 46,
+      "key": "naive_bayes",
+      "f1": 0.9437,
+      "fpr": 0.0045,
+      "precision": 0.9646,
+      "recall": 0.9237
+    },
+    {
+      "seed": 46,
+      "key": "random_forest",
+      "f1": 0.9447,
+      "fpr": 0.0067,
+      "precision": 0.9487,
+      "recall": 0.9407
+    },
+    {
+      "seed": 46,
+      "key": "xgboost",
+      "f1": 0.9524,
+      "fpr": 0.0034,
+      "precision": 0.9735,
+      "recall": 0.9322
+    },
+    {
+      "seed": 47,
+      "key": "logistic_regression",
+      "f1": 0.9456,
+      "fpr": 0.009,
+      "precision": 0.9339,
+      "recall": 0.9576
+    },
+    {
+      "seed": 47,
+      "key": "naive_bayes",
+      "f1": 0.9515,
+      "fpr": 0.0011,
+      "precision": 0.9908,
+      "recall": 0.9153
+    },
+    {
+      "seed": 47,
+      "key": "random_forest",
+      "f1": 0.9407,
+      "fpr": 0.0078,
+      "precision": 0.9407,
+      "recall": 0.9407
+    },
+    {
+      "seed": 47,
+      "key": "xgboost",
+      "f1": 0.9316,
+      "fpr": 0.0078,
+      "precision": 0.9397,
+      "recall": 0.9237
+    },
+    {
+      "seed": 48,
+      "key": "logistic_regression",
+      "f1": 0.9362,
+      "fpr": 0.0078,
+      "precision": 0.9402,
+      "recall": 0.9322
+    },
+    {
+      "seed": 48,
+      "key": "naive_bayes",
+      "f1": 0.9391,
+      "fpr": 0.0045,
+      "precision": 0.9643,
+      "recall": 0.9153
+    },
+    {
+      "seed": 48,
+      "key": "random_forest",
+      "f1": 0.9391,
+      "fpr": 0.0045,
+      "precision": 0.9643,
+      "recall": 0.9153
+    },
+    {
+      "seed": 48,
+      "key": "xgboost",
+      "f1": 0.9191,
+      "fpr": 0.0101,
+      "precision": 0.9231,
+      "recall": 0.9153
+    },
+    {
+      "seed": 49,
+      "key": "logistic_regression",
+      "f1": 0.9321,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "recall": 0.8729
+    },
+    {
+      "seed": 49,
+      "key": "naive_bayes",
+      "f1": 0.9432,
+      "fpr": 0.0034,
+      "precision": 0.973,
+      "recall": 0.9153
+    },
+    {
+      "seed": 49,
+      "key": "random_forest",
+      "f1": 0.9469,
+      "fpr": 0.0011,
+      "precision": 0.9907,
+      "recall": 0.9068
+    },
+    {
+      "seed": 49,
+      "key": "xgboost",
+      "f1": 0.9244,
+      "fpr": 0.0034,
+      "precision": 0.972,
+      "recall": 0.8814
+    },
+    {
+      "seed": 50,
+      "key": "logistic_regression",
+      "f1": 0.9283,
+      "fpr": 0.0101,
+      "precision": 0.9244,
+      "recall": 0.9322
+    },
+    {
+      "seed": 50,
+      "key": "naive_bayes",
+      "f1": 0.927,
+      "fpr": 0.0078,
+      "precision": 0.9391,
+      "recall": 0.9153
+    },
+    {
+      "seed": 50,
+      "key": "random_forest",
+      "f1": 0.925,
+      "fpr": 0.0123,
+      "precision": 0.9098,
+      "recall": 0.9407
+    },
+    {
+      "seed": 50,
+      "key": "xgboost",
+      "f1": 0.927,
+      "fpr": 0.0078,
+      "precision": 0.9391,
+      "recall": 0.9153
+    },
+    {
+      "seed": 51,
+      "key": "logistic_regression",
+      "f1": 0.9397,
+      "fpr": 0.0056,
+      "precision": 0.9561,
+      "recall": 0.9237
+    },
+    {
+      "seed": 51,
+      "key": "naive_bayes",
+      "f1": 0.9478,
+      "fpr": 0.0034,
+      "precision": 0.9732,
+      "recall": 0.9237
+    },
+    {
+      "seed": 51,
+      "key": "random_forest",
+      "f1": 0.9264,
+      "fpr": 0.0067,
+      "precision": 0.9469,
+      "recall": 0.9068
+    },
+    {
+      "seed": 51,
+      "key": "xgboost",
+      "f1": 0.931,
+      "fpr": 0.0067,
+      "precision": 0.9474,
+      "recall": 0.9153
+    }
+  ],
+  "repeat_summary": {
+    "logistic_regression": {
+      "f1": {
+        "mean": 0.9387,
+        "std": 0.0078,
+        "ci95_low": 0.9339,
+        "ci95_high": 0.9436
+      },
+      "fpr": {
+        "mean": 0.0067,
+        "std": 0.0027,
+        "ci95_low": 0.005,
+        "ci95_high": 0.0084
+      },
+      "precision": {
+        "mean": 0.9489,
+        "std": 0.0204,
+        "ci95_low": 0.9363,
+        "ci95_high": 0.9616
+      }
+    },
+    "naive_bayes": {
+      "f1": {
+        "mean": 0.9397,
+        "std": 0.0098,
+        "ci95_low": 0.9337,
+        "ci95_high": 0.9457
+      },
+      "fpr": {
+        "mean": 0.0038,
+        "std": 0.0025,
+        "ci95_low": 0.0023,
+        "ci95_high": 0.0053
+      },
+      "precision": {
+        "mean": 0.9699,
+        "std": 0.0188,
+        "ci95_low": 0.9582,
+        "ci95_high": 0.9815
+      }
+    },
+    "random_forest": {
+      "f1": {
+        "mean": 0.9405,
+        "std": 0.009,
+        "ci95_low": 0.9349,
+        "ci95_high": 0.9461
+      },
+      "fpr": {
+        "mean": 0.0054,
+        "std": 0.0034,
+        "ci95_low": 0.0033,
+        "ci95_high": 0.0075
+      },
+      "precision": {
+        "mean": 0.9587,
+        "std": 0.0248,
+        "ci95_low": 0.9434,
+        "ci95_high": 0.9741
+      }
+    },
+    "xgboost": {
+      "f1": {
+        "mean": 0.9321,
+        "std": 0.012,
+        "ci95_low": 0.9247,
+        "ci95_high": 0.9396
+      },
+      "fpr": {
+        "mean": 0.0055,
+        "std": 0.0032,
+        "ci95_low": 0.0035,
+        "ci95_high": 0.0075
+      },
+      "precision": {
+        "mean": 0.9573,
+        "std": 0.0243,
+        "ci95_low": 0.9422,
+        "ci95_high": 0.9724
+      }
+    }
+  },
+  "tests": {
+    "xgboost_vs_random_forest_f1": {
+      "stat": 11.0,
+      "p": 0.1055,
+      "wins": 4,
+      "losses": 6,
+      "ties": 0
+    },
+    "naive_bayes_vs_random_forest_f1": {
+      "stat": 15.0,
+      "p": 0.7422,
+      "wins": 3,
+      "losses": 5,
+      "ties": 2
+    },
+    "random_forest_vs_logistic_regression_f1": {
+      "stat": 23.0,
+      "p": 0.6953,
+      "wins": 5,
+      "losses": 5,
+      "ties": 0
+    },
+    "xgboost_vs_random_forest_fpr": {
+      "stat": 10.0,
+      "p": 1.0,
+      "wins": 3,
+      "losses": 3,
+      "ties": 4
+    }
+  },
+  "seconds": 745.4
+}

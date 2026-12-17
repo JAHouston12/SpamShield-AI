@@ -26,28 +26,6 @@ export interface Assignment {
 
 export const ASSIGNMENTS: Assignment[] = [
   {
-    slug: "assignment-9",
-    number: 9,
-    title: "Assignment 9",
-    subtitle: "Roblox Multiplayer: Client–Server Design for a Shared Catwalk Bridge",
-    status: "submitted",
-    summary:
-      "Client–server write-up for a Roblox factory level: a player touches a neon ConsoleLight, the server validates the player and an isActive debounce, then extends a shared CatwalkBridge for six seconds so every client sees the same result. Includes the client/server diagram, explanation, a two-player test log, and AI verification notes.",
-    pdf: "/assignments/assignment-9.pdf",
-    pages: 2,
-    topics: ["Roblox Studio", "Client–server model", "Server authority", "Debounce", "Multiplayer testing", "AI-assisted scripting"],
-    highlights: [
-      { label: "Interaction", value: "Touched event on ConsoleLight (red → green) extends CatwalkBridge" },
-      { label: "Server duties", value: "Validate Player, check isActive guard, set Transparency/CanCollide, reset after 6 s" },
-      { label: "Test", value: "Roblox Studio Test → 2 Players: both clients saw the same bridge and retract" },
-      { label: "AI used", value: "Gemini (server-controlled bridge with isActive guard in ServerScriptService)" },
-    ],
-    related: [
-      { href: "/assignments/assignment-8", label: "Assignment 8 (assistant + monitor)" },
-      { href: "/security", label: "Threat model and attacks" },
-    ],
-  },
-  {
     slug: "assignment-10",
     number: 10,
     title: "Assignment 10",

@@ -56,7 +56,6 @@ const PAGES: { re: RegExp; href: string; label: string }[] = [
   { re: /\bassignment\s*(6|six)\b/, href: "/assignments/assignment-6", label: "Assignment 6" },
   { re: /\bassignment\s*(7|seven)\b/, href: "/assignments/assignment-7", label: "Assignment 7" },
   { re: /\bassignment\s*(8|eight)\b/, href: "/assignments/assignment-8", label: "Assignment 8" },
-  { re: /\bassignment\s*(9|nine)\b/, href: "/assignments/assignment-9", label: "Assignment 9" },
   { re: /\bassignment\s*(10|ten)\b/, href: "/assignments/assignment-10", label: "Assignment 10" },
   { re: /\bassignments?\b/, href: "/assignments", label: "Assignments" },
   { re: /\b(monitor(ing)?|dashboard|threat level|security logs?|intrusion)\b/, href: "/monitor", label: "Security Monitor" },

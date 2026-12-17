@@ -32,78 +32,86 @@ houstonj@kean.edu}
 \maketitle
 
 \begin{abstract}
-Short Message Service (SMS) remains a high-trust channel, but phishing, premium-rate fraud, and smishing still threaten users and organizations~\cite{ftc2024sentinel,jain2022smishing}.
-Many SMS spam studies optimize accuracy at a fixed $0.5$ threshold and leave feature-fitting boundaries and false-positive operating points underspecified. That limits fair comparison and safe automatic blocking.
-This paper proposes SpamShield, a leakage-aware classical protocol that combines security tokenization, TF--IDF features with engineered meta-features, training-only $\chi^{2}$ selection, and out-of-fold F1 threshold search across ten classifiers.
-On the SMS Spam Collection (5\,168 de-duplicated messages; 1\,034 test samples), XGBoost attains the strongest overall profile (accuracy $0.9894$, F1 $0.9562$, FPR $0.0011$). A pre-specified Random Forest improves hold-out precision over Logistic Regression ($0.9535$ vs.\ $0.9323$) but does not lead on every metric.
-The main contribution is a reproducible shared protocol with explicit train-only fitting, multi-metric reporting, and honest classical baselines for SMS spam evaluation.
+SMS spam filters are often compared at a fixed $0.5$ threshold after the vectorizer has already seen every training fold.
+This paper revises that protocol.
+Security tokenization, TF--IDF, scaling, and $\chi^{2}$ selection are refit inside each training fold.
+Messages that share a cleaned string are grouped before the split, which removes 122 further rows from the SMS Spam Collection and leaves 5\,046 messages.
+Ten classifiers are scored at the default threshold, at an F1-maximizing threshold, and at a threshold whose out-of-fold false-positive rate is at most $0.01$.
+Across ten stratified seeds, Logistic Regression, Naive Bayes, and a pre-specified Random Forest have overlapping $95\%$ confidence intervals for F1, and Wilcoxon signed-rank tests do not separate them.
+The measurements cover the 2011 English SMS Spam Collection.
 \end{abstract}
 
 \begin{IEEEkeywords}
-SMS spam detection, TF--IDF, threshold selection, random forest, imbalanced classification, false-positive rate
+SMS spam detection, TF--IDF, threshold selection, false-positive rate, imbalanced classification
 \end{IEEEkeywords}
 
 \section{Introduction}
-\IEEEPARstart{S}{hort} Message Service (SMS) traffic carries authentication codes, delivery notices, and personal messages. That makes the channel attractive to adversaries who craft smishing and premium-rate scams~\cite{ftc2024sentinel,jain2022smishing}.
-Research on SMS spam spans classical term-weighting classifiers~\cite{almeida2011sms,salton1988tfidf} and recent deep and transformer detectors with high reported accuracy~\cite{roy2020deeplearning,ghourabi2020hybrid,oswald2022spotspam,ali2024sms}.
-Major challenges include severe class imbalance, concept drift toward courier and bank impersonation, and asymmetric error costs. False positives silence legitimate traffic, while false negatives expose users to fraud~\cite{gupta2021smishing,chen2021phishing,sharma2023ensemble}.
-This paper focuses on precise, comparable, operating-point-aware SMS spam classification.
+\IEEEPARstart{S}{hort} Message Service (SMS) traffic carries authentication codes, delivery notices, and personal messages.
+The channel is a frequent target of smishing and premium-rate fraud~\cite{ftc2024sentinel,jain2022smishing}.
+Published detectors range from classical term-weighting models~\cite{almeida2011sms,salton1988tfidf} to deep and transformer filters~\cite{roy2020deeplearning,ghourabi2020hybrid,oswald2022spotspam,ali2024sms}.
+Class imbalance and unequal error costs remain. A false positive can hide a legitimate one-time code, and a false negative can deliver a lure~\cite{gupta2021smishing,chen2021phishing,sharma2023ensemble}.
 
-Prior studies investigate bag-of-words and TF--IDF models, ensembles, CNN--LSTM hybrids, and BERT-based filters~\cite{almeida2011sms,raja2021sms,ghourabi2020hybrid,oswald2022spotspam,abayomi2022sms}.
-Many pipelines emphasize end-to-end accuracy at a default threshold, omit security-oriented token masking, or do not state whether vectorizers and selectors are fit on training data only~\cite{xia2023sms,ali2024sms}.
-Precision--recall trade-offs that matter for automated blocking therefore stay underspecified, and cross-paper comparisons are difficult.
-Closing this gap matters because a production filter must keep the false-alarm rate low enough for enforcement and must remain reproducible.
+Many pipelines report accuracy at a default threshold, fit the vectorizer on the full training partition before cross-validation, and leave near-duplicate templates on both sides of the split~\cite{xia2023sms,ali2024sms}.
+Those choices make operating points and model rankings hard to compare.
+SpamShield is a shared classical protocol: security-aware features, feature fitting inside each training fold, near-duplicate grouping, and two training-only thresholds.
+Random Forest is the bagging model named in the study plan before any hold-out score was computed.
+The experiments then ask whether that choice, or any of the other nine models, is separated by the revised protocol.
 
-Classical linear models such as Logistic Regression are strong sparse-text baselines~\cite{pedregosa2011sklearn}. Random Forests capture nonlinear interactions~\cite{breiman2001rf}, and boosting further reduces residual error~\cite{chen2016xgboost}.
-Deep models can improve representation learning, but they need a larger tuning and compute budget~\cite{roy2020deeplearning,ghourabi2020hybrid}.
-This paper uses one shared classical protocol: security-aware features, train-only fitting, and out-of-fold threshold search, applied uniformly to ten classifiers. Random Forest is a pre-specified ensemble candidate against Logistic Regression, not an assumed global optimum.
-The goal is protocol clarity and multi-metric honesty, not a claim that one classical model dominates neural SMS spam systems.
-
-The main contributions of this paper are summarized as follows:
+The contributions are:
 \begin{itemize}
-\item \textbf{Problem contribution.} The paper frames SMS spam detection as an imbalanced binary classification task where false-positive rate and operating-point choice are first-class evaluation targets alongside accuracy.
-\item \textbf{Methodological contribution.} SpamShield introduces security tokenization, hybrid TF--IDF/meta features with training-only $\chi^{2}$ selection, and out-of-fold F1 threshold search in one leakage-aware classical pipeline.
-\item \textbf{Experimental contribution.} A ten-model comparison on the SMS Spam Collection reports FPR, average precision, default and tuned thresholds, and sensitivity analyses. The comparison shows where Random Forest improves on Logistic Regression and where XGBoost or other models remain stronger.
+\item \textbf{Protocol.} Tokenizer, TF--IDF, scaler, and $\chi^{2}$ selector are fit on fold-training rows only. The final pipeline is refit on the full training partition after the threshold is chosen.
+\item \textbf{Operating points.} Every model is reported at $\tau=0.5$, at an F1-maximizing threshold, and at a threshold constrained to an out-of-fold false-positive rate of at most $0.01$.
+\item \textbf{Evidence.} Component ablations, a near-duplicate contrast, and ten stratified seeds with confidence intervals and paired tests replace a single-split ranking.
 \end{itemize}
 
 Section~\ref{sec:related} reviews related work.
-Section~\ref{sec:method} presents the proposed method.
-Section~\ref{sec:experiments} describes the experimental results and discussion.
-Section~\ref{sec:conclusion} concludes the paper.
+Section~\ref{sec:method} presents the method.
+Section~\ref{sec:experiments} reports the experiments.
+Section~\ref{sec:conclusion} concludes.
 
 \section{Related Work}
 \label{sec:related}
+SMS spam filtering sits between text classification and phishing defense~\cite{almeida2011sms,jain2022smishing}.
+Almeida \textit{et al.} released the SMS Spam Collection and showed that short English messages are separable with lexical features~\cite{almeida2011sms}.
+Later studies add deep networks~\cite{roy2020deeplearning,ghourabi2020hybrid,abayomi2022sms}, BERT embeddings~\cite{oswald2022spotspam}, ensembles~\cite{raja2021sms,sharma2023ensemble,ali2024sms}, and a hidden Markov model~\cite{xia2023sms}.
+Surveys describe a shift from premium-rate spam toward credential theft~\cite{ftc2024sentinel,gupta2021smishing,chen2021phishing}.
+Public campaign reports are a reason to study the problem. They are not a substitute for a recent, labeled smishing corpus, and this paper does not claim one.
 
-\subsection{Background-Related Studies}
-SMS spam filtering intersects text classification, fraud detection, and phishing defense~\cite{almeida2011sms,jain2022smishing}.
-Early corpora showed that short English messages can be separated into ham and spam by lexical features~\cite{almeida2011sms}.
-Recent surveys emphasize a drift from premium-rate spam toward credential theft and delivery fraud, so detectors must stay precise as lure patterns change~\cite{ftc2024sentinel,gupta2021smishing,chen2021phishing}.
-Public reports of smishing campaigns show that attackers reuse courier, bank, and tax themes with lightly edited wording. Evaluation protocols must therefore separate memorized templates from transferable cues~\cite{ftc2024sentinel,jain2022smishing}.
-This work concentrates on classical and ensemble learners with security-oriented features for English SMS.
+TF--IDF remains a strong sparse representation for short text~\cite{salton1988tfidf}.
+Random Forests and gradient boosting model nonlinear interactions~\cite{breiman2001rf,chen2016xgboost}.
+A fixed $0.5$ cut ignores prevalence and asymmetric costs~\cite{powers2011eval,fawcett2006roc,sokolova2009metrics}.
+Table~\ref{tab:related} compares protocol fields.
+Where this revision did not re-check a split, a threshold, or a numeric score against the cited source, the cell says ``not reported here.''
 
-\subsection{Problem-Oriented Studies}
-Almeida \textit{et al.} released the SMS Spam Collection and showed competitive filtering with standard learners~\cite{almeida2011sms}.
-Later work applies deep convolutional and recurrent architectures~\cite{roy2020deeplearning,ghourabi2020hybrid}, BERT-based intention analysis~\cite{oswald2022spotspam}, and ensemble classifiers~\cite{raja2021sms,sharma2023ensemble,ali2024sms}.
-These methods often reach high accuracy, but several reports prioritize neural accuracy over calibrated operating points for automated blocking~\cite{abayomi2022sms,xia2023sms}.
-Average precision and false-positive rate are sometimes secondary to headline accuracy. That can hide costly false alarms on legitimate one-time codes and delivery notices~\cite{sokolova2009metrics,powers2011eval,fawcett2006roc}.
-A remaining gap is a transparent classical protocol that standardizes features, fits vectorizers and selectors on training data only, tunes thresholds on training folds, and reports the false-positive rates that govern user trust.
-
-\subsection{Method-Oriented Studies}
-TF--IDF weighting remains a strong sparse representation for short text~\cite{salton1988tfidf}.
-Random Forests and gradient boosting capture nonlinear interactions among sparse and dense cues~\cite{breiman2001rf,chen2016xgboost,sharma2023ensemble}, while hybrid CNN--LSTM models capture sequential patterns at higher cost~\cite{ghourabi2020hybrid}.
-Linear models remain competitive on sparse SMS features and expose interpretable coefficients. Ensembles can reduce variance, but they risk overfitting rare templates~\cite{pedregosa2011sklearn,breiman2001rf}.
-Threshold selection is itself a modeling choice. A fixed $0.5$ cutoff ignores class prevalence and asymmetric costs, and a search on reused validation folds can overfit~\cite{powers2011eval,fawcett2006roc}.
-SpamShield addresses this gap by combining security tokenization, hybrid features, and F1-driven threshold search in one reproducible classical protocol. It then compares Random Forest with linear baselines and stronger boosters under that protocol, without claiming superiority over neural systems.
+\begin{table*}[!t]
+\centering
+\caption{Protocol fields for earlier SMS spam studies and for this revision. n.r.\ means the field was not re-verified against the source for this manuscript.}
+\label{tab:related}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llllll}
+\toprule
+Study & Dataset & Features & Split & Threshold & Metrics \\
+\midrule
+Almeida \textit{et al.}~\cite{almeida2011sms} & SMS Spam Collection & Lexical, classical & n.r. & n.r. & n.r. \\
+Roy \textit{et al.}~\cite{roy2020deeplearning} & SMS spam & Deep networks & n.r. & n.r. & n.r. \\
+Ghourabi \textit{et al.}~\cite{ghourabi2020hybrid} & Arabic and English SMS & CNN--LSTM & n.r. & n.r. & n.r. \\
+Oswald \textit{et al.}~\cite{oswald2022spotspam} & SMS & BERT embeddings & n.r. & n.r. & n.r. \\
+Xia and Chen~\cite{xia2023sms} & SMS & HMM & n.r. & n.r. & n.r. \\
+Ali \textit{et al.}~\cite{ali2024sms} & SMS & Classical learners & n.r. & n.r. & n.r. \\
+This paper & Collection, grouped & Tokens, TF--IDF, meta & 10 seeds, in-fold & $0.5$, F1, cap & F1, AUC, FPR \\
+\bottomrule
+\end{tabular}
+\end{table*}
 
 \section{Proposed Algorithm}
 \label{sec:method}
 
-\subsection{Motivation and Overview}
-Fixed-threshold classifiers on raw bag-of-words features can overreact to rare tokens and underuse URL, phone, and currency cues that matter for SMS abuse.
-Without an explicit train-only fitting rule, document frequencies and $\chi^{2}$ selection can leak test-set information into the representation.
-Fig.~\ref{fig:framework} summarizes SpamShield: security tokenization, hybrid feature construction fitted on training data only, classifier training, and out-of-fold threshold selection before test scoring.
+\subsection{Overview}
+Fig.~\ref{fig:framework} shows the scoring path.
+The fitting rule is stricter than the figure: every transformer that uses training labels or document frequencies is fit inside the fold that produces out-of-fold scores, and again on the full training partition before the test set is scored.
 
-\begin{figure}[!t]
+\begin{figure}[!b]
 \centering
 \begin{tikzpicture}[
   font=\scriptsize\sffamily,
@@ -111,165 +119,213 @@ Fig.~\ref{fig:framework} summarizes SpamShield: security tokenization, hybrid fe
   arrow/.style={-{Latex},thick}]
 \node[box,fill=gray!12] (a) {SMS $x$};
 \node[box,fill=blue!8,right=0.18cm of a] (b) {Tokenize};
-\node[box,fill=blue!8,right=0.18cm of b] (c) {Train-only\\TF--IDF+meta};
+\node[box,fill=blue!8,right=0.18cm of b] (c) {Fold-wise\\TF--IDF+meta};
 \node[box,fill=blue!8,right=0.18cm of c] (d) {$\chi^{2}$};
 \node[box,fill=green!12,right=0.18cm of d] (e) {Train $M$};
-\node[box,fill=orange!15,right=0.18cm of e] (f) {OOF $\tau^{\star}$};
+\node[box,fill=orange!15,right=0.18cm of e] (f) {OOF $\tau$};
 \node[box,fill=gray!12,right=0.18cm of f] (g) {$\hat{y}$};
 \draw[arrow] (a)--(b);\draw[arrow] (b)--(c);\draw[arrow] (c)--(d);
 \draw[arrow] (d)--(e);\draw[arrow] (e)--(f);\draw[arrow] (f)--(g);
 \end{tikzpicture}
-\caption{Overview of the SpamShield protocol with train-only feature fitting.}
+\caption{Scoring path. Feature fitting for the threshold search happens inside each training fold.}
 \label{fig:framework}
 \end{figure}
 
-\subsection{Main Idea of the Proposed Method}
-The method improves three coupled components.
-\textbf{Improved Component 1 (security tokenization)} replaces volatile contact and money strings with stable tokens.
-\textbf{Improved Component 2 (hybrid representation)} concatenates TF--IDF $n$-grams with eight meta-features and retains the top-$k$ training dimensions by $\chi^{2}$.
-\textbf{Improved Component 3 (threshold search)} selects $\tau^{\star}$ by maximizing F1 on out-of-fold training scores instead of using a fixed $0.5$ cut-off.
-
-\subsection{Improved Components}
-\subsubsection{Security Tokenization}
-Let $x$ denote a raw message and $\tilde{x}=\mathcal{C}(x)$ its cleaned form after lowercasing and HTML unescaping.
-URLs, email addresses, phone numbers, currency mentions, and digit runs become \texttt{urltoken}, \texttt{emailtoken}, \texttt{phonetoken}, \texttt{currencytoken}, and \texttt{numtoken}.
-Stop words are removed, except spam cues that are kept, such as ``free,'' ``call,'' and ``now.''
-This reduces the sparsity caused by unique contact strings and keeps security cues that raw bag-of-words models often split apart.
-
-\subsubsection{Hybrid Feature Representation}
+\subsection{Representation}
+Let $x$ be the raw message and $\tilde{x}=\mathcal{C}(x)$ the cleaned string.
+Cleaning lowercases the text, unescapes HTML, and replaces URLs, email addresses, phone numbers, currency mentions, and digit runs with \texttt{urltoken}, \texttt{emailtoken}, \texttt{phonetoken}, \texttt{currencytoken}, and \texttt{numtoken}.
+English stop words are removed except ``free,'' ``call,'' and ``now.''
 The feature map is
 \begin{equation}
 \mathbf{z}(x)=\bigl[\phi_{\mathrm{tfidf}}(\tilde{x});\,\mathbf{m}(x)\bigr],
 \label{eq:feat}
 \end{equation}
-where $\phi_{\mathrm{tfidf}}$ denotes sublinear TF--IDF over unigrams/bigrams~\cite{salton1988tfidf} and $\mathbf{m}(x)\in\mathbb{R}^{8}$ contains length, word count, digit count, uppercase ratio, exclamation count, special-character count, URL presence, and currency count.
-After train-only min--max scaling of $\mathbf{m}$, a $\chi^{2}$ selector returns $\mathbf{z}'=\mathcal{S}_{k}(\mathbf{z})$ with $k=3000$.
+where $\phi_{\mathrm{tfidf}}$ is sublinear TF--IDF over unigrams and bigrams~\cite{salton1988tfidf}.
+The eight meta-features in $\mathbf{m}(x)$ are computed on the raw message, before lowercasing or token replacement: character length, word count, digit count, uppercase ratio, exclamation count, special-character count, URL presence, and currency count.
+Uppercase ratio and digit count would be lost if they were computed after cleaning.
+Meta-features are min--max scaled with clipping on the same rows used to fit TF--IDF.
+A $\chi^{2}$ selector then keeps $k=\min(3000, d)$ dimensions, where $d$ is the width of $\mathbf{z}$ on those rows.
+Both the scaler and the selector see only the fold-training labels during threshold search.
 
-\subsubsection{Out-of-Fold Threshold Selection}
-For a classifier score $s(x)=P(y=1\mid x)$, the decision rule is $\hat{y}=\mathbb{I}[s(x)\ge\tau]$.
-The threshold
+\subsection{Thresholds}
+For a score $s(x)=P(y=1\mid x)$, the decision is $\hat{y}=\mathbb{I}[s(x)\ge\tau]$.
+Out-of-fold scores $s_{\mathrm{oof}}$ come from five stratified folds.
+On each fold the cleaner, vectorizer, scaler, selector, and classifier are fit without the held-out fold.
+The F1 threshold is
 \begin{equation}
-\tau^{\star}=\arg\max_{\tau\in\mathcal{G}} F_{1}\!\bigl(y_{\mathrm{oof}},\mathbb{I}[s_{\mathrm{oof}}\ge\tau]\bigr)
+\tau^{\star}=\arg\max_{\tau\in\mathcal{G}} F_{1}\!\bigl(y_{\mathrm{tr}},\mathbb{I}[s_{\mathrm{oof}}\ge\tau]\bigr),
 \label{eq:thr}
 \end{equation}
-uses five-fold out-of-fold scores on the training partition and grid $\mathcal{G}=\{0.10,\ldots,0.90\}$, with ties broken toward $0.5$.
-A lower $\tau$ flags more messages as spam. It is not automatically ``more conservative'' when model scores use different scales.
-F1 is not a pure false-positive criterion. The experiments therefore also report FPR and compare $\tau=0.5$ with $\tau^{\star}$.
-
-\subsection{Overall Algorithm Procedure}
-Algorithm~\ref{alg:spamshield} details the complete procedure, including fold and threshold loops.
+with $\mathcal{G}=\{0.10,0.11,\ldots,0.90\}$ and ties broken toward $0.5$.
+The false-positive cap uses the same scores:
+\begin{equation}
+\tau_{\alpha}=\arg\max_{\tau\in\mathcal{G}_{\alpha}} F_{1}\!\bigl(y_{\mathrm{tr}},\mathbb{I}[s_{\mathrm{oof}}\ge\tau]\bigr),
+\label{eq:cap}
+\end{equation}
+where $\mathcal{G}_{\alpha}=\{\tau\in\mathcal{G}:\mathrm{FPR}(y_{\mathrm{tr}},s_{\mathrm{oof}},\tau)\le\alpha\}$ and $\alpha=0.01$.
+If $\mathcal{G}_{\alpha}$ is empty, $\tau_{\alpha}$ falls back to $\tau^{\star}$.
+The cap is a training constraint. The test false-positive rate can still exceed $0.01$.
+After both thresholds are stored, the feature pipeline and the classifier are refit on all of $\mathcal{D}_{\mathrm{tr}}$ and applied to $\mathcal{D}_{\mathrm{te}}$.
+Algorithm~\ref{alg:spamshield} lists the steps.
 
 \begin{algorithm}[!t]
-\caption{SpamShield Shared-Protocol Training and Prediction}
+\caption{Fold-wise SpamShield training}
 \label{alg:spamshield}
 \begin{algorithmic}[1]
-\Require Corpus $\mathcal{D}=\{(x_i,y_i)\}$, budget $k$, grid $\mathcal{G}$, folds $F$
-\Ensure Model $M$, threshold $\tau^{\star}$, test labels $\{\hat{y}\}$
-\State Remove exact duplicates from $\mathcal{D}$
-\State Split stratified $\mathcal{D}_{\mathrm{tr}},\mathcal{D}_{\mathrm{te}}$; initialize empty OOF score vector $s_{\mathrm{oof}}$
-\State Fit $\mathcal{C}$, TF--IDF, scaler, and $\mathcal{S}_{k}$ on $\mathcal{D}_{\mathrm{tr}}$; transform both partitions to $\mathbf{Z}_{\mathrm{tr}},\mathbf{Z}_{\mathrm{te}}$
-\State Fit classifier $M$ on $(\mathbf{Z}_{\mathrm{tr}},y_{\mathrm{tr}})$
+\Require Corpus $\mathcal{D}$, budget $k$, grid $\mathcal{G}$, folds $F$, cap $\alpha$
+\Ensure Model $M$ and thresholds $\tau^{\star}$, $\tau_{\alpha}$
+\State Drop exact duplicate messages in $\mathcal{D}$
+\State Group rows that share a cleaned string; drop a group if its labels disagree; keep one row per group
+\State Stratified split into $\mathcal{D}_{\mathrm{tr}}$ and $\mathcal{D}_{\mathrm{te}}$
 \For{$f=1$ to $F$}
-  \State Partition $\mathcal{D}_{\mathrm{tr}}$ into fold train/validation sets
-  \State Fit a fold model $M_f$ on the fold-training features
-  \State Write validation probabilities into $s_{\mathrm{oof}}$
+  \State Hold out fold $f$ of $\mathcal{D}_{\mathrm{tr}}$
+  \State Fit cleaner, TF--IDF, scaler, $\mathcal{S}_{k}$, and $M_f$ on the other rows
+  \State Write fold-$f$ probabilities into $s_{\mathrm{oof}}$
 \EndFor
-\State $F_1^{\star}\leftarrow -1$; $\tau^{\star}\leftarrow 0.5$
-\For{each $\tau\in\mathcal{G}$}
-  \State $\hat{y}_{\mathrm{oof}}\leftarrow\mathbb{I}[s_{\mathrm{oof}}\ge\tau]$
-  \State Compute $F_1(\tau)$ on $(y_{\mathrm{tr}},\hat{y}_{\mathrm{oof}})$
-  \If{$F_1(\tau)>F_1^{\star}$ \textbf{or} ($F_1(\tau)=F_1^{\star}$ and $|\tau-0.5|<|\tau^{\star}-0.5|$)}
-    \State $F_1^{\star}\leftarrow F_1(\tau)$; $\tau^{\star}\leftarrow\tau$
-  \EndIf
-\EndFor
-\For{each test row $x\in\mathcal{D}_{\mathrm{te}}$}
-  \State $s\leftarrow M(\mathcal{S}_{k}(\mathbf{z}(x)))$; $\hat{y}\leftarrow\mathbb{I}[s\ge\tau^{\star}]$
-\EndFor
-\State \Return $M$, $\tau^{\star}$, $\{\hat{y}\}$
+\State Set $\tau^{\star}$ by~\eqref{eq:thr} and $\tau_{\alpha}$ by~\eqref{eq:cap}
+\State Refit cleaner, TF--IDF, scaler, $\mathcal{S}_{k}$, and $M$ on all of $\mathcal{D}_{\mathrm{tr}}$
+\State Score $\mathcal{D}_{\mathrm{te}}$ at $0.5$, $\tau^{\star}$, and $\tau_{\alpha}$
+\State \Return $M$, $\tau^{\star}$, $\tau_{\alpha}$
 \end{algorithmic}
 \end{algorithm}
 
 \section{Experimental Results}
 \label{sec:experiments}
 
-\subsection{Experimental Setup}
-All experiments were run on Windows~11 with an AMD Ryzen~7 5800HS CPU (8 cores), Radeon Graphics, and 12\,GB RAM (no discrete GPU).
-The software stack is Python~3.12+, scikit-learn, XGBoost-CPU, NumPy, and pandas~\cite{pedregosa2011sklearn,chen2016xgboost}.
-Unless noted, results use one stratified hold-out with seed $42$. Five-fold training cross-validation and three-fold learning curves provide additional sensitivity checks.
-Probability scores come from each model's native interface (\texttt{predict\_proba} or calibrated decision scores), so the same threshold grid applies across families.
-Training all ten pipelines takes about one minute on this workstation, so the protocol is practical to rerun.
-Code and artifacts are in the SpamShield repository.
+\subsection{Setup}
+Experiments ran on Windows~11 with an AMD Ryzen~7 5800HS (8 cores), Radeon Graphics, and 12\,GB RAM.
+The stack is Python~3.13.5, scikit-learn~1.9.1, XGBoost~3.4.1, NumPy~2.5.4, pandas~3.1.1, and SciPy~1.18.1~\cite{pedregosa2011sklearn,chen2016xgboost}.
+Source code and the revision script are at \url{https://github.com/JAHouston12/SpamShield-AI}.
+The primary corpus groups near-duplicates.
+Results below use stratified $80/20$ splits.
+Seed $42$ scores all ten models.
+Seeds $42$ through $51$ repeat four models: Logistic Regression, Naive Bayes, Random Forest, and XGBoost.
+Those four are the linear baseline, the probabilistic model, the pre-specified bagging model, and the booster from the earlier single split.
+Paired comparisons use a two-sided Wilcoxon signed-rank test on the ten seed-wise differences.
+A $95\%$ interval is the mean $\pm 1.96\,s/\sqrt{10}$ with the sample standard deviation.
+The ten-model seed-$42$ run takes about two minutes on this workstation.
 
-\subsection{Datasets and Parameter Settings}
-Table~\ref{tab:dataset} summarizes the SMS Spam Collection~\cite{almeida2011sms}.
-After exact de-duplication, 5\,168 messages remain (4\,516 ham / 652 spam).
-The split is stratified, with $80\%$ for training and $20\%$ for testing (4\,134 / 1\,034 messages; the test set has 904 ham and 130 spam).
-TF--IDF uses $(1,2)$-grams, $\mathrm{max\_features}=6000$, $\mathrm{min\_df}=2$, $\mathrm{max\_df}=0.95$, and sublinear term frequency. $\chi^{2}$ selection keeps $k=3000$.
-Random Forest uses $B=400$ trees with \texttt{balanced\_subsample}. Logistic Regression uses $C=10$ with balanced class weights. The other models use documented library settings, with imbalance handling where the estimator supports it.
-All thresholds follow~\eqref{eq:thr}.
-Token-normalized near-duplicates would remove 122 further rows. The reported tables use exact-string de-duplication only, so some template overlap remains in this split.
+Table~\ref{tab:settings} lists estimator settings.
+The linear SVM has no native probability.
+Scores are Platt-scaled with \texttt{CalibratedClassifierCV} (\texttt{method=sigmoid}, \texttt{ensemble=False}) around a linear \texttt{SVC}.
+The inner split is scikit-learn's default five-fold cross-validation.
+XGBoost sets \texttt{scale\_pos\_weight} to the ham/spam ratio of the rows it is fit on.
+Every estimator that accepts \texttt{random\_state} uses $42$.
 
 \begin{table}[!t]
 \centering
-\caption{Dataset statistics used in the experiments.}
+\caption{Estimator settings under the shared feature protocol.}
+\label{tab:settings}
+\scriptsize
+\begin{tabular}{lp{0.62\columnwidth}}
+\toprule
+Model & Settings \\
+\midrule
+Logistic Regression & $C{=}10$, liblinear, balanced, 2\,000 iterations \\
+Naive Bayes & Multinomial, $\alpha{=}0.1$ \\
+Decision Tree & Unlimited depth, min.\ leaf 2, balanced \\
+Random Forest & 400 trees, $\sqrt{d}$ features, balanced subsample \\
+$k$-NN & $k{=}5$, distance weights, cosine \\
+Linear SVM & $C{=}1$, balanced, sigmoid calibration \\
+AdaBoost & 300 stumps, learning rate $0.5$ \\
+Gradient Boosting & 200 trees, rate $0.1$, depth 3, subsample $0.9$ \\
+XGBoost & 400 trees, rate $0.1$, depth 6, subsample $0.9$, column sample $0.5$, hist \\
+MLP & One hidden layer of 128 units, $\alpha{=}10^{-4}$, 60 iterations, early stopping \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Data}
+Table~\ref{tab:dataset} summarizes the SMS Spam Collection~\cite{almeida2011sms}.
+Exact de-duplication leaves 5\,168 messages.
+Grouping by the cleaned string then removes 122 further rows.
+No cleaned string carried both labels, so the grouping step did not have to drop a conflict.
+The grouped corpus has 4\,455 ham and 591 spam.
+The seed-$42$ split has 3\,563/473 ham/spam in training and 892/118 in testing (4\,036 / 1\,010).
+TF--IDF uses $(1,2)$-grams, $\mathrm{max\_features}{=}6000$, $\mathrm{min\_df}{=}2$, $\mathrm{max\_df}{=}0.95$, and sublinear term frequency.
+
+\begin{table}[!t]
+\centering
+\caption{SMS Spam Collection counts after each filter.}
 \label{tab:dataset}
 \begin{tabular}{lcc}
 \toprule
 Quantity & Ham / Spam & Total \\
 \midrule
 Raw corpus & 4\,825 / 747 & 5\,572 \\
-After exact de-duplication & 4\,516 / 652 & 5\,168 \\
-Training (80\%) & 3\,612 / 522 & 4\,134 \\
-Test (20\%) & 904 / 130 & 1\,034 \\
+Exact de-duplication & 4\,516 / 652 & 5\,168 \\
+Cleaned-string grouping & 4\,455 / 591 & 5\,046 \\
+Training, seed 42 & 3\,563 / 473 & 4\,036 \\
+Test, seed 42 & 892 / 118 & 1\,010 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Compared Methods}
-The compared methods are Logistic Regression (baseline), Multinomial Naive Bayes, Decision Tree, Random Forest (pre-specified ensemble candidate), $k$-NN, calibrated linear SVM, AdaBoost, Gradient Boosting, XGBoost, and MLP.
-These algorithms cover linear, probabilistic, tree, bagging, boosting, and shallow neural families commonly used in SMS spam benchmarks~\cite{ali2024sms,sharma2023ensemble,pedregosa2011sklearn}.
-They stress-test the shared feature protocol. They are not an exhaustive survey of modern neural architectures.
-Deep transformers appear in related work~\cite{oswald2022spotspam} but fall outside this classical-feature protocol.
+\subsection{Metrics}
+Spam is the positive class.
+The paper reports accuracy, precision, recall, and F1~\cite{sokolova2009metrics,powers2011eval}, plus $\mathrm{FPR}=\mathrm{FP}/(\mathrm{FP}+\mathrm{TN})$, ROC-AUC, and average precision~\cite{fawcett2006roc}.
+On the seed-$42$ test set the ham count is 892, so the false-positive rate is the false-positive count divided by 892.
 
-\subsection{Evaluation Metrics}
-Let TP, TN, FP, and FN denote true positives, true negatives, false positives, and false negatives for the spam class.
-The paper reports
-\begin{align}
-\mathrm{Accuracy}&=\frac{\mathrm{TP}+\mathrm{TN}}{\mathrm{TP}+\mathrm{TN}+\mathrm{FP}+\mathrm{FN}},\label{eq:acc}\\
-\mathrm{Precision}&=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FP}},\quad
-\mathrm{Recall}=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}},\label{eq:pr}\\
-F_{1}&=\frac{2\cdot\mathrm{Precision}\cdot\mathrm{Recall}}{\mathrm{Precision}+\mathrm{Recall}},\label{eq:f1}
-\end{align}
-together with $\mathrm{FPR}=\mathrm{FP}/(\mathrm{FP}+\mathrm{TN})$, ROC-AUC, and average precision (AP)~\cite{sokolova2009metrics,powers2011eval,fawcett2006roc}.
-Equations~\eqref{eq:acc}--\eqref{eq:f1} are standard and are not original contributions of this paper.
-
-\subsection{Experimental Results and Discussion}
-Table~\ref{tab:results} reports test metrics at the tuned threshold.
-XGBoost is strongest on accuracy ($0.9894$), precision ($0.9917$), F1 ($0.9562$), and FPR ($0.0011$).
-Random Forest improves hold-out precision over Logistic Regression ($0.9535$ vs.\ $0.9323$) and reduces FPR from $0.0100$ to $0.0066$. Naive Bayes matches those six false positives with a higher F1 ($0.9538$), and AdaBoost and Gradient Boosting reach a lower FPR.
-Logistic Regression keeps the highest ROC-AUC ($0.9980$).
-Fig.~\ref{fig:metrics} shows accuracy, precision, recall, and F1 for Logistic Regression, Random Forest, and XGBoost.
-The absolute gaps are small. With only 130 spam messages in the test set, a difference of a few false positives is sensitive to the split.
-Different metrics also pick different winners. MLP leads on recall, Logistic Regression on ROC-AUC, and XGBoost on precision, F1, and FPR. The paper therefore reports more than one metric.
+\subsection{Hold-out at three operating points}
+Table~\ref{tab:thresholds} reports all ten models at $\tau=0.5$, at $\tau^{\star}$, and at $\tau_{0.01}$.
+F1 tuning is not a false-positive control.
+Logistic Regression moves from 2 to 5 false positives while F1 rises only from $0.9427$ to $0.9442$.
+The cap sits between them: 3 false positives and F1 $0.9432$.
+$k$-NN is the sharp case. F1 tuning raises false positives from 0 to 9 and lowers F1 from $0.9074$ to $0.8908$. The cap returns the model to 2 false positives and F1 $0.9041$.
+Random Forest is the other direction. At $0.5$ it has 0 false positives and F1 $0.8972$; $\tau^{\star}=0.33$ reaches F1 $0.9375$ with 1 false positive, and that point already satisfies the cap.
+Naive Bayes stays at $\tau=0.50$ for both rules (1 false positive, F1 $0.9375$).
+XGBoost tuning removes its 2 false positives and raises F1 from $0.9091$ to $0.9174$, at the cost of 18 missed spam messages.
+Decision Tree has no out-of-fold grid point with FPR at most $0.01$, so $\tau_{0.01}$ falls back to $\tau^{\star}$. That test point has 12 false positives (FPR $0.0135$).
 
 \begin{table*}[!t]
 \centering
-\caption{Hold-out comparison on 1\,034 test messages (best values in bold).}
+\caption{Seed-$42$ test F1 and false positives at three thresholds. $\tau^{\star}$ maximizes out-of-fold F1. $\tau_{0.01}$ does the same among thresholds with out-of-fold FPR at most $0.01$.}
+\label{tab:thresholds}
+\begin{tabular}{lcccccccc}
+\toprule
+Method & F1$_{0.5}$ & FP$_{0.5}$ & F1$_{\star}$ & FP$_{\star}$ & F1$_{\mathrm{cap}}$ & FP$_{\mathrm{cap}}$ & $\tau^{\star}$ & $\tau_{0.01}$ \\
+\midrule
+Logistic Regression & 0.9427 & 2 & 0.9442 & 5 & 0.9432 & 3 & 0.31 & 0.46 \\
+Naive Bayes & 0.9375 & 1 & 0.9375 & 1 & 0.9375 & 1 & 0.50 & 0.50 \\
+Decision Tree & 0.8596 & 16 & 0.8696 & 12 & 0.8696 & 12 & 0.89 & 0.89 \\
+Random Forest & 0.8972 & 0 & 0.9375 & 1 & 0.9375 & 1 & 0.33 & 0.33 \\
+$k$-NN & 0.9074 & 0 & 0.8908 & 9 & 0.9041 & 2 & 0.23 & 0.39 \\
+Linear SVM & 0.9375 & 1 & 0.9333 & 2 & 0.9333 & 2 & 0.43 & 0.43 \\
+AdaBoost & 0.9182 & 1 & 0.9238 & 2 & 0.9238 & 2 & 0.49 & 0.49 \\
+Gradient Boosting & 0.9174 & 0 & 0.9258 & 5 & 0.9258 & 5 & 0.24 & 0.24 \\
+XGBoost & 0.9091 & 2 & 0.9174 & 0 & 0.9174 & 0 & 0.76 & 0.76 \\
+MLP & 0.9182 & 1 & 0.9375 & 1 & 0.9375 & 1 & 0.36 & 0.36 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:results} gives the remaining metrics at $\tau^{\star}$.
+On this one split, Logistic Regression leads accuracy ($0.9871$), recall ($0.9322$), and F1 ($0.9442$).
+XGBoost leads precision ($1.0000$) and FPR ($0$).
+The calibrated SVM leads ROC-AUC ($0.9929$) and average precision ($0.9733$).
+Naive Bayes, Random Forest, and the MLP tie on precision, recall, F1, and false positives.
+Fig.~\ref{fig:metrics} shows how close the four highlighted models are on accuracy and how far they sit on recall.
+Fig.~\ref{fig:cm} contrasts the Logistic Regression and XGBoost error counts.
+The test set contains 118 spam messages, so a handful of errors moves F1 in the third digit.
+
+\begin{table*}[!t]
+\centering
+\caption{Seed-$42$ test metrics at $\tau^{\star}$ on 1\,010 grouped messages (118 spam). Best value in each column in bold.}
 \label{tab:results}
 \begin{tabular}{lccccccc}
 \toprule
 Method & Acc. & Prec. & Rec. & F1 & ROC-AUC & FPR & AP \\
 \midrule
-Logistic Regression & 0.9855 & 0.9323 & 0.9538 & 0.9430 & \textbf{0.9980} & 0.0100 & 0.9898 \\
-Naive Bayes & 0.9884 & 0.9538 & 0.9538 & 0.9538 & 0.9952 & 0.0066 & 0.9865 \\
-Decision Tree & 0.9700 & 0.8722 & 0.8923 & 0.8821 & 0.9634 & 0.0188 & 0.8408 \\
-Random Forest & 0.9874 & 0.9535 & 0.9462 & 0.9498 & 0.9971 & 0.0066 & 0.9882 \\
-$k$-NN & 0.9739 & 0.9328 & 0.8538 & 0.8916 & 0.9709 & 0.0088 & 0.9427 \\
-Linear SVM & 0.9865 & 0.9462 & 0.9462 & 0.9462 & 0.9979 & 0.0077 & 0.9883 \\
-AdaBoost & 0.9855 & 0.9752 & 0.9077 & 0.9402 & 0.9940 & 0.0033 & 0.9778 \\
-Gradient Boosting & 0.9855 & 0.9675 & 0.9154 & 0.9407 & 0.9937 & 0.0044 & 0.9830 \\
-XGBoost & \textbf{0.9894} & \textbf{0.9917} & 0.9231 & \textbf{0.9562} & 0.9955 & \textbf{0.0011} & 0.9859 \\
-MLP & 0.9865 & 0.9328 & \textbf{0.9615} & 0.9470 & 0.9950 & 0.0100 & 0.9845 \\
+Logistic Regression & \textbf{0.9871} & 0.9565 & \textbf{0.9322} & \textbf{0.9442} & 0.9905 & 0.0056 & 0.9692 \\
+Naive Bayes & 0.9861 & 0.9906 & 0.8898 & 0.9375 & 0.9880 & 0.0011 & 0.9643 \\
+Decision Tree & 0.9703 & 0.8929 & 0.8475 & 0.8696 & 0.9213 & 0.0135 & 0.7868 \\
+Random Forest & 0.9861 & 0.9906 & 0.8898 & 0.9375 & 0.9835 & 0.0011 & 0.9606 \\
+$k$-NN & 0.9752 & 0.9189 & 0.8644 & 0.8908 & 0.9477 & 0.0101 & 0.9062 \\
+Linear SVM & 0.9851 & 0.9813 & 0.8898 & 0.9333 & \textbf{0.9929} & 0.0022 & \textbf{0.9733} \\
+AdaBoost & 0.9832 & 0.9810 & 0.8729 & 0.9238 & 0.9833 & 0.0022 & 0.9449 \\
+Gradient Boosting & 0.9832 & 0.9550 & 0.8983 & 0.9258 & 0.9720 & 0.0056 & 0.9474 \\
+XGBoost & 0.9822 & \textbf{1.0000} & 0.8475 & 0.9174 & 0.9862 & \textbf{0.0000} & 0.9551 \\
+MLP & 0.9861 & 0.9906 & 0.8898 & 0.9375 & 0.9863 & 0.0011 & 0.9615 \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -278,95 +334,77 @@ MLP & 0.9865 & 0.9328 & \textbf{0.9615} & 0.9470 & 0.9950 & 0.0100 & 0.9845 \\
 \centering
 \begin{tikzpicture}
 \begin{axis}[
-  ybar, bar width=4.2pt,
-  width=0.98\columnwidth, height=4.8cm,
-  ymin=0, ymax=1.05, ylabel={Score},
-  symbolic x coords={LR,RF,XGB}, xtick=data,
-  legend style={at={(0.5,1.02)},anchor=south,legend columns=4,font=\scriptsize,draw=none},
-  enlarge x limits=0.22,
+  ybar, bar width=3.1pt,
+  width=0.98\columnwidth, height=4.6cm,
+  ymin=0.8, ymax=1.05, ylabel={Score},
+  symbolic x coords={LR,NB,RF,XGB}, xtick=data,
+  legend style={at={(0.5,-0.28)},anchor=north,legend columns=4,font=\scriptsize,draw=none},
+  enlarge x limits=0.18,
 ]
-\addplot[fill=gray!35] coordinates {(LR,0.986) (RF,0.987) (XGB,0.989)};
-\addplot[fill=blue!35] coordinates {(LR,0.932) (RF,0.953) (XGB,0.992)};
-\addplot[fill=green!35] coordinates {(LR,0.954) (RF,0.946) (XGB,0.923)};
-\addplot[fill=orange!45] coordinates {(LR,0.943) (RF,0.950) (XGB,0.956)};
+\addplot[fill=gray!35] coordinates {(LR,0.987) (NB,0.986) (RF,0.986) (XGB,0.982)};
+\addplot[fill=blue!35] coordinates {(LR,0.957) (NB,0.991) (RF,0.991) (XGB,1.000)};
+\addplot[fill=green!35] coordinates {(LR,0.932) (NB,0.890) (RF,0.890) (XGB,0.848)};
+\addplot[fill=orange!45] coordinates {(LR,0.944) (NB,0.938) (RF,0.938) (XGB,0.917)};
 \legend{Acc.,Prec.,Rec.,F1}
 \end{axis}
 \end{tikzpicture}
-\caption{Accuracy, Precision, Recall, and F1 for Logistic Regression (LR), Random Forest (RF), and XGBoost (XGB).}
+\vspace{0.6em}
+\caption{Seed-$42$ scores at $\tau^{\star}$ for Logistic Regression, Naive Bayes, Random Forest, and XGBoost.}
 \label{fig:metrics}
 \end{figure}
-
-Fig.~\ref{fig:cm} shows confusion matrices for Logistic Regression and Random Forest.
-XGBoost records 903 true negatives, 1 false positive, 10 false negatives, and 120 true positives.
-Fig.~\ref{fig:pr} shows precision--recall curves. Average precision is $0.990$, $0.988$, and $0.986$ for Logistic Regression, Random Forest, and XGBoost. The curves stay informative at a spam prevalence of $12.6\%$.
 
 \begin{figure}[!t]
 \centering
 \begin{tikzpicture}[font=\scriptsize]
-\node at (0,1.5) {\textbf{Logistic Regression}};
-\node at (3.85,1.5) {\textbf{Random Forest}};
+\node at (0,1.55) {\textbf{Logistic Regression}};
+\node at (3.85,1.55) {\textbf{XGBoost}};
 \begin{scope}
 \draw[fill=green!10] (0,0.7) rectangle (1.05,1.3);
 \draw[fill=red!10] (1.05,0.7) rectangle (2.1,1.3);
 \draw[fill=red!15] (0,0) rectangle (1.05,0.7);
 \draw[fill=green!20] (1.05,0) rectangle (2.1,0.7);
-\node at (0.525,1.0) {TN 895}; \node at (1.575,1.0) {FP 9};
-\node at (0.525,0.35) {FN 6}; \node at (1.575,0.35) {TP 124};
+\node at (0.525,1.0) {TN 887}; \node at (1.575,1.0) {FP 5};
+\node at (0.525,0.35) {FN 8}; \node at (1.575,0.35) {TP 110};
 \end{scope}
 \begin{scope}[shift={(3.85,0)}]
 \draw[fill=green!10] (0,0.7) rectangle (1.05,1.3);
 \draw[fill=red!10] (1.05,0.7) rectangle (2.1,1.3);
 \draw[fill=red!15] (0,0) rectangle (1.05,0.7);
 \draw[fill=green!20] (1.05,0) rectangle (2.1,0.7);
-\node at (0.525,1.0) {TN 898}; \node at (1.575,1.0) {FP 6};
-\node at (0.525,0.35) {FN 7}; \node at (1.575,0.35) {TP 123};
+\node at (0.525,1.0) {TN 892}; \node at (1.575,1.0) {FP 0};
+\node at (0.525,0.35) {FN 18}; \node at (1.575,0.35) {TP 100};
 \end{scope}
 \end{tikzpicture}
-\caption{Test confusion matrices for Logistic Regression and Random Forest.}
+\caption{Seed-$42$ confusion matrices at $\tau^{\star}$. XGBoost avoids false positives and misses more spam.}
 \label{fig:cm}
 \end{figure}
 
-\begin{figure}[!t]
-\centering
-\begin{tikzpicture}
-\begin{axis}[
-  width=0.92\columnwidth, height=4.8cm,
-  xlabel={Recall}, ylabel={Precision},
-  xmin=0.7, xmax=1.0, ymin=0.75, ymax=1.02,
-  legend style={at={(0.02,0.02)},anchor=south west,font=\scriptsize}, grid=both,
-]
-\addplot[thick,blue] coordinates {(0.70,1.0) (0.80,1.0) (0.90,1.0) (0.923,0.984) (0.949,0.946) (0.974,0.870) (1.0,0.126)};
-\addplot[thick,orange] coordinates {(0.70,1.0) (0.80,1.0) (0.90,1.0) (0.923,0.976) (0.949,0.961) (0.974,0.845) (1.0,0.379)};
-\addplot[thick,teal] coordinates {(0.70,1.0) (0.80,1.0) (0.90,1.0) (0.923,1.0) (0.949,0.984) (0.974,0.780) (1.0,0.126)};
-\legend{LR,RF,XGB}
-\end{axis}
-\end{tikzpicture}
-\caption{Precision--recall curves on the imbalanced test set.}
-\label{fig:pr}
-\end{figure}
-
-\subsection{Ablation Studies and Sensitivity Analysis}
-Table~\ref{tab:ablation} summarizes threshold and cross-validation sensitivity for Logistic Regression and the pre-specified Random Forest.
-For Random Forest, moving from $\tau=0.5$ to $\tau^{\star}$ raises F1 slightly ($0.9482\to0.9498$) but increases false positives ($2\to6$). Tuning for F1 is therefore not the same as minimizing false positives.
-XGBoost benefits more clearly (false positives $6\to1$). Threshold effects depend on the model and should be reported, not assumed.
-Five-fold training cross-validation gives Random Forest higher precision than Logistic Regression, but lower F1 ($0.9254\pm0.0090$ vs.\ $0.9447\pm0.0105$).
-The hold-out split and the cross-validation therefore disagree on which model looks better. A ranking from a single split should be read with that disagreement in mind.
-Fig.~\ref{fig:gaps} compares training and test F1. $k$-NN and Decision Tree show the largest gaps ($+0.108$ and $+0.085$), while linear models generalize more tightly.
-Three-fold learning curves for Logistic Regression, Random Forest, and XGBoost show cross-validation F1 rising as the training subset grows. Additional labeled messages would still help, even on this saturated corpus.
+\subsection{Repeated splits}
+Table~\ref{tab:repeats} and Fig.~\ref{fig:ci} summarize seeds $42$--$51$ at $\tau^{\star}$.
+Mean F1 is $0.9405$ for Random Forest, $0.9397$ for Naive Bayes, $0.9387$ for Logistic Regression, and $0.9321$ for XGBoost.
+The four intervals overlap.
+Random Forest beat Logistic Regression on 5 seeds and trailed on 5 ($p=0.6953$).
+Naive Bayes beat Random Forest on 3, trailed on 5, and tied on 2 ($p=0.7422$).
+XGBoost beat Random Forest on 4 seeds and trailed on 6 ($p=0.1055$).
+False-positive rates tell a similar story: Naive Bayes has the lowest mean ($0.0038$), and its interval overlaps Random Forest and XGBoost.
+A paired FPR test of XGBoost against Random Forest is tied on 4 seeds ($p=1.0$).
+The seed-$42$ order, with Logistic Regression ahead and XGBoost behind, is one draw from this spread.
+Random Forest remains in the comparison because the study plan named it. The repeated splits do not single it out.
 
 \begin{table}[!t]
 \centering
-\caption{Sensitivity analysis: threshold effect and training CV (mean$\pm$std).}
-\label{tab:ablation}
+\caption{Ten stratified seeds at $\tau^{\star}$. Intervals are $95\%$ confidence intervals of the mean.}
+\label{tab:repeats}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lcc}
 \toprule
-Quantity & Logistic Regression & Random Forest \\
+Method & Mean F1 [95\% CI] & Mean FPR [95\% CI] \\
 \midrule
-F1 @ $\tau=0.5$ / @ $\tau^{\star}$ & 0.9498 / 0.9430 & 0.9482 / 0.9498 \\
-FP @ $0.5$ $\to$ $\tau^{\star}$ & $6\to9$ & $2\to6$ \\
-CV Precision & $0.9555\pm0.0169$ & $0.9748\pm0.0079$ \\
-CV F1 & $0.9447\pm0.0105$ & $0.9254\pm0.0090$ \\
-Selected $\tau^{\star}$ & 0.36 & 0.28 \\
+Log.\ Regression & 0.9387 [0.9339, 0.9436] & 0.0067 [0.0050, 0.0084] \\
+Naive Bayes & 0.9397 [0.9337, 0.9457] & 0.0038 [0.0023, 0.0053] \\
+Random Forest & 0.9405 [0.9349, 0.9461] & 0.0054 [0.0033, 0.0075] \\
+XGBoost & 0.9321 [0.9247, 0.9396] & 0.0055 [0.0035, 0.0075] \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -375,45 +413,150 @@ Selected $\tau^{\star}$ & 0.36 & 0.28 \\
 \centering
 \begin{tikzpicture}
 \begin{axis}[
-  ybar, bar width=3.8pt,
-  width=0.98\columnwidth, height=4.6cm,
-  ymin=0.85, ymax=1.02, ylabel={F1},
+  width=0.92\columnwidth, height=4.5cm,
+  ymin=0.91, ymax=0.96, ylabel={Mean F1},
+  symbolic x coords={LR,NB,RF,XGB}, xtick=data,
+  enlarge x limits=0.22,
+]
+\addplot+[only marks, mark=*,
+  error bars/.cd, y dir=both, y explicit]
+coordinates {
+  (LR,0.9387) +- (0,0.0049)
+  (NB,0.9397) +- (0,0.0060)
+  (RF,0.9405) +- (0,0.0056)
+  (XGB,0.9321) +- (0,0.0075)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Mean F1 and $95\%$ confidence intervals over seeds $42$--$51$.}
+\label{fig:ci}
+\end{figure}
+
+\subsection{Cross-validation}
+Table~\ref{tab:cv} reports five-fold F1 on the seed-$42$ training partition, including XGBoost.
+The threshold for a fold maximizes F1 on the other four folds, and the feature pipeline is refit on each fold-train split.
+Random Forest has the highest fold mean ($0.9465\pm0.0273$) and XGBoost the tightest spread ($0.9328\pm0.0086$).
+Logistic Regression and Naive Bayes sit near $0.932$.
+This training-fold order agrees with the repeated-split means more than with any claim that one model dominates the hold-out.
+It is still a single training partition, so Table~\ref{tab:repeats} is the ranking evidence.
+
+\begin{table}[!t]
+\centering
+\caption{Training-fold F1 on seed 42 (mean $\pm$ sample standard deviation). Each fold uses a threshold chosen on the other folds.}
+\label{tab:cv}
+\begin{tabular}{lc}
+\toprule
+Method & Fold F1 \\
+\midrule
+Logistic Regression & $0.9317\pm0.0192$ \\
+Naive Bayes & $0.9314\pm0.0169$ \\
+Decision Tree & $0.8894\pm0.0331$ \\
+Random Forest & $0.9465\pm0.0273$ \\
+$k$-NN & $0.8929\pm0.0290$ \\
+Linear SVM & $0.9332\pm0.0241$ \\
+AdaBoost & $0.9141\pm0.0215$ \\
+Gradient Boosting & $0.9113\pm0.0184$ \\
+XGBoost & $0.9328\pm0.0086$ \\
+MLP & $0.9400\pm0.0254$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ablation and near-duplicates}
+Table~\ref{tab:ablation} removes one component at a time on the seed-$42$ grouped split and retunes $\tau^{\star}$.
+Security tokens raise Naive Bayes from F1 $0.9170$ with 6 false positives to $0.9375$ with 1.
+Random Forest and XGBoost move by less than $0.01$ F1.
+Logistic Regression is higher without the tokens on this split ($0.9520$, 2 false positives).
+Meta-features raise Logistic Regression from $0.9231$ to $0.9442$ and Naive Bayes from $0.9244$ to $0.9375$.
+Random Forest changes by $0.004$. XGBoost is slightly higher without them ($0.9244$ versus $0.9174$).
+Dropping $\chi^{2}$ selection leaves Naive Bayes, Random Forest, and XGBoost unchanged at the reported precision and changes Logistic Regression by $0.004$ F1.
+Selection is a width control in this setup ($k=3000$ out of a 6\,000-feature TF--IDF budget), and it is not the source of the hold-out gaps.
+
+\begin{table}[!t]
+\centering
+\caption{Ablation at $\tau^{\star}$ on the seed-$42$ grouped split. Entries are F1 (false positives).}
+\label{tab:ablation}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+Variant & LR & NB & RF & XGB \\
+\midrule
+Full protocol & 0.9442 (5) & 0.9375 (1) & 0.9375 (1) & 0.9174 (0) \\
+No security tokens & 0.9520 (2) & 0.9170 (6) & 0.9279 (1) & 0.9140 (2) \\
+No meta-features & 0.9231 (1) & 0.9244 (3) & 0.9333 (2) & 0.9244 (3) \\
+No $\chi^{2}$ selection & 0.9478 (3) & 0.9375 (1) & 0.9375 (1) & 0.9174 (0) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:neardup} applies the same fold-wise protocol to the exact-duplicate corpus, which keeps the 122 near-duplicate rows and uses a different seed-$42$ test set (1\,034 messages, 130 spam).
+Naive Bayes F1 rises from $0.9375$ to $0.9575$, Random Forest from $0.9375$ to $0.9609$, and XGBoost from $0.9174$ to $0.9430$.
+Logistic Regression stays near $0.943$ while false positives rise from 5 to 9.
+Leaving near-duplicates in the split makes the ensembles look stronger on this seed.
+The grouped corpus is the one used for every other table.
+
+\begin{table}[!t]
+\centering
+\caption{Near-duplicate grouping under fold-wise fitting, seed 42, at $\tau^{\star}$.}
+\label{tab:neardup}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccc}
+\toprule
+Method & Grouped F1 & Exact F1 & Gr.\ FP & Ex.\ FP \\
+\midrule
+Log.\ Regression & 0.9442 & 0.9430 & 5 & 9 \\
+Naive Bayes & 0.9375 & 0.9575 & 1 & 5 \\
+Random Forest & 0.9375 & 0.9609 & 1 & 3 \\
+XGBoost & 0.9174 & 0.9430 & 0 & 9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Generalization and scope}
+Fig.~\ref{fig:gaps} compares training and test F1 at $\tau^{\star}$.
+$k$-NN falls from $1.000$ to $0.891$ and the Decision Tree from $0.974$ to $0.870$.
+XGBoost also fits the training rows perfectly (F1 $1.000$) and lands at $0.917$ on the test set.
+AdaBoost has the smallest gap ($0.931$ to $0.924$).
+The corpus is the 2011 English SMS Spam Collection.
+Nothing in these tables measures a later smishing campaign, another language, or a production threshold chosen on fresh traffic.
+Automatic blocking still has to respect the false-positive column: XGBoost's zero false positives on this split come with 18 missed spam messages, and Logistic Regression's higher recall comes with 5 false positives.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, bar width=3.6pt,
+  width=0.98\columnwidth, height=4.5cm,
+  ymin=0.82, ymax=1.05, ylabel={F1},
   symbolic x coords={LR,NB,DT,RF,kNN,SVM,ADA,GB,XGB,MLP},
   xtick=data, x tick label style={font=\tiny},
-  legend style={at={(0.5,1.02)},anchor=south,legend columns=2,font=\scriptsize,draw=none},
-  enlarge x limits=0.05,
+  legend style={at={(0.5,-0.32)},anchor=north,legend columns=2,font=\scriptsize,draw=none},
+  enlarge x limits=0.06,
 ]
-\addplot[fill=gray!35] coordinates {(LR,0.983) (NB,0.978) (DT,0.967) (RF,1.0) (kNN,1.0) (SVM,0.983) (ADA,0.935) (GB,0.999) (XGB,1.0) (MLP,0.971)};
-\addplot[fill=blue!40] coordinates {(LR,0.943) (NB,0.954) (DT,0.882) (RF,0.950) (kNN,0.892) (SVM,0.946) (ADA,0.940) (GB,0.941) (XGB,0.960) (MLP,0.947)};
+\addplot[fill=gray!35] coordinates {(LR,0.977) (NB,0.975) (DT,0.974) (RF,1.000) (kNN,1.000) (SVM,0.986) (ADA,0.931) (GB,0.989) (XGB,1.000) (MLP,0.984)};
+\addplot[fill=blue!40] coordinates {(LR,0.944) (NB,0.938) (DT,0.870) (RF,0.938) (kNN,0.891) (SVM,0.933) (ADA,0.924) (GB,0.926) (XGB,0.917) (MLP,0.938)};
 \legend{Train F1,Test F1}
 \end{axis}
 \end{tikzpicture}
-\caption{Training versus testing F1 at $\tau^{\star}$ for all ten models.}
+\vspace{0.8em}
+\caption{Training versus test F1 at $\tau^{\star}$ on the seed-$42$ grouped split.}
 \label{fig:gaps}
 \end{figure}
 
-\subsection{Error Analysis, Robustness, and Limitations}
-Errors are concentrated in a few messages. XGBoost makes one false positive and ten false negatives, while Random Forest makes six false positives and seven false negatives. Changing a single message can move the false-positive rate visibly.
-Automatic blocking can suppress one-time codes. When the false-positive rate must stay low, flagging messages near the decision boundary is safer than blocking them. Message content should also be kept under a privacy-aware retention limit.
-Results use one stratified hold-out (seed $42$), so rankings should be read with the cross-validation spread in Table~\ref{tab:ablation}.
-The study uses classical features only, English messages only, and a spam test count of 130. Some template overlap also remains after exact de-duplication.
-Taken together, the experiments support SpamShield as an evaluation protocol. The proposed components make fitting boundaries and operating points explicit, and model rank still depends on the metric. Accuracy alone is not a sufficient summary.
-
 \section{Conclusion}
 \label{sec:conclusion}
-SMS spam detection matters because fraudulent messages exploit a high-trust channel under class imbalance and unequal error costs.
-This paper presents SpamShield, a security-aware classical protocol with train-only feature fitting and out-of-fold threshold search.
-The method combines tokenization, hybrid TF--IDF and meta-features, $\chi^{2}$ selection, and an explicit operating point, and applies that pipeline to ten classifiers.
-On the hold-out set, XGBoost has the strongest overall profile. Random Forest improves some precision and false-positive-rate figures relative to Logistic Regression, but not every metric and not every competitor.
-Comparing the default and tuned thresholds shows that an F1 search does not replace a false-positive constraint.
-Train--test gaps mark $k$-NN and Decision Tree as prone to overfitting under the shared features. Linear models keep smaller generalization gaps.
-Confusion matrices and precision--recall curves show that the preferred model depends on whether the goal is recall, precision, or false-alarm control.
-The contribution is a reproducible evaluation recipe that makes false-positive behavior and fitting boundaries visible on a widely used SMS benchmark.
-The paper does not name a universal classical champion. It shows how protocol choices change precision, false-positive rate, and F1, which is what a practitioner needs before turning on automatic blocking.
-Future work includes nested fold-wise feature refits, near-duplicate grouping, repeated splits with paired tests, calibration diagnostics, a controlled study of optional heuristic fusion, and evaluation on recent smishing corpora.
+SpamShield is now a leakage-aware classical protocol for SMS spam.
+Features that depend on the training rows are fit inside each fold, near-duplicate templates are grouped before the split, and every model is reported at the default threshold, at an F1 threshold, and at a $1\%$ out-of-fold false-positive cap.
+On the grouped SMS Spam Collection, F1 tuning sometimes buys a small F1 gain with extra false positives, and the cap is what pulls $k$-NN back under that budget.
+Ten stratified seeds put Logistic Regression, Naive Bayes, and the pre-specified Random Forest in the same F1 range.
+XGBoost records the lowest mean F1 of those four and the fewest false positives on the seed-$42$ draw.
+The study plan named Random Forest before the hold-out existed. The revised measurements keep it as that candidate and give Naive Bayes equal standing on precision, recall, and F1 whenever the two tie.
+The corpus is a 2011 English collection. A current smishing set, a non-English set, and a check of probability calibration beyond the SVM are the remaining tests this protocol still needs.
 
 \section*{Acknowledgment}
-The author thanks the maintainers of scikit-learn and XGBoost, and the creators of the SMS Spam Collection, for tools and data that make reproducible classical SMS spam experiments possible.
+The author thanks the maintainers of scikit-learn and XGBoost, and the creators of the SMS Spam Collection, for tools and data that make these experiments reproducible.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
